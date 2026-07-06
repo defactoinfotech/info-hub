@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POL-03-06_Timesheet-Submission &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">03 · Finance &amp; Operations</a><span class="sep">/</span><span>Policies</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System</div>
+    <h1>POL-03-06_Timesheet-Submission</h1>
+    
+    <div class="meta"><span><b>Owner (Responsible):</b> </span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Annual</span><span><b>Status:</b> Canonical</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../03-Finance-Operations/policies/POL-03-06_Timesheet-Submission/POL-03-06_Timesheet-Submission.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../03-Finance-Operations/policies/POL-03-06_Timesheet-Submission/POL-03-06_Timesheet-Submission.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<blockquote>
+<p><strong>Source copy · maps to POL-03-06 — Timesheet Submission.</strong> Reference / audit material in this system's <code>_source-library/</code>; the live canonical of record is <strong>POL-03-06</strong> in the system's <code>policies/</code> folder. Folder and canonical numbered 3 July 2026.</p>
+</blockquote>
+<h2>1. Philosophy</h2>
+<p>At de facto infotech, our business is built on the disciplined sale of professional time. Every billable hour that leaves our delivery teams as client work must be captured, classified, and approved with the same care we bring to writing code. The timesheet is not an administrative chore — it is the single source of truth from which we recognise revenue, raise invoices, measure utilisation, calculate project profitability, evaluate effort estimates, and reward our people.</p>
+<p>We operate Microsoft Dynamics 365 Finance and Operations (D365 F&amp;O), Project Management and Accounting (PMA) module, as our system of record for project time. A timesheet that is missing, late, vague, or inaccurate has a direct downstream effect: client invoices slip, work-in-progress (WIP) is misstated, utilisation reports mislead the leadership team, and the engineer who actually did the work is not credited for it.</p>
+<p>Our philosophy on timesheets rests on five principles:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Same-day entry, every day</strong></td>
+<td>Hours logged at the end of each working day are accurate hours. Hours reconstructed from memory on a Friday evening are an estimate, and estimates are not auditable.</td>
+</tr>
+<tr>
+<td><strong>One hour, one truth</strong></td>
+<td>Every hour worked is recorded once — against the correct project, activity, category, and billability flag. There is no "miscellaneous" bucket and no padding of round hours.</td>
+</tr>
+<tr>
+<td><strong>The PM owns the project's clock</strong></td>
+<td>Project Managers are accountable for the time logged against their projects. They review, challenge, and approve every line — they do not rubber-stamp.</td>
+</tr>
+<tr>
+<td><strong>PMO sees the whole picture</strong></td>
+<td>The PMO validates utilisation, billability mix, and pattern anomalies across the practice. PMO oversight is what stops localised drift from becoming systemic drift.</td>
+</tr>
+<tr>
+<td><strong>Finance posts only clean data</strong></td>
+<td>Finance is the last gate. By the time hours reach Finance, they are correct. Finance does not chase corrections — it posts.</td>
+</tr>
+</tbody>
+</table>
+<p>This policy translates these principles into the operating rules every team member must follow when logging time in D365 F&amp;O.</p>
+<h2>2. Introduction</h2>
+<p>This policy governs the recording, submission, approval, and posting of all project-related time at de facto infotech, captured through the Timesheets workspace of the Project Management and Accounting (PMA) module in D365 F&amp;O.</p>
+<p>The policy applies to time entries for client projects, internal projects, pre-sales work, training, leave, and any other activity that consumes a working hour. It does not govern time-and-attendance for payroll, which is administered separately by the HR Department.</p>
+<p>The objectives of this policy are to:</p>
+<ul>
+<li>Ensure that every billable hour delivered to a client is captured, approved, and invoiced on time.</li>
+<li>Ensure that every non-billable hour is classified correctly, so that internal investment (R&amp;D, pre-sales, enablement, bench) is measured and managed.</li>
+<li>Provide a single, consistent approval workflow (Project Manager → PMO → Finance) enforced through D365 workflow.</li>
+<li>Set unambiguous expectations on cadence, accuracy, descriptions, and consequences of non-compliance.</li>
+</ul>
+<p>The policy is subject to change as our delivery model, client portfolio, and D365 configuration evolve. Updates are issued by the policy owner with prior intimation through internal channels.</p>
+<h2>3. Scope and Eligibility</h2>
+<h3>3.1 In scope — must submit a D365 timesheet</h3>
+<p>This policy applies to every individual whose primary output is professional time billed or attributable to projects, including:</p>
+<ul>
+<li>All full-time consulting, technical, and project delivery staff (developers, consultants, architects, testers, designers, technical writers).</li>
+<li>Project Managers, Tech Leads, Practice Leads, and Delivery Heads.</li>
+<li>Probationers in any of the above roles, from day one.</li>
+<li>Contractors and sub-contractors engaged on client projects, irrespective of contract type.</li>
+<li>Employees on internal projects, pre-sales engagements, training assignments, or bench.</li>
+</ul>
+<p>These individuals must record time daily and submit a weekly timesheet through D365 F&amp;O.</p>
+<h3>3.2 Out of scope — submit a Weekly Status Report instead</h3>
+<p>Employees in pure back-office and support functions, whose work is not attributable to projects, are not required to submit a D365 timesheet. This includes HR, Finance &amp; Accounts (excluding their own project time on internal initiatives), Administration, Office Services, and dedicated internal IT support staff.</p>
+<p>These employees must instead submit a <strong>Weekly Status Report</strong> to their reporting manager by Monday 12:00 noon for the previous week, in the format published by HR. The status report is the equivalent governance instrument for non-project work and is reviewed on the same cycle.</p>
+<h3>3.3 Cross-coverage rule</h3>
+<p>Where a back-office employee performs work on a client or internal <em>project</em> — for example, Finance staff working on an internal D365 rollout, or HR running a structured recruitment programme tracked as a project — they must log those project hours in D365 for the duration of that engagement, alongside their Weekly Status Report.</p>
+<h2>4. Definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D365 F&amp;O</strong></td>
+<td>Microsoft Dynamics 365 Finance and Operations, the ERP platform used by de facto infotech as the system of record for finance, projects, and time.</td>
+</tr>
+<tr>
+<td><strong>PMA Module</strong></td>
+<td>Project Management and Accounting module of D365 F&amp;O, where projects, activities, categories, and timesheets are configured and processed.</td>
+</tr>
+<tr>
+<td><strong>Timesheet</strong></td>
+<td>A weekly record of hours worked by an individual, captured per project per activity per day in the D365 Timesheets workspace.</td>
+</tr>
+<tr>
+<td><strong>Timesheet Period</strong></td>
+<td>A calendar week running Monday 00:00 to Sunday 23:59, IST.</td>
+</tr>
+<tr>
+<td><strong>Project</strong></td>
+<td>A revenue-bearing or internal initiative set up in the PMA module with a unique Project ID, contract reference, and WBS (Work Breakdown Structure).</td>
+</tr>
+<tr>
+<td><strong>Activity / Task</strong></td>
+<td>A WBS line under a project against which hours are booked. Activities inherit billability, category defaults, and line properties from the project setup.</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>The cost / revenue category for the hour — e.g., Consulting, Development, Project Management, Testing, Training. Categories drive both the cost rate and the sales rate.</td>
+</tr>
+<tr>
+<td><strong>Line Property</strong></td>
+<td>The D365 field that flags an hour as Billable, Non-Billable, or Internal. The line property determines whether the hour appears in the invoice proposal.</td>
+</tr>
+<tr>
+<td><strong>Submitter</strong></td>
+<td>The individual whose timesheet it is. The submitter is solely accountable for the accuracy of the entries on their timesheet.</td>
+</tr>
+<tr>
+<td><strong>Project Manager (PM)</strong></td>
+<td>The first-line approver of a timesheet. The PM is the named project manager on the D365 project card.</td>
+</tr>
+<tr>
+<td><strong>PMO</strong></td>
+<td>The Project Management Office. PMO is the second-line approver and the custodian of utilisation, billability, and timesheet hygiene across the practice.</td>
+</tr>
+<tr>
+<td><strong>Finance</strong></td>
+<td>The Finance &amp; Accounts team. Finance is the final gate — it transfers approved hours to project journals, posts them, and releases them for invoice proposal.</td>
+</tr>
+<tr>
+<td><strong>Submission Deadline</strong></td>
+<td>Monday 12:00 noon IST for the timesheet of the preceding week.</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>The D365 action by which a submitted timesheet is pulled back by the submitter before any approver has actioned it. Recall is the only safe way to correct a submitted timesheet.</td>
+</tr>
+<tr>
+<td><strong>Reopen</strong></td>
+<td>The D365 action by which an approved or posted timesheet is opened again for correction. Reopen requires PMO approval and is governed by Section 9.</td>
+</tr>
+<tr>
+<td><strong>Late Submission</strong></td>
+<td>Any timesheet not submitted by the Submission Deadline, irrespective of cause.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Daily Entry — Rules</h2>
+<h3>5.1 Same-day capture</h3>
+<p>Every employee in scope must capture their hours <strong>on the same working day</strong> they are performed, before logging off. End-of-day entry is the de facto standard. Entries reconstructed retrospectively at the end of the week are not an acceptable substitute.</p>
+<h3>5.2 Granularity</h3>
+<ul>
+<li>Time is logged in increments of <strong>0.25 hours (15 minutes)</strong>. Logging in whole-hour increments is permitted only where the actual activity was genuinely an hour or more.</li>
+<li>A single working day must total the employee's standard daily hours (default: 8.5 hours). Where actual hours worked exceed 8.5 — for example during a release or critical incident — the full actual hours must be logged.</li>
+<li>Each line on the timesheet represents one combination of (date, project, activity, category). Splitting a single continuous block of work across multiple lines is permitted only when the project, activity, or category genuinely changes.</li>
+</ul>
+<h3>5.3 Accurate project, activity, and category</h3>
+<p>Every line must be booked against:</p>
+<ul>
+<li>The correct <strong>Project ID</strong> as set up in D365 by the PMO. Booking time to a placeholder, internal default, or "miscellaneous" project is not permitted.</li>
+<li>The correct <strong>Activity / WBS line</strong> under that project. If the appropriate activity does not exist, the submitter must request the PM to extend the WBS through the standard change request process — not invent a description.</li>
+<li>The correct <strong>Category</strong> (Consulting, Development, Project Management, Testing, Training, etc.). The category drives both cost and revenue and must reflect the actual work performed.</li>
+<li>The correct <strong>Line Property</strong> (Billable / Non-Billable / Internal). The line property defaults from project setup; submitters must not override the default without prior written instruction from the PM or PMO.</li>
+</ul>
+<h3>5.4 Description quality</h3>
+<p>Every line must carry a <strong>descriptive comment</strong> in the External Description field that would make sense to a client reading the invoice support. Acceptable examples:</p>
+<ul>
+<li>"Reviewed integration test results and updated defect log for batch 3 of the GL posting interface."</li>
+<li>"Conducted user training session for 12 finance users on the AR module — Module 4 of 6."</li>
+</ul>
+<p>Unacceptable examples that will be rejected by the approver:</p>
+<ul>
+<li>"Work."</li>
+<li>"Development."</li>
+<li>"As discussed."</li>
+<li>A blank description field.</li>
+</ul>
+<p>For non-billable and internal time, an Internal Description is required (External Description is not surfaced to the client).</p>
+<h3>5.5 Leave, holidays, and non-working time</h3>
+<ul>
+<li>Approved leave (any leave type per the de facto infotech Leave Policy) is <strong>not</strong> entered on the D365 timesheet. The leave management system is the system of record for leave; PMO reconciles leave records with timesheet gaps.</li>
+<li>Declared public holidays and weekly off days are not entered.</li>
+<li>Sick days not yet covered by an approved leave application must be flagged to the manager and HR per the Leave Policy and entered on the leave system retrospectively — they do not become timesheet entries.</li>
+</ul>
+<h3>5.6 Special situations</h3>
+<ul>
+<li><strong>Pre-sales effort</strong> must be booked to the standard pre-sales project set up by the PMO, against the relevant opportunity activity, with Line Property = Internal.</li>
+<li><strong>Training and certification time</strong> must be booked to the standard Learning &amp; Development project, with Line Property = Internal.</li>
+<li><strong>Bench time</strong> must be booked to the standard Bench project against the activity matching the employee's primary practice, with Line Property = Internal. Bench time is reviewed weekly by the PMO.</li>
+<li><strong>Internal product / IP development</strong> must be booked to the project for that initiative as set up by the PMO, with the line property reflecting funding (Internal for unfunded R&amp;D, Billable only when an external funding arrangement exists).</li>
+</ul>
+<h2>6. Weekly Submission — Rules</h2>
+<h3>6.1 Cadence</h3>
+<ul>
+<li>The timesheet period runs <strong>Monday 00:00 to Sunday 23:59, IST</strong>.</li>
+<li>The timesheet for the preceding week must be <strong>submitted in D365 by Monday 12:00 noon IST</strong> of the following week.</li>
+<li>The submission is made by the submitter selecting <strong>Workflow → Submit</strong> on the timesheet in D365. A timesheet saved but not submitted does not count as submitted.</li>
+</ul>
+<h3>6.2 Pre-submission checklist</h3>
+<p>Before clicking Submit, the submitter must verify that:</p>
+<ol>
+<li>The full week's working days are filled — no missing day except those covered by approved leave or holiday.</li>
+<li>Each day totals the standard daily hours (or more, where actual hours were higher).</li>
+<li>Every line has a correct project, activity, category, and line property.</li>
+<li>Every line has a descriptive comment that meets the standard in Section 5.4.</li>
+<li>There are no entries against placeholder or test projects.</li>
+</ol>
+<h3>6.3 Mobile and offline submission</h3>
+<p>The D365 mobile app is permitted for daily entry and submission. Submission via mobile is functionally equivalent to submission via the web client. Offline drafts must be synchronised before the submission deadline; an unsynchronised mobile draft is not a submitted timesheet.</p>
+<h3>6.4 Out-of-office submission</h3>
+<p>If the submitter is on planned leave or travel that overlaps with the Monday deadline, the timesheet must be <strong>submitted before the leave begins</strong>, covering the preceding completed week. The submitter must not delegate timesheet submission to another person under any circumstances — the timesheet is a personal attestation.</p>
+<h2>7. Approval Workflow</h2>
+<h3>7.1 Approval chain enforced in D365</h3>
+<p>D365 F&amp;O is configured to route every submitted timesheet through the following workflow:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Approver</th>
+<th>Purpose</th>
+<th>Default SLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Project Manager</td>
+<td>Validates that hours match the project plan, the work was actually done, the activity / category are correct, and the description is invoice-worthy.</td>
+<td>Within 24 working hours</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PMO</td>
+<td>Validates utilisation, billability mix, anomalies, missing days, and consistency across the practice.</td>
+<td>Within 24 working hours</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Finance</td>
+<td>Transfers approved hours to project journals, posts them, and releases them for invoice proposal.</td>
+<td>Within 48 working hours</td>
+</tr>
+</tbody>
+</table>
+<p>A timesheet that contains lines spanning multiple projects is routed to each PM in parallel; the timesheet advances to PMO only after every PM line is approved.</p>
+<h3>7.2 PM approval responsibilities</h3>
+<p>The Project Manager is the substantive approver. The PM must:</p>
+<ul>
+<li>Open every submitted timesheet for their project and review each line against the project plan, sprint commitments, or task backlog.</li>
+<li>Reject lines that lack a usable description, are booked to the wrong activity, or that the PM cannot verify as performed.</li>
+<li>Use the D365 "Reject" action with a clear comment indicating what to correct. PMs must not approve a flawed timesheet "to keep things moving".</li>
+<li>Apply the SLA in Section 7.1. PMs who hold timesheets beyond SLA without a documented reason will be flagged by the PMO.</li>
+</ul>
+<h3>7.3 PMO approval responsibilities</h3>
+<p>PMO is the cross-practice gatekeeper. PMO must:</p>
+<ul>
+<li>Review the consolidated weekly view: every submitter, every project, billable vs non-billable mix, utilisation %, missed days, late submitters.</li>
+<li>Reject lines or whole timesheets where billability has been misclassified, where bench / pre-sales / training balances look anomalous, or where descriptions are below standard.</li>
+<li>Escalate repeated PM-level approval failures to the Delivery Head.</li>
+<li>Publish a weekly Timesheet Hygiene report by Wednesday end-of-day, surfacing late submissions, rejected timesheets, and pattern anomalies.</li>
+</ul>
+<h3>7.4 Finance approval responsibilities</h3>
+<p>Finance is the posting gate, not a re-review gate. Finance must:</p>
+<ul>
+<li>Transfer approved hours to project journals, post them, and unlock the invoice proposal cycle.</li>
+<li>Reject only where there is a posting blocker (e.g., closed period, posting setup error). Substantive disputes are referred back to PMO.</li>
+<li>Confirm posting completion to PMO by Thursday end-of-day each week.</li>
+</ul>
+<h3>7.5 PM unavailable</h3>
+<p>If the named PM is on planned leave or otherwise unavailable, the <strong>back-up approver</strong> named on the D365 project card acts as the first-line approver. Where no back-up approver is configured, PMO acts as the first-line approver. Back-up approver assignment is the PM's responsibility before they go on leave.</p>
+<h2>8. Time Categories and Project Coding</h2>
+<h3>8.1 Project setup is owned by PMO</h3>
+<p>The PMO is the sole owner of project setup in D365 PMA, including:</p>
+<ul>
+<li>Project ID generation and naming convention.</li>
+<li>WBS / activity structure.</li>
+<li>Category mapping and default line property.</li>
+<li>Resource assignment and PM nomination.</li>
+<li>Project lifecycle states (In Planning → Active → On Hold → Closed → Archived).</li>
+</ul>
+<p>Time can only be booked to projects in <strong>Active</strong> state. Booking to On Hold, Closed, or Archived projects is blocked at the system level.</p>
+<h3>8.2 Category catalogue</h3>
+<p>The category catalogue is maintained by the PMO and Finance jointly. It includes (representative, not exhaustive): Consulting, Development, Solution Architecture, Project Management, Testing &amp; QA, Business Analysis, Training Delivery, Technical Writing, Support, Pre-sales, Learning &amp; Development, Bench, Internal Admin. Categories must not be created or renamed at the project level without a written category-change request approved by PMO and Finance.</p>
+<h3>8.3 Billable vs non-billable line property</h3>
+<p>The default line property is set on the project / activity in D365 and reflects the commercial contract. Submitters must not override the default. Where the submitter believes the default is incorrect (e.g., the contract has changed but the project setup has not been updated), the submitter must:</p>
+<ol>
+<li>Log the hour against the activity at the system default.</li>
+<li>Raise a comment on the line flagging the discrepancy.</li>
+<li>Notify the PM and PMO in writing the same day.</li>
+</ol>
+<p>PMO will issue a corrective change to project setup, and the line will be corrected through the <strong>Reopen</strong> process (Section 9.2) if needed.</p>
+<h2>9. Corrections and Resubmission</h2>
+<h3>9.1 Before any approver has actioned the timesheet</h3>
+<p>The submitter may <strong>Recall</strong> the timesheet from the D365 workflow, make corrections, and resubmit. Recall is the only acceptable way to correct a submitted timesheet that has not yet been actioned.</p>
+<h3>9.2 After the timesheet has been approved or posted</h3>
+<p>Corrections to an approved or posted timesheet require <strong>PMO approval through the Reopen process</strong>. The submitter must:</p>
+<ol>
+<li>Raise a written Timesheet Reopen Request to the PMO, stating the line(s) to be corrected and the business reason.</li>
+<li>If approved, the PMO instructs Finance to reopen the period (where Finance has already posted).</li>
+<li>The submitter corrects the line(s) and resubmits.</li>
+<li>The corrected timesheet re-runs the full approval workflow.</li>
+</ol>
+<p>Repeated Reopen requests by the same submitter (more than two in any rolling six-month window for reasons other than upstream PMO / project setup errors) will be flagged to the Delivery Head.</p>
+<h3>9.3 Approver-initiated rejections</h3>
+<p>A rejected timesheet returns to the submitter with the approver's comment. The submitter must correct and resubmit within <strong>one working day</strong> of the rejection. A timesheet under correction does not count as submitted, and is treated as a Late Submission if it crosses the original deadline.</p>
+<h2>10. Roles and Responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Submitter (every in-scope employee / contractor)</strong></td>
+<td>Captures hours daily; submits weekly by deadline; attests to accuracy; recalls and corrects before any approver actions; raises Reopen requests where post-approval correction is needed.</td>
+</tr>
+<tr>
+<td><strong>Project Manager</strong></td>
+<td>First-line approver; reviews every line for accuracy, activity correctness, description quality; rejects with clear comments; respects approval SLA; nominates back-up approver before leave.</td>
+</tr>
+<tr>
+<td><strong>PMO</strong></td>
+<td>Second-line approver; owns project setup; runs weekly Timesheet Hygiene report; escalates pattern issues; manages Reopen workflow; reconciles timesheet gaps with leave records.</td>
+</tr>
+<tr>
+<td><strong>Finance &amp; Accounts</strong></td>
+<td>Final approver; transfers approved hours to project journals; posts hours; releases invoice proposals; flags posting blockers; closes the weekly cycle by Thursday EOD.</td>
+</tr>
+<tr>
+<td><strong>Reporting Manager</strong></td>
+<td>Coaches direct reports on timesheet quality and timeliness; reviews PMO Hygiene report findings related to their team; tags timesheet non-compliance into the performance record.</td>
+</tr>
+<tr>
+<td><strong>Delivery Head</strong></td>
+<td>Owns end-to-end accountability for timesheet discipline across delivery; receives escalations; sponsors corrective action for systemic non-compliance.</td>
+</tr>
+<tr>
+<td><strong>Policy Owner (Head of PMO)</strong></td>
+<td>Maintains this policy; schedules annual review; coordinates updates with Finance, HR, and Delivery; communicates changes.</td>
+</tr>
+<tr>
+<td><strong>HR Department</strong></td>
+<td>Maintains the Weekly Status Report format for out-of-scope employees; reconciles leave records for timesheet gap analysis; tags non-compliance into performance review per Section 12.</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Exceptions</h2>
+<h3>11.1 How exceptions are requested</h3>
+<p>A formal exception to any rule in this policy may be requested only where the operating circumstance materially prevents compliance — for example, an employee onboarded to a client site where the client's own time-tracking system is mandated and a parallel D365 entry creates direct conflict. Exceptions are not granted to accommodate poor planning, habitual late submission, or personal preference.</p>
+<h3>11.2 Approval</h3>
+<p>Exception requests must be raised in writing to the Head of PMO. The Head of PMO consults with Finance and the Delivery Head and issues a written decision. Approved exceptions are:</p>
+<ul>
+<li><strong>Time-boxed</strong> — every exception has an explicit expiry date, not exceeding six months. Renewals require a fresh request.</li>
+<li><strong>Documented</strong> — every approved exception is recorded in the PMO exception register, with the named submitter(s), the rule waived, the compensating control, the expiry, and the named owner.</li>
+<li><strong>Subject to compensating controls</strong> — where D365 entry is waived, an alternative weekly attestation in the format prescribed by PMO is mandatory.</li>
+</ul>
+<p>An exception with no documented owner and no expiry date is not a valid exception.</p>
+<h2>12. Consequences of Non-Compliance</h2>
+<p>Timesheet discipline has a direct effect on revenue recognition, invoicing, utilisation reporting, and project profitability. Non-compliance is not a victimless lapse — it harms the client invoice cycle and the team. Accordingly:</p>
+<ul>
+<li><strong>First late submission in any rolling six-month window:</strong> PMO issues a written reminder, copied to the reporting manager.</li>
+<li><strong>Second late submission in the same window:</strong> Reporting manager records the lapse in the employee's performance record. PMO publishes the lapse in the weekly Hygiene report.</li>
+<li><strong>Third late submission in the same window:</strong> Treated as an act of indiscipline. The Delivery Head, in consultation with HR, decides on the corrective action, which may include reduction of variable pay, deferral of confirmation (for probationers), a written warning, suspension of incentives, or in repeat / wilful cases, formal disciplinary action up to and including termination.</li>
+<li><strong>Wilful misclassification of billable vs non-billable hours, padding of hours, booking of time not actually worked, or false descriptions</strong> is treated as a breach of the Code of Conduct, independent of cadence. Such cases are referred directly to HR for formal investigation.</li>
+<li><strong>Repeated approver-side non-compliance</strong> (PMs holding timesheets beyond SLA, rubber-stamping flawed timesheets, failing to nominate back-up approvers) is recorded against the approver's performance record by the Delivery Head.</li>
+</ul>
+<blockquote>
+<p><strong>System approval is the only valid approval.</strong> Verbal or email approvals from a PM, PMO member, or any leadership team member do not constitute a valid approval. A timesheet is approved only when it is approved in D365 F&amp;O.</p>
+</blockquote>
+<h2>13. Review and Revision</h2>
+<ul>
+<li><strong>Review cadence:</strong> This policy is reviewed annually, in May, by the Head of PMO in consultation with Finance, HR, and the Delivery Head.</li>
+<li><strong>Trigger events for off-cycle review:</strong> A material change in D365 PMA configuration; a change in the company's invoicing or revenue recognition policy; a regulatory change affecting time-and-attendance records; an internal or external audit finding; or a significant change in the resource mix or contract types.</li>
+<li><strong>Version history is maintained</strong> in the PMO governance register. The canonical version of this policy in the Policies workspace is always the authoritative version.</li>
+</ul>
+<h2>14. Related Documents</h2>
+<ul>
+<li>de facto infotech Leave Policy — interaction with leave entries, holiday calendars, year-end closure.</li>
+<li>de facto infotech Communication Policy — internal communications cadence, including the weekly status report format for out-of-scope employees.</li>
+<li>D365 F&amp;O — Project Management &amp; Accounting Configuration Guide (PMO).</li>
+<li>D365 F&amp;O — Timesheet User Guide (PMO).</li>
+<li>Project Setup and Activation Standard Operating Procedure (PMO).</li>
+<li>Invoice Proposal and Revenue Recognition Standard Operating Procedure (Finance).</li>
+<li>Code of Conduct (HR).</li>
+</ul>
+<h2>15. Approvals</h2>
+<table>
+<thead>
+<tr>
+<th>Prepared by</th>
+<th>Approved by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Head of PMO</strong> — de facto infotech Pvt. Ltd.</td>
+<td><strong>CEO</strong> — de facto infotech Pvt. Ltd.</td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

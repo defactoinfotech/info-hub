@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compensation Benchmark &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../../index.html">Home</a><span class="sep">/</span><a href="../../_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>Outputs</span></div>
+    <div class="kick">de facto infotech · System 02 · Compensation</div>
+    <h1>Compensation Benchmark</h1>
+    <div class="sub">Corridor alignment of the L0–L8 salary bands to the Chandigarh–Mohali market, positioned at the local corridor median.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Head of People & Culture</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Annual review</span><span><b>Status:</b> Draft</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../../02-Organisation-People/compensation-benchmarking-project/outputs/Compensation-Benchmark_Report_v1.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../../02-Organisation-People/compensation-benchmarking-project/outputs/Compensation-Benchmark_Report_v1.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · System 02 · Organisation &amp; People · Compensation</strong>
+<em>Owner: Head of People &amp; Culture · Accountable: CEO · Status: Draft for review · 7 June 2026</em></div>
+    <div class="prose">
+
+<blockquote>
+<p>Benchmarks the de facto infotech L0–L8 salary bands against the 2026 Chandigarh–Mohali IT salary corridor and proposes a revised §7.1 band table positioned at the <strong>local corridor median</strong>. This is a draft for review — it does not auto-amend the canonical Performance &amp; Compensation Policy.</p>
+</blockquote>
+<hr />
+<h2>What This Document Does</h2>
+<p>This benchmark answers one question: if de facto infotech positions its pay at the <strong>local Chandigarh–Mohali corridor median</strong>, where do today's bands already sit, and what needs to move?</p>
+<p>It maps each internal level (L0–L8) to the corridor's experience hierarchy, compares the band against corridor market data, returns a verdict per level, and proposes a revised §7.1 table. It also carries one deliberate exception the underlying market report insists on: scarce AI / cloud / architect / security roles cannot be held to the general corridor median without bleeding talent, so they are carved out onto role-family bands.</p>
+<p><strong>Positioning decision (confirmed):</strong> local corridor median — match the general Chandigarh–Mohali bands, which sit 15–25% below the all-India average. Cost-efficient by design; the trade-off is managed through the scarce-role carve-out and the existing §7.4 AI-shaped premium.</p>
+<p class="section-divider">Section 1 · How Levels Map to the Market</p>
+<h2>Mapping Logic</h2>
+<p>The corridor report gives three usable lenses: a general experience hierarchy (its Section 2), role-family bands (its Section 3), and an employer-category split (its Section 5). For a median-positioning exercise the <strong>general experience hierarchy is the primary comparator</strong>, because it already represents the typical 25th–75th percentile cash CTC across all corridor employers — which is, by definition, the local median band.</p>
+<p>de facto levels are mapped to corridor cohorts by the experience and scope each level implies in the Grade Ladder and the Promotion Framework:</p>
+<table>
+<thead>
+<tr>
+<th>de facto level</th>
+<th>Implied experience / scope</th>
+<th>Corridor cohort (primary comparator)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 (Intern)</td>
+<td>Structured internship</td>
+<td>Fresher (services), stipend tier</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Entry, 0–2 yrs</td>
+<td>Fresher (0–1) → Junior (1–3)</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>1–3 yrs</td>
+<td>Junior (1–3 yrs)</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>3–7 yrs</td>
+<td>Mid (3–7 yrs)</td>
+</tr>
+<tr>
+<td>L4 — IC</td>
+<td>7–10 yrs</td>
+<td>Senior (7–10 yrs)</td>
+</tr>
+<tr>
+<td>L4 — Manager</td>
+<td>First-line manager</td>
+<td>Engineering Manager (mid)</td>
+</tr>
+<tr>
+<td>L4 — Account Director</td>
+<td>Quota-carrying sales</td>
+<td><em>No engineering comparator — see §3</em></td>
+</tr>
+<tr>
+<td>L5</td>
+<td>10–14 yrs / principal</td>
+<td>Lead / Principal → Architect</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>14–18 yrs / senior leadership</td>
+<td>Architect / Sr. Manager → Director / VP</td>
+</tr>
+<tr>
+<td>L7 (CXO-1)</td>
+<td>Executive</td>
+<td>Director / VP (18+) and above</td>
+</tr>
+<tr>
+<td>L8 (CEO / Founder)</td>
+<td>Founder / CEO</td>
+<td><em>Above corridor data — see §4</em></td>
+</tr>
+</tbody>
+</table>
+<p class="section-divider">Section 2 · Level-by-Level Gap</p>
+<h2>Where Each Band Sits vs the Corridor</h2>
+<p>All figures are annual cash CTC in ₹ lakh (LPA). The corridor band is the general-hierarchy 25th–75th percentile from the market report; the verdict compares de facto's band to that local-median range.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>de facto band</th>
+<th>Corridor band (median)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 (Intern)</td>
+<td>1.8–3.0 (stipend)</td>
+<td>2.0–3.5 (fresher services)</td>
+<td><strong>Aligned</strong> — stipend sits at the lower-median; appropriate for a non-salary band</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>3.5–5.5</td>
+<td>2.4–7.5 (fresher→junior)</td>
+<td><strong>At/above median</strong> — floor sits near the Tier-1 fresher mark, deliberately above the local-services fresher squeeze</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>4.0–7.0</td>
+<td>4.5–7.5 (junior)</td>
+<td><strong>Marginally low</strong> — floor 0.5 below corridor junior; nudge to 4.5–7.5</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>7.0–14.0</td>
+<td>8.0–16.0 (mid)</td>
+<td><strong>Low at both ends</strong> — raise to 8.0–16.0 to meet the corridor mid-band</td>
+</tr>
+<tr>
+<td>L4 — IC</td>
+<td>14.0–28.0</td>
+<td>14.0–24.0 (senior)</td>
+<td><strong>Ceiling above median</strong> — top of band runs into Lead territory; trim ceiling, carve out scarce roles separately</td>
+</tr>
+<tr>
+<td>L4 — Manager</td>
+<td>16.0–30.0</td>
+<td>20.0–32.0 (EM)</td>
+<td><strong>Aligned</strong> — sits inside the corridor engineering-manager band</td>
+</tr>
+<tr>
+<td>L4 — Account Director</td>
+<td>22.0–38.0</td>
+<td>n/a (sales)</td>
+<td><strong>Not comparable</strong> — corridor data is engineering only; benchmark via sales-comp survey</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>28.0–55.0</td>
+<td>30.0–55.0 (architect)</td>
+<td><strong>Aligned</strong> — matches the corridor architect / Sr. Manager band almost exactly</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>55.0–110.0</td>
+<td>45.0–80.0+ (director/VP)</td>
+<td><strong>Above corridor</strong> — upper half exceeds corridor; corridor data is thin at this tier (see §4)</td>
+</tr>
+<tr>
+<td>L7 (CXO-1)</td>
+<td>110.0–180.0</td>
+<td>45.0–80.0+ (director/VP)</td>
+<td><strong>Above corridor</strong> — executive band; corridor data not representative</td>
+</tr>
+<tr>
+<td>L8 (CEO / Founder)</td>
+<td>180.0+</td>
+<td><em>no data</em></td>
+<td><strong>Off-scale</strong> — benchmark via Aon/WTW executive surveys, not corridor data</td>
+</tr>
+</tbody>
+</table>
+<h3>2.1 The headline finding</h3>
+<p>de facto's bands are <strong>already broadly aligned to the corridor median for L1–L5</strong>, and deliberately above it for L6–L8 — which is correct, because the corridor report's senior population is small and not representative of executive or founder compensation. A median strategy therefore requires only <strong>targeted adjustments at L2–L4</strong>, not a structural rebuild. The current structure is closer to a Tier-1-services position than a bare local-services-median one, which is a defensible place to be given the fresher-squeeze and 4–7-year retention risks the report flags.</p>
+<p class="section-divider">Section 3 · The Scarce-Role Carve-Out</p>
+<h2>Why Median Cannot Apply to Everything</h2>
+<p>The market report's single strongest recommendation is to <strong>decouple AI / cloud-native / architect / security roles from city-tier bands</strong>. In the corridor, role family now outweighs location and employer category outweighs both: a product/GCC employer pays 1.6x–2.2x a local-services peer, and AI-capable engineers command a 30–80% premium that local services firms are not paying.</p>
+<p>Holding these roles to the general corridor median is the fastest route to attrition. The role-family bands below (from the corridor report) should govern these roles instead of the general per-level band:</p>
+<table>
+<thead>
+<tr>
+<th>Role family</th>
+<th>Mid (LPA)</th>
+<th>Senior+ (LPA)</th>
+<th>Premium vs general SDE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DevOps / SRE / Cloud</td>
+<td>10.0–18.0</td>
+<td>18.0–35.0</td>
+<td>+15–25%</td>
+</tr>
+<tr>
+<td>Data Scientist / ML</td>
+<td>11.0–22.0</td>
+<td>20.0–38.0</td>
+<td>+35–40%</td>
+</tr>
+<tr>
+<td>AI / GenAI Engineer</td>
+<td>14.0–28.0</td>
+<td>28.0–55.0</td>
+<td>+50–80%</td>
+</tr>
+<tr>
+<td>Cybersecurity Engineer</td>
+<td>10.0–19.0</td>
+<td>18.0–32.0</td>
+<td>+15–30%</td>
+</tr>
+<tr>
+<td>Solution / Software Architect</td>
+<td>18.0–28.0</td>
+<td>28.0–55.0</td>
+<td>architect tier</td>
+</tr>
+<tr>
+<td>Engineering Manager</td>
+<td>20.0–32.0</td>
+<td>32.0–60.0</td>
+<td>EM tier</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mechanism — use what already exists.</strong> de facto's §7.4 AI-shaped role premium already lets L4+ employees in delivery / engineering / data functions with an AI-fluency rating ≥ "Active" be positioned at the mid- or upper-third of band ahead of the tenure pattern. The carve-out extends that logic: for AI / cloud / architect / security roles, the <strong>role-family band replaces the general per-level band</strong>, and the §7.4 positioning rule applies within it. This keeps the discipline (band-bounded, calibration-validated, designated per cycle) while paying the market rate for scarce skills.</p>
+<p class="section-divider">Section 4 · Proposed Revised §7.1 Band Table</p>
+<h2>Median-Aligned, Carve-Out Preserved</h2>
+<p>Proposed bands. Changes from current are flagged; unchanged bands are held because they already sit at the corridor median (or, for L6–L8, are intentionally benchmarked off-corridor).</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Current band</th>
+<th><strong>Proposed band</strong></th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 (Intern)</td>
+<td>1.8–3.0 (stipend)</td>
+<td><strong>1.8–3.0 (stipend)</strong></td>
+<td>Hold</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>3.5–5.5</td>
+<td><strong>3.5–5.5</strong></td>
+<td>Hold — at median-to-Tier-1; cutting the floor invites the fresher squeeze</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>4.0–7.0</td>
+<td><strong>4.5–7.5</strong></td>
+<td>Floor +0.5, ceiling +0.5 → corridor junior band</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>7.0–14.0</td>
+<td><strong>8.0–16.0</strong></td>
+<td>Floor +1.0, ceiling +2.0 → corridor mid band</td>
+</tr>
+<tr>
+<td>L4 — IC</td>
+<td>14.0–28.0</td>
+<td><strong>14.0–24.0</strong></td>
+<td>Ceiling −4.0 → corridor senior band (scarce roles move to §3 carve-out)</td>
+</tr>
+<tr>
+<td>L4 — Manager</td>
+<td>16.0–30.0</td>
+<td><strong>16.0–32.0</strong></td>
+<td>Ceiling +2.0 → corridor EM band</td>
+</tr>
+<tr>
+<td>L4 — Account Director</td>
+<td>22.0–38.0</td>
+<td><strong>22.0–38.0</strong></td>
+<td>Hold — benchmark separately via sales-comp survey</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>28.0–55.0</td>
+<td><strong>28.0–55.0</strong></td>
+<td>Hold — matches corridor architect band</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>55.0–110.0</td>
+<td><strong>50.0–95.0</strong></td>
+<td>Floor −5.0, ceiling −15.0 → closer to corridor director/VP; confirm against Aon exec data</td>
+</tr>
+<tr>
+<td>L7 (CXO-1)</td>
+<td>110.0–180.0</td>
+<td><strong>110.0–180.0</strong></td>
+<td>Hold — benchmark via executive survey, not corridor</td>
+</tr>
+<tr>
+<td>L8 (CEO / Founder)</td>
+<td>180.0+</td>
+<td><strong>180.0+</strong></td>
+<td>Hold — founder plan, off-scale for corridor data</td>
+</tr>
+</tbody>
+</table>
+<h3>4.1 Net effect</h3>
+<p>The median position is reached by <strong>raising L2–L3</strong> (the corridor under-pays nobody at the junior-to-mid tier, so meeting it protects the 4–7-year pipeline the report says is most contested) and <strong>trimming the L4-IC ceiling and the L6 band</strong> (which had drifted above the corridor). Scarce roles are protected by the §3 carve-out rather than by inflating the general bands. L1, L5, L7 and L8 are unchanged.</p>
+<h3>4.2 What to validate before adoption</h3>
+<ul>
+<li><strong>Live HR-system bands.</strong> §7.1 notes the numbers are indicative and live bands sit in the HR system. Reconcile the proposed table against actuals before any change.</li>
+<li><strong>L0 stipend figure.</strong> The policy states a ₹15–25K/month stipend (≈1.8–3.0 LPA annualised); this benchmark uses that figure.</li>
+<li><strong>Sales and executive bands.</strong> L4-AD, L7 and L8 need a sales-comp survey and an Aon/WTW executive cut respectively — the corridor report is engineering-only and thin above director level.</li>
+<li><strong>Single-source caveat.</strong> This benchmark rests on one corridor report (itself synthesised from multiple trackers). Triangulate against Aon/WTW before amending canonical.</li>
+</ul>
+<p class="section-divider">Section 5 · Risks &amp; Recommended Sequence</p>
+<h2>Doing This Safely</h2>
+<h3>5.1 Risks of a strict median position</h3>
+<ul>
+<li><strong>Scarce-role attrition.</strong> The report is explicit: median pay on AI / cloud / architect / security roles loses talent to product/GCC employers paying 1.6x–2.2x. Mitigated only if the §3 carve-out is adopted alongside the median bands — not after.</li>
+<li><strong>Fresher-squeeze trap.</strong> Cutting L1/L2 floors to the local-services median (2.0–3.5) would compress the entry band into the oversupplied tier and starve the mid pipeline. The proposal deliberately holds L1 above local-services median.</li>
+<li><strong>Counter-offer exposure at 4–7 years.</strong> This cohort is the most contested in the corridor. Median bands plus the carve-out plus structured architect tracks (already in the policy) are the intended defence.</li>
+</ul>
+<h3>5.2 Recommended sequence</h3>
+<ol>
+<li>Reconcile proposed bands against live HR-system actuals.</li>
+<li>Adopt the §3 scarce-role carve-out <strong>and</strong> the median bands together, as one change.</li>
+<li>Source a sales-comp survey for L4-AD and an executive cut for L7–L8.</li>
+<li>Re-benchmark annually against Aon/WTW per §7.1, not only against corridor data.</li>
+<li>On approval, raise the revised §7.1 as a tracked amendment to the canonical Performance &amp; Compensation Policy.</li>
+</ol>
+<blockquote>
+<p><strong>Caveat.</strong> Figures are drawn from the supplied 2026 Chandigarh–Mohali corridor briefing, which is itself a synthesis of public trackers and partly forward-looking for FY26. Treat as directional. This draft does not amend the canonical policy.</p>
+</blockquote>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

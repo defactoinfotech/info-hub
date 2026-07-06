@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Deliver Your Project — The Complete Guide &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">05 · Delivery &amp; Quality</a><span class="sep">/</span><span>Customer-Facing</span></div>
+    <div class="kick">de facto infotech · Delivery · Your Project Journey (Detailed)</div>
+    <h1>How We Deliver Your Project — The Complete Guide</h1>
+    <div class="sub">The full delivery handbook: Microsoft Success by Design, process-first on the Business Process Catalog. The five phases in detail, the governing reviews, quality assurance, change control, who does what, go-live and support, and an FAQ.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Project Services Delivery</span><span><b>Accountable:</b> Head of Project Services Delivery</span><span><b>Review cadence:</b> Reviewed annually</span><span><b>Status:</b> Client Guide</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../05-Delivery-Quality/customer-facing/Delivery-Lifecycle_Customer-Guide_Detailed_v1.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../05-Delivery-Quality/customer-facing/Delivery-Lifecycle_Customer-Guide_Detailed_v1.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<p>Welcome. This guide explains, in full, how de facto infotech runs your engagement from first conversation to live operation and beyond. It is the detailed companion to our short overview: where the overview gives you the map, this guide walks every step of the road — what happens in each phase, who does what, how quality is assured, how we keep you informed, how change is handled, and what we will ask of you.</p>
+<p>We do not improvise delivery. We deliver on <strong>Microsoft Success by Design</strong>, Microsoft's proven, review-driven method for implementing Dynamics 365 and the Power Platform, and we scope and trace every engagement against the <strong>Microsoft Business Process Catalog</strong>. This is the same way Microsoft and its FastTrack team expect implementations to run. It means your project speaks one language — the language of your business processes — from the first workshop to go-live.</p>
+<h2>What's in this guide</h2>
+<p>This guide covers, in order: the two Microsoft frameworks our method rests on; what process-first scoping means for you; our fit-to-standard default and why it protects you; a detailed walk through each of the five delivery phases; the reviews that govern progress; how we assure quality across your whole project; how we keep you informed; how scope change is handled; who does what, on both sides; what go-live and ongoing support look like; how we tailor the method to the size of your project; answers to common questions; and a glossary of the terms you will hear us use.</p>
+<h2>Why a shared method matters</h2>
+<p>Most implementation problems are not technical. They come from ambiguity — unclear scope, decisions no one remembers making, progress that looks fine until suddenly it isn't, and surprises that surface too late to fix cheaply. A shared, explicit method removes that ambiguity. It gives both sides the same picture of where the project is, the same definition of "done," and the same early-warning signals when something needs attention.</p>
+<p>Success by Design is that method. It has three properties that matter to you. It is <strong>phase-based</strong>, so the project moves in clear stages rather than as one long undifferentiated effort. It is <strong>review-driven</strong>, so progress is earned at checkpoints rather than assumed from activity. And it is <strong>process-anchored</strong> through the Business Process Catalog, so scope, design, build, testing, and acceptance all trace back to the same list of business processes. Together these mean nothing of substance moves forward until the work behind it is sound — and you can see that for yourself at every step.</p>
+<h2>The two foundations</h2>
+<p>Everything in this guide rests on two Microsoft frameworks. Understanding them in plain terms makes the rest easy to follow.</p>
+<h3>Success by Design (SBD)</h3>
+<p>Success by Design is Microsoft's implementation methodology, refined across thousands of Dynamics 365 and Power Platform projects. Rather than measuring progress by hours booked, SBD moves a project through <strong>five phases</strong> — Discover, Initiate, Implement, Prepare, and Operate — and assures it at structured checkpoints called <strong>reviews</strong>. Each review has a named approver, a fixed agenda, and a simple outcome: proceed, proceed with agreed conditions, or hold. Progress is earned at these gates, not assumed.</p>
+<p>For qualifying Dynamics 365 engagements, Microsoft's own <strong>FastTrack</strong> team contributes to the reviews. We align our delivery to FastTrack rather than duplicating it — which gives your project an additional, independent layer of Microsoft assurance at no extra cost to you.</p>
+<h3>The Business Process Catalog (BPC)</h3>
+<p>The Business Process Catalog is Microsoft's standardised library of end-to-end business processes. It describes how businesses actually run — scenarios such as <strong>Order to Cash</strong>, <strong>Source to Pay</strong>, <strong>Hire to Retire</strong>, and <strong>Acquire to Dispose</strong> — and breaks each down through a layered structure: end-to-end processes, then process areas, then individual business processes, down to detailed steps. It is maintained by Microsoft and used by partners worldwide as a common reference.</p>
+<p>We scope your project as a set of <strong>in-scope business processes from this catalog</strong>, rather than as a list of free-text requirements. One process area — <em>Administer to Operate</em>, covering environments, security, monitoring, and compliance — is included in every engagement by default, because every solution needs sound foundations.</p>
+<h2>Process-first: the unit of scope</h2>
+<p>This is the single most important idea in how we work, so it is worth being precise. We scope, estimate, design, build, and test in terms of <strong>business processes</strong>, not loose requirements. Every requirement, user story, design, test case, and item in the build backlog traces back to a process in the catalog.</p>
+<p>Working this way gives you three concrete benefits:</p>
+<ul>
+<li><strong>Scope you can see and agree on.</strong> Your project's scope is a list of named business processes, not a fog of features. You can read it, challenge it, and sign it off with confidence.</li>
+<li><strong>Change you can control.</strong> Because scope is a process list, a change is always one of two clear things: a process added to scope, or a deliberate departure from a standard process. Both are visible and both are decided deliberately (see <em>Changing scope along the way</em>).</li>
+<li><strong>Quality you can measure.</strong> A solution is assured by checking each in-scope process against the Microsoft standard and treating departures as explicit, well-understood exceptions. Progress is reported as processes designed, built, and tested — a real measure, not a feeling.</li>
+</ul>
+<h2>Fit-to-standard — our default position</h2>
+<p>Wherever a Microsoft standard process meets your need, we use it as-is. The standard process is already built, tested, supported, and safe to upgrade. We treat any departure from it as a deliberate, well-understood exception — a <strong>gap</strong> — that we size and agree with you explicitly, rather than building by reflex.</p>
+<p>A gap can take three forms, in increasing order of cost and risk: <strong>configuration</strong> (adjusting the standard within supported settings), <strong>extension</strong> (adding alongside the standard using supported tools), and <strong>customisation</strong> (building something bespoke). We are transparent about which is which, because they carry very different long-term costs.</p>
+<p>This matters to you directly. Standard processes are faster to deploy, cheaper to run, and far less likely to break at the next platform update. Customisation is where defects, cost, and upgrade-fragility concentrate. The proportion of your solution delivered fit-to-standard versus as customisation — what we call the <strong>fit-to-standard ratio</strong> — is one of the best early predictors of a smooth, low-cost, durable implementation. We track it, report it, and work to keep it high. Where your business genuinely needs something the standard does not offer, we build it deliberately — and you will always know which parts of your solution are standard and which are tailored.</p>
+<h2>Your delivery journey — the five phases in detail</h2>
+<p>Every engagement moves left to right through the five Success by Design phases. Each closes with a review that confirms the work is ready before the next phase begins. A project is never "started" by booking time — it begins the moment Discover closes with an agreed process list, and it advances only as each gate is passed.</p>
+<h3>Phase 1 · Discover</h3>
+<p><strong>Purpose:</strong> to confirm what we are building and on what terms, and to translate your requirements into an agreed list of in-scope business processes.</p>
+<p><strong>What happens.</strong> We validate your requirements with you and map them onto the Business Process Catalog. We confirm the approach, the commercial arrangement, and the shape of the engagement. We set up your project properly — the engagement, budget, and rate basis are recorded, the core team is named, and we check whether your project qualifies for Microsoft FastTrack.</p>
+<p><strong>Your involvement.</strong> Your decision-makers and process owners confirm priorities and the in-scope process list. This is light-touch but important — the process list agreed here is the baseline for everything that follows.</p>
+<p><strong>What you receive.</strong> An agreed in-scope process list (the scope baseline), a named team, and a project that is formally mobilised.</p>
+<p><strong>The gate — Mobilisation checkpoint.</strong> Approved when the in-scope processes are agreed with you, the contract and team are in place, and the project is set up. Only then does real delivery begin.</p>
+<h3>Phase 2 · Initiate</h3>
+<p><strong>Purpose:</strong> to lock the design and the plan. This phase contains the single most important review of the whole project.</p>
+<p><strong>What happens.</strong> We run <strong>fit-to-standard workshops</strong> — walking each in-scope process against the standard product, with your process owners in the room. For each process we confirm it is fit-to-standard or record a gap, with a user story describing what is needed. In parallel we design the <strong>solution blueprint</strong>: the architecture, data model, integrations, security model, and environment/release approach, all structured by process area. We baseline the work breakdown, schedule, resource plan, and budget against the agreed process list, and we open the project's RAID log (see <em>Keeping you informed</em>).</p>
+<p><strong>Your involvement.</strong> This is the most intensive phase for your team. Process owners attend the fit-to-standard workshops; decisions made here shape the entire build, so timely, authoritative input is valuable.</p>
+<p><strong>What you receive.</strong> A solution blueprint, a confirmed and process-mapped scope (fit vs gap), a baselined plan and schedule, and agreed acceptance criteria and change-control process — all in writing.</p>
+<p><strong>The gate — Solution Blueprint Review.</strong> The most important review. Approved by your project manager (for the plan and budget) and our solution architect (for the blueprint). It confirms every in-scope process is classified fit or gap, the design is sound against Microsoft guidance and our standards, the plan is baselined, and the controls are in place.</p>
+<h3>Phase 3 · Implement</h3>
+<p><strong>Purpose:</strong> to build and test the solution, process area by process area.</p>
+<p><strong>What happens.</strong> We carry out detailed design, configuration and build, and unit testing — in iterative cycles, organised by process area. The work is governed by periodic <strong>Implementation Reviews</strong>: process-area-specific checkpoints run to a depth proportionate to the risk of each area. For larger or integrated work these reviews cover, as a minimum, <strong>data</strong> (the data model, migration, volumes, and quality), <strong>integration</strong> (interfaces, patterns, error handling, and performance), <strong>security</strong> (roles, data access, and compliance), <strong>application lifecycle and environments</strong> (how the solution is built, tested, and released), and <strong>testing and performance</strong> (the test strategy and its coverage against your processes).</p>
+<p><strong>Your involvement.</strong> Periodic — reviewing progress at the Implementation Reviews, clarifying process detail, and beginning to prepare your people for the change ahead.</p>
+<p><strong>What you receive.</strong> Working, tested solution increments, reviewed as they are built, with progress visible as process coverage.</p>
+<p><strong>The gate — Implementation Reviews.</strong> Approved by our solution architect with your project manager. A problem found in one process area holds <em>that area</em> where it can be isolated — not your whole project.</p>
+<h3>Phase 4 · Prepare</h3>
+<p><strong>Purpose:</strong> to prove the solution end-to-end and get ready for go-live.</p>
+<p><strong>What happens.</strong> We run integration testing and <strong>user acceptance testing (UAT)</strong> as process walkthroughs against your agreed acceptance criteria, plus performance, security, and where relevant load validation. We deliver process-based training, triage and resolve defects, and plan the cutover and rollback. We agree the support and hypercare model and brief the team that will support you.</p>
+<p><strong>Your involvement.</strong> Significant — your people run the UAT walkthroughs against real processes, attend training, and confirm the solution does what was agreed. Your acceptance here is what authorises go-live.</p>
+<p><strong>What you receive.</strong> A tested and accepted solution, trained users, and a rehearsed, approved go-live plan.</p>
+<p><strong>The gate — Go-live Readiness Review.</strong> Approved by your project manager and counter-signed by our practice head for solution quality. It confirms everything is built and tested to our quality bar, no critical defects are open without an agreed plan, and cutover, rollback, training, and support are all ready.</p>
+<h3>Phase 5 · Operate</h3>
+<p><strong>Purpose:</strong> to go live cleanly, stabilise, and transition to steady-state support.</p>
+<p><strong>What happens.</strong> We execute the go-live and run <strong>hypercare</strong> — an intensive support window during which we stay close while your people settle in. We transfer open items to support with named owners, record your acceptance against the process-based criteria, complete knowledge transfer, deliver the runbook, and monitor adoption process by process. Within two weeks of go-live we run a <strong>post-implementation review</strong> capturing what worked, what we would improve, and lessons that feed back into how we serve you.</p>
+<p><strong>Your involvement.</strong> Using the solution, raising and prioritising any early issues, and confirming acceptance.</p>
+<p><strong>What you receive.</strong> A live solution, a runbook organised by process, an agreed support model, and a clean handover.</p>
+<p><strong>The gate — Operate transition.</strong> Approved on your acceptance. Confirms go-live is done, hypercare is complete, acceptance is recorded, and every open item has an owner in support.</p>
+<h2>The reviews that govern your project</h2>
+<p>The reviews are where quality is assured. They exist so that no problem reaches you as a surprise. Each has a clear purpose and a named approver, and each ends in one of three outcomes: <strong>proceed</strong>, <strong>proceed with conditions</strong> (specific actions, each with an owner and a date), or <strong>hold</strong>. Our PMO chairs the reviews independently of the delivery team — referee, not player — so the assessment is honest.</p>
+<table>
+<thead>
+<tr>
+<th>Review</th>
+<th>When</th>
+<th>Approver(s)</th>
+<th>What it confirms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mobilisation checkpoint</strong></td>
+<td>End of Discover</td>
+<td>Delivery Operations</td>
+<td>The in-scope process list is agreed with you; contract, budget, and team are in place; the project is set up.</td>
+</tr>
+<tr>
+<td><strong>Solution Blueprint Review</strong></td>
+<td>End of Initiate</td>
+<td>Project Manager + Solution Architect</td>
+<td>Every in-scope process is fit or an agreed gap; the architecture, data, integration, and security design is sound; plan and budget baselined; controls in place.</td>
+</tr>
+<tr>
+<td><strong>Implementation Reviews</strong></td>
+<td>During Implement</td>
+<td>Solution Architect + Project Manager</td>
+<td>Process-area checkpoints on data, integration, security, environments, and testing. A failed topic holds that area, not the project.</td>
+</tr>
+<tr>
+<td><strong>Go-live Readiness Review</strong></td>
+<td>End of Prepare</td>
+<td>Project Manager + Practice Head</td>
+<td>Built, tested, and accepted; no critical defects open without a plan; cutover, rollback, training, and support ready.</td>
+</tr>
+<tr>
+<td><strong>Operate transition</strong></td>
+<td>Within Operate</td>
+<td>Delivery Operations</td>
+<td>Go-live done; hypercare complete; acceptance recorded; open items owned in support.</td>
+</tr>
+</tbody>
+</table>
+<h2>How we assure quality across your whole project</h2>
+<p>The reviews assure each engagement. Behind them sits a wider assurance system that lets us see across all our projects at once and intervene early. For your project, this shows up as three layers working together.</p>
+<p>First, the <strong>SBD reviews</strong> assure that the design is sound and the build is on track, process by process — with the Business Process Catalog giving an objective yardstick (the standard process). Second, a <strong>project health review</strong> asks whether your project specifically is on track and well-run, refreshed weekly when attention is needed and less often when all is well. Third, a <strong>portfolio view</strong> lets our leadership see where risk is concentrating across all engagements, so methods and support improve over time.</p>
+<p>Two disciplines make quality measurable on your project. <strong>Traceability</strong>: every requirement, design, and test case traces to a business process, so nothing is built that does not map to agreed scope, and nothing in scope ships untested. <strong>Test coverage</strong>: test plans are organised by process and coverage is reported as in-scope processes tested versus total, with UAT run as process walkthroughs. You can always see how much of your solution has been proven.</p>
+<h2>Keeping you informed</h2>
+<p>You will never have to ask where your project stands. Every engagement reports on a single weekly rhythm, in one consistent format, tagged with the current phase.</p>
+<p><strong>The weekly status.</strong> Each report carries an <strong>overall status</strong> — green, amber, or red — with a one-line reason and the current phase, plus separate status flags for <strong>schedule, budget, scope, and risk</strong>. It shows <strong>process coverage</strong> (in-scope processes designed, built, and tested — the clearest measure of real progress), the <strong>top risks and issues</strong>, the <strong>next milestones and the next review</strong>, and any decisions we need from you.</p>
+<p><strong>The RAID log.</strong> Behind the status we maintain a live <strong>RAID log</strong> — Risks, Assumptions, Issues, and Dependencies — that is a required input to every review. Risks are scored on likelihood and impact; anything serious escalates automatically so the right people see it early. Assumptions are recorded at the blueprint stage; a broken assumption becomes an issue or a change request. Issues have owners and dates. Dependencies — including commitments on your side — are tracked closely, because they are the most common cause of slippage.</p>
+<p><strong>When something goes wrong.</strong> If a project ever turns red, we do not wait. A recovery owner is named within <strong>24 hours</strong>, and a written recovery plan — root cause, options, milestones, and a target date to return to amber — follows within <strong>48 hours</strong>. The project is then reviewed weekly until it recovers, with visibility to our leadership. No red project is ever a surprise, to you or to us.</p>
+<h2>Changing scope along the way</h2>
+<p>Scope change is normal on any real project. <em>Uncontrolled</em> change is what damages timelines and budgets — so we make change visible and deliberate. Because we work process-first, a change is always one of two clear things: <strong>a process added to scope, or a deliberate departure from a standard process.</strong> Neither begins without a logged, approved change request that records the change, its impact on scope, schedule, budget, and the commercial treatment.</p>
+<p>The level of approval scales with the size of the change, so small adjustments stay fast and large ones get proper scrutiny:</p>
+<table>
+<thead>
+<tr>
+<th>Change size</th>
+<th>How it is handled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minor, no commercial impact</td>
+<td>Logged by the project manager and absorbed; no paperwork delay.</td>
+</tr>
+<tr>
+<td>Moderate effort or any commercial impact</td>
+<td>Agreed between your project manager and ours before any work starts.</td>
+</tr>
+<tr>
+<td>Significant — affecting contract value</td>
+<td>Escalated for senior and commercial sign-off on both sides.</td>
+</tr>
+</tbody>
+</table>
+<p>Every approved change updates the process list and the baselined plan. The change log is reconciled at the Go-live Readiness Review, and any material design change re-opens the relevant Implementation Review. You are never billed for, or surprised by, scope you did not approve.</p>
+<h2>Who does what</h2>
+<p>A good implementation is a partnership with clear roles on both sides.</p>
+<p><strong>On our side.</strong> A <strong>project manager</strong> owns the engagement — the plan, schedule, budget, and your day-to-day relationship across all five phases. A <strong>solution architect</strong> owns the solution design, leads the fit-to-standard workshops and the blueprint, and signs off the technical quality. <strong>Practice consultants</strong> do the configuration and build. Our <strong>PMO</strong> owns the method and chairs the reviews independently, and <strong>Delivery Operations</strong> keeps the engagement properly set up and resourced.</p>
+<p><strong>On your side.</strong> A <strong>project sponsor</strong> owns the business outcome and unblocks decisions. A <strong>product owner / lead</strong> prioritises and makes timely decisions day to day. <strong>Process owners and subject-matter experts</strong> bring the deep knowledge of how your business works and attend the fit-to-standard workshops. <strong>Test users</strong> run UAT against real processes. The clearer and more available these roles are, the faster and smoother the project runs.</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>We lead</th>
+<th>You lead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreeing the in-scope process list</td>
+<td>●</td>
+<td>● (joint)</td>
+</tr>
+<tr>
+<td>Fit-to-standard workshops &amp; blueprint</td>
+<td>●</td>
+<td>Process owners attend</td>
+</tr>
+<tr>
+<td>Configuration, build, and unit testing</td>
+<td>●</td>
+<td></td>
+</tr>
+<tr>
+<td>User acceptance testing</td>
+<td>Support &amp; coordinate</td>
+<td>●</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>●</td>
+<td>Attendance &amp; rollout</td>
+</tr>
+<tr>
+<td>Go-live decision</td>
+<td>Recommend</td>
+<td>● Accept</td>
+</tr>
+<tr>
+<td>Ongoing support &amp; adoption</td>
+<td>●</td>
+<td>Use &amp; feedback</td>
+</tr>
+</tbody>
+</table>
+<h2>Go-live and beyond</h2>
+<p>The Operate phase is built around a clean handover, not an abrupt finish. Before we step back, you receive a <strong>runbook organised by process</strong>, a <strong>knowledge-transfer session</strong> with the team that will support you, an agreed <strong>support model and service levels</strong>, and a defined <strong>hypercare window</strong> during which we stay close while your people settle in. Adoption is monitored process by process, and the <strong>post-implementation review</strong> captures lessons that improve how we serve you next time.</p>
+<p>If your engagement includes ongoing <strong>managed services</strong> or a <strong>Cloud Solution Provider (CSP)</strong> arrangement, recurring support then continues on a steady service-management cadence, carrying forward the disciplines established during delivery — so the transition from project to business-as-usual is seamless.</p>
+<h2>Tailoring the method to your project</h2>
+<p>One method, proportionate control. The reviews are always run; their depth scales to the size and risk of the work.</p>
+<ul>
+<li><strong>Small projects.</strong> Reviews run as a lightweight checklist; Discover and Initiate may be combined into a single mobilisation, fit-to-standard, and blueprint session over a small process set.</li>
+<li><strong>Standard projects.</strong> The full five-phase lifecycle on the agreed process list.</li>
+<li><strong>Large, multi-team, integrated, or fixed-price projects.</strong> The full lifecycle plus mandatory process-area Implementation Reviews and, where eligible, Microsoft FastTrack engagement.</li>
+</ul>
+<p>You always get the same method and the same assurance — you never pay for more ceremony than your project needs.</p>
+<h2>What we ask of you</h2>
+<p>Great implementations are partnerships. The method works best when both sides hold up their part. From you, we ask:</p>
+<ul>
+<li><strong>Decision-makers and process owners</strong> available for the Discover and fit-to-standard workshops — this is where scope and design are set, and your input here shapes everything downstream.</li>
+<li><strong>Timely decisions</strong> on the items we flag in the weekly status, so the project keeps moving.</li>
+<li><strong>Engagement in testing</strong>, running the user acceptance walkthroughs against your real processes.</li>
+<li><strong>A named sponsor and product owner</strong> empowered to prioritise and unblock.</li>
+<li><strong>Honest, early conversation</strong> when something changes on your side — a shifted priority, a new constraint, a dependency at risk. The earlier we know, the more cleanly we can adjust.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<p><strong>Why scope by process instead of by requirements?</strong> Because processes are how your business actually runs, and they keep scope, design, build, testing, and acceptance all speaking one language. It makes scope visible, change controllable, and progress measurable — and it lets us reuse Microsoft's tested standard processes wherever they fit.</p>
+<p><strong>What if the standard doesn't do what we need?</strong> Then we build a gap — deliberately, sized and agreed with you. Fit-to-standard is the default, not a rule; the point is that every departure is a conscious choice with its cost understood, not an accident.</p>
+<p><strong>Can we change our minds during the project?</strong> Yes. Change is normal and welcome — we simply handle it through change control so its impact is visible and agreed before work starts. Nothing changes silently.</p>
+<p><strong>How will we know if the project is in trouble?</strong> From the weekly status and, if a project turns red, from the 24/48-hour escalation. Our method is designed specifically so that problems surface early, while they are still cheap to fix.</p>
+<p><strong>What happens after go-live?</strong> Hypercare, a clean handover with a runbook and knowledge transfer, and — if agreed — ongoing managed support. We don't disappear at go-live.</p>
+<p><strong>Do we need to know Success by Design to work with you?</strong> No. We run the method; this guide is all you need to understand it. Your job is to bring deep knowledge of your business and to engage at the points where your input matters most.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Success by Design (SBD)</strong> — Microsoft's review-driven implementation methodology; the five-phase backbone of your project.</li>
+<li><strong>Business Process Catalog (BPC)</strong> — Microsoft's standard library of business processes; the basis on which we scope and trace your engagement.</li>
+<li><strong>Process-first</strong> — scoping, designing, building, and testing in terms of business processes rather than free-text requirements.</li>
+<li><strong>Fit-to-standard</strong> — using a Microsoft standard process as-is; our default, because it is tested, supported, and upgrade-safe.</li>
+<li><strong>Gap</strong> — a deliberate, agreed departure from a standard process, classified as configuration, extension, or customisation.</li>
+<li><strong>Fit-to-standard ratio</strong> — the proportion of your solution delivered as standard versus customisation; a leading indicator of cost and durability.</li>
+<li><strong>Blueprint</strong> — the agreed solution design (architecture, data, integration, security, environments), structured by process area.</li>
+<li><strong>RAID</strong> — the running log of Risks, Assumptions, Issues, and Dependencies that keeps the project honest.</li>
+<li><strong>UAT</strong> — user acceptance testing, run as process walkthroughs against agreed acceptance criteria.</li>
+<li><strong>Cutover</strong> — the planned switch from the old way of working to the new solution at go-live.</li>
+<li><strong>Hypercare</strong> — the intensive support window immediately after go-live.</li>
+<li><strong>Runbook</strong> — the operating documentation, organised by process, that your support team uses to run the solution.</li>
+<li><strong>Post-implementation review (PIR)</strong> — the structured lessons-learned review run shortly after go-live.</li>
+<li><strong>FastTrack</strong> — Microsoft's own assurance programme for qualifying Dynamics 365 engagements, which we align to.</li>
+<li><strong>CSP / Managed services</strong> — ongoing support and service arrangements for after go-live.</li>
+</ul>
+<hr />
+<p><em>de facto infotech is a Microsoft Solution Partner. We deliver on Microsoft Success by Design and the Microsoft Business Process Catalog so your implementation runs the way Microsoft intends — process-first, review-assured, and built to last.</em></p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

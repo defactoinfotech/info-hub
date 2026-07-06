@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System 09 — Enhancement Pass &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="_hub.html">09 · Systems &amp; Tooling</a><span class="sep">/</span><span>System 09 — Systems &amp; Tooling: Enhancement Pass Report v1</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 09 · Enhancement Pass</div>
+    <h1>System 09 — Enhancement Pass</h1>
+    <div class="sub">Company Operating System · System 09 of 09 — a non-substantive enhancement pass over the narrative, the three tooling policies, the spec, and the system-of-record map.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> CEO</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> One-off</span><span><b>Status:</b> Enhancement record · 1 Jul 2026</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../09-Systems-Tooling/System-09-Enhancement_Report_v1.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../09-Systems-Tooling/System-09-Enhancement_Report_v1.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 09 of 09</strong> <em>Owner: CEO · Prepared by: System 09 enhancement pass · 1 July 2026</em></div>
+    <div class="prose">
+
+<blockquote>This report records an enhancement pass over System 09 (the system narrative, the three tooling policies, the Data Backbone &amp; Access Spec, and the System-of-Record Map). It documents the <strong>changes applied in this pass</strong> (all non-substantive — no tooling, security, or governance position was altered) and the <strong>decisions that remain</strong> for the Owner (CEO) and IT. It follows the same method used for the System 06 pass. Drafting assistance, not legal advice.</blockquote>
+<hr />
+<h2>1. What this pass did</h2>
+<p>Every document in System 09 was assessed across four dimensions: <strong>content strength, framework coverage, internal consistency / cross-references, and brand formatting.</strong> Findings split cleanly into two buckets:</p>
+<ul><li><strong>Objectively-correct fixes</strong> — stale document banners, legacy cross-reference IDs, missing header IDs, and missing audit trails. These have one right answer and were <strong>applied in this pass</strong>.</li><li><strong>Decision items</strong> — anything that names a system of record, sets an SLA or target, or ratifies a position. These were <strong>not touched</strong>; they are catalogued in §3 for the Owner (CEO) and IT.</li></ul>
+<p>The markdown sources are the source of truth; every edited policy was re-rendered to its Royale-branded HTML through the standard <code>generators/build_cos.py</code> pipeline. No files were deleted; no policy or stack positions were changed.</p>
+<hr />
+<h2>2. Changes applied in this pass (non-substantive)</h2>
+<table><thead><tr><th>#</th><th>Change</th><th>Files affected</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td><strong>Corrected the document-status banners.</strong> POL-09-01 and POL-09-03 carried "SUPERSEDED — promoted to the library … do not edit here," pointing at <code>Business/policies-procedures/</code> — a location that, after the 27 Jun 2026 single-project merge, exists only under <code>_archive/</code> as the audit record. The banners now correctly state these per-system copies are the <strong>live working drafts</strong>, with the former library copies (POL-SEC-003, POL-SEC-007) named as the audit/authoring record.</td><td>POL-09-01, POL-09-03</td><td>The old banners told editors not to touch the live, ratification-bound documents.</td></tr><tr><td>2</td><td><strong>Reconciled legacy cross-reference IDs to OS IDs.</strong> Replaced the legacy <code>P01</code>–<code>P08</code> codes with their canonical <code>POL-06-01</code>–<code>POL-06-08</code> equivalents throughout the three policies (13 references). The already-canonical <code>POL-03-01/02</code>, <code>POL-04-02</code>, and <code>POL-09-0N</code> IDs were left unchanged.</td><td>POL-09-01, POL-09-02, POL-09-03</td><td>The tooling policies cited System 06 policies by a retired short-code scheme rather than the register IDs.</td></tr><tr><td>3</td><td><strong>Stamped the canonical policy IDs on the header line.</strong> Each policy header read only "System 09 · Tooling Policy"; it now carries the register ID (<code>POL-09-01</code> / <code>POL-09-02</code> / <code>POL-09-03</code>), matching the System 06 convention.</td><td>POL-09-01, POL-09-02, POL-09-03</td><td>The policies were the only System 09 instruments with no ID on the page.</td></tr><tr><td>4</td><td><strong>Added version-history tables</strong> to all three policies (none had one). Each records the v0.1 draft and this non-substantive 0.1.1 pass.</td><td>POL-09-01, POL-09-02, POL-09-03</td><td>An audit trail is a prerequisite for ratification.</td></tr><tr><td>5</td><td><strong>Re-rendered the three edited policies</strong> to Royale-branded HTML via <code>build_cos.py</code>.</td><td>POL-09-01/02/03 HTML</td><td>Brand consistency and to carry the fixes into the published artefacts.</td></tr></tbody></table>
+<p>The system narrative, the Data Backbone &amp; Access Spec, and the System-of-Record Map carried <strong>no objective defects</strong> (no stale banners, no legacy IDs, correct casing and links) and were left untouched.</p>
+<hr />
+<h2>3. Decisions that remain — for the Owner (CEO) and IT</h2>
+<p>These were deliberately <strong>not changed</strong>. They are the open items the narrative already flags as <code>[gap]</code>, <code>[propose:]</code>, <code>[CEO to set]</code>, or <code>[confirm]</code>, ordered by how much they block the system being real rather than declared. Items 1–2 are the ones that most block completion.</p>
+<h3>3.1 — Name the two missing systems of record: PSA and HRIS (D2) — ✅ RESOLVED (1 Jul 2026)</h3>
+<p><strong>Decision taken by the Owner (CEO):</strong> the two <code>[gap]</code> systems of record are now named. <strong>Delivery (System 05) = D365 Project Management &amp; Accounting</strong> (the project module of D365 Finance &amp; Operations, run alongside Azure DevOps, which keeps the BPC process work items and source control); <strong>People (System 02) = Dynamics 365 Human Resources</strong>. Both sit on D365 Finance &amp; Operations, so no Microsoft-native exception is required, and PMA co-locates with the finance ledger for tight cost/margin integration. D365 HR aligns with the Job Taxonomy's existing Job Type (HR) model; it is paired with a payroll integration for Indian statutory payroll (PF/ESI/PT/TDS/gratuity). Applied to the System-of-Record Map (now <strong>v0.2</strong>), the System 09 narrative (map table, data-backbone table, and D2), and the Data Backbone &amp; Access Spec; all re-rendered.</p>
+<h3>3.2 — Confirm the system-of-record map and its owners (D1) — ⏳ MOSTLY RESOLVED (1 Jul 2026)</h3>
+<p>With §3.1 closed, the Delivery and People rows are now <strong>Confirmed</strong> with named owners (Head of Project Services Delivery; Head of People &amp; Culture) on the map v0.2. The <strong>one row still open</strong> is the <strong>Finance / ERP ledger</strong> (System 03) — very likely D365 Finance &amp; Operations, since it co-locates PMA and HR, but that is a System 03 confirmation, deliberately not decided here. The <strong>Reporting / BI</strong> row (Power BI shared model) remains a build item (§3.5), not a selection. Once Finance is confirmed, the map is complete.</p>
+<h3>3.3 — Ratify the joiner / mover / leaver SLAs (D5)</h3>
+<p>The narrative and spec propose <strong>leaver revoke = same day</strong>, <strong>mover recut within 3 days</strong>, <strong>joiner provisioned day one</strong>. These are <code>[propose:]</code> starting positions; confirm them so JML runs to a real SLA (a common audit gap).</p>
+<h3>3.4 — Set the tooling spend-review cadence (D6)</h3>
+<p>Licence and spend review against the Finance budget is proposed as <strong>quarterly</strong> <code>[propose:]</code>. Confirm the cadence.</p>
+<h3>3.5 — Stand up the reporting layer (D4)</h3>
+<p>The scorecard-to-source mapping is defined, but the <strong>Power BI semantic model</strong> that assembles the measures is a build commitment, not yet stood up. This is the precondition for the System 01 scorecard being fed rather than hand-assembled. Not a drafting item — a delivery item to schedule.</p>
+<h3>3.6 — Ratify Microsoft-native-by-default and open the exceptions register (D3)</h3>
+<p>The default stack by layer is set. Ratifying it and opening the exceptions register (so non-Microsoft tools are recorded and justified) turns the default into an enforced rule.</p>
+<h3>3.7 — Two counsel / IT <code>[confirm]</code> items in the policies</h3>
+<ul><li><strong>POL-09-01</strong> states it "implements ISO 27001 access controls <code>[confirm]</code>." Confirm that ISO 27001 is the control framework of reference — this ties to the System 06 ISO 27001 roadmap (currently <code>[propose: FY27-28]</code>).</li><li><strong>POL-09-03</strong> leaves <strong>RPO / RTO targets</strong> as <code>[confirm targets]</code>. The System 06 pass carries <strong>RTO 24h / RPO 4h</strong> as proposed annual targets; set these per critical system and reconcile the two documents.</li></ul>
+<h3>3.8 — Ratification status (noted, not changed)</h3>
+<p>The narrative shows the D1–D6 decision list as <strong>"Ratified · 6 Jun 2026"</strong> while D1 and D2 remain open <code>[gap]</code>s and several targets remain <code>[propose:]</code>. This matches five peer systems (01, 02, 03, 07, 08), so it was <strong>not</strong> flipped in this pass. Worth the Owner (CEO) confirming whether the decision list is genuinely ratified given the open gaps, or whether — as with Systems 05 and 06 — it should read "Draft for ratification" until PSA/HRIS are named. The three policies themselves remain <strong>Draft v0.1 for counsel review</strong>.</p>
+<hr />
+<h2>4. Remaining non-substantive work (safe, but lower priority)</h2>
+<table><thead><tr><th>Item</th><th>Status / blocker</th></tr></thead><tbody><tr><td>Refresh the Policy Register and the System 09 On-a-Page to reflect the header-ID stamps and version histories.</td><td>Editorial; run <code>build_policy_register.py</code> / <code>onepage_nine.py</code> when convenient.</td></tr><tr><td>Update the <strong>System-of-Record Map (xlsx v0.1)</strong> once PSA/HRIS are named (§3.1).</td><td>Blocked on the D2 decision — substantive, so left for after the CEO/IT call.</td></tr><tr><td>Deepen the thin narrative sections (System 09 is the shortest of the nine).</td><td>Out of scope for this non-substantive pass; a content-expansion pass can follow if wanted.</td></tr></tbody></table>
+<hr />
+<h2>5. Net assessment</h2>
+<p>System 09 is the thinnest system in the set, but its three tooling policies are structurally sound and — after this pass — internally consistent, correctly ID'd against the register, and carry an audit trail. Its open items are genuine <strong>Owner (CEO) / IT decisions</strong> (name PSA and HRIS, confirm the map owners, ratify the JML SLAs and spend cadence, stand up the Power BI reporting layer) plus <strong>two <code>[confirm]</code> items</strong> (ISO 27001 as the control framework; RPO/RTO targets) — not drafting defects. This pass cleared the objectively-fixable defects (stale "do-not-edit" banners on the live drafts, legacy cross-reference IDs, missing header IDs, missing version histories) and brought the brand rendering into line. The substantive decisions are now isolated and ready for the Owner (CEO) and IT.</p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

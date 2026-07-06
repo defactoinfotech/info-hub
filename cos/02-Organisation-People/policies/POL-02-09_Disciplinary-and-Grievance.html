@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disciplinary Action & Grievance Policy &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>Policies</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System</div>
+    <h1>Disciplinary Action & Grievance Policy</h1>
+    
+    <div class="meta"><span><b>Owner (Responsible):</b> Head of Human Resources</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Annual</span><span><b>Status:</b> Canonical</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../02-Organisation-People/policies/POL-02-09_Disciplinary-and-Grievance/POL-02-09_Disciplinary-and-Grievance.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../02-Organisation-People/policies/POL-02-09_Disciplinary-and-Grievance/POL-02-09_Disciplinary-and-Grievance.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<blockquote>
+<p><strong>System 02 · POL-02-09 — Disciplinary &amp; Grievance.</strong> Live canonical of record, carried into System 02 and numbered on 3 July 2026. Prior/related versions are in <code>_source-library/</code> and <code>_archive/</code>.</p>
+</blockquote>
+<h1>Disciplinary Action &amp; Grievance Policy</h1>
+<p><strong>Entity:</strong> de facto infotech Pvt. Ltd.
+<strong>Policy title:</strong> Disciplinary Action &amp; Grievance Policy
+<strong>Version:</strong> 0.1 (draft for review)
+<strong>Effective date:</strong> 2026-06-02
+<strong>Next review:</strong> 2027-06-02
+<strong>Policy owner:</strong> Head of Human Resources
+<strong>Approver:</strong> Chief Executive Officer
+<strong>Classification:</strong> Internal</p>
+<hr />
+<h2>1. Philosophy</h2>
+<p>Most workplaces reach for discipline and grievance procedures only when something has already gone wrong. We see them differently. A disciplinary procedure is the firm's promise that a person will not be punished without first being heard. A grievance procedure is the firm's promise that a person who raises a concern will be taken seriously and not made to suffer for raising it. Both procedures exist to protect fairness, not to deliver punishment.</p>
+<p>de facto infotech sells trust before it sells software. The same standard we apply to a client's data — handle it carefully, act on the facts, keep a record — is the standard we apply to a colleague facing an allegation or carrying a grievance. We would rather take an extra week to reach a fair outcome than reach a fast one we cannot stand behind.</p>
+<p>This policy is built on a single principle that Indian law and basic decency both demand: <strong>no one is condemned unheard.</strong> The procedures that follow translate that principle into specific, time-bound steps. They are deliberately ordinary. A fair process does not need to be dramatic; it needs to be consistent, documented, and the same for everyone regardless of grade, billing rate, or who they report to.</p>
+<p>We hold two commitments in tension and resolve them in favour of fairness every time. We will act decisively when conduct or performance harms the firm, our clients, or our colleagues. And we will never let the urge to act decisively override a person's right to know the case against them, to respond to it, and to appeal the outcome.</p>
+<h2>2. Introduction</h2>
+<p>This policy sets out how de facto manages two related but distinct situations:</p>
+<ul>
+<li><strong>Discipline</strong> — where the firm has a concern about a person's conduct or performance and considers whether formal action is warranted.</li>
+<li><strong>Grievance</strong> — where a person has a concern, complaint, or dispute about their work, working conditions, or treatment that they want the firm to address.</li>
+</ul>
+<p>The objectives of this policy are to:</p>
+<ul>
+<li>Give every person a fair, consistent, and confidential process when they are subject to a disciplinary concern or when they raise a grievance.</li>
+<li>Embed the principles of natural justice into every formal action the firm takes against an individual.</li>
+<li>Set clear, time-bound stages so that neither discipline nor grievance is left to drift.</li>
+<li>Define who decides, who hears an appeal, and how records are kept.</li>
+<li>Reduce the need for formal action by resolving most issues informally and early.</li>
+</ul>
+<p>This policy is read alongside the employment contract, the offer letter, the <strong>Code of Conduct</strong>, the <strong>POSH Policy</strong>, the <strong>Attendance Policy</strong>, and the <strong>Leave Policy</strong>. Where a specialised procedure governs a particular kind of complaint — most importantly the POSH Policy for sexual harassment — that procedure takes precedence over the general grievance route in this policy. Section 10 sets out how the routes interact.</p>
+<p>This is a living document. The policy owner updates it as the firm's delivery model, headcount, and legal environment evolve, with prior intimation through internal channels. Changes are tracked in the version history at Section 13.</p>
+<h2>3. Scope and applicability</h2>
+<h3>3.1 Who is covered</h3>
+<p>This policy applies to:</p>
+<ul>
+<li>All full-time, part-time, and probationary employees, irrespective of role, grade, location, or reporting line.</li>
+<li>All Project Managers, Tech Leads, Practice Leads, Delivery Heads, and members of the leadership team, in their capacity as employees.</li>
+<li>Interns, apprentices, and trainees, with the procedural protections in this policy applying to them in full.</li>
+</ul>
+<p>Contractors, sub-contractors, and vendor-supplied personnel are not subject to the firm's internal disciplinary procedure. Concerns about their conduct are handled through the engaging vendor under the <strong>Vendor Management Policy</strong> and the relevant contract. Such personnel may, however, raise a grievance about their treatment on a de facto engagement through the manager sponsoring their engagement.</p>
+<h3>3.2 What is covered</h3>
+<ul>
+<li><strong>Disciplinary matters:</strong> conduct or performance that falls short of the standards set in the Code of Conduct, the employment contract, or any firm policy, including (without limitation) misconduct, repeated underperformance, breach of confidentiality, and breach of client or Microsoft partner obligations.</li>
+<li><strong>Grievances:</strong> any concern, complaint, or dispute raised by an individual about their work, working conditions, terms of employment, health and safety, or treatment by a colleague or manager — except matters routed to a specialised procedure under Section 10.</li>
+</ul>
+<h3>3.3 What is out of scope</h3>
+<ul>
+<li><strong>Sexual harassment</strong>, which is handled exclusively under the POSH Policy and its Internal Committee.</li>
+<li><strong>Performance ratings and routine appraisal feedback</strong>, which are handled through the performance management cycle unless they escalate to a formal capability concern under Section 6.</li>
+<li><strong>Statutory disputes</strong> that, by law, must be raised before a conciliation officer, labour authority, or court — although the firm will always attempt internal resolution first.</li>
+</ul>
+<h2>4. Definitions</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Natural justice</strong></td>
+<td>The two core fairness principles the firm holds itself to: a person's right to be heard before a decision is taken against them (<em>audi alteram partem</em>), and the right to an unbiased decision-maker (<em>nemo judex in causa sua</em>).</td>
+</tr>
+<tr>
+<td><strong>Misconduct</strong></td>
+<td>Conduct that breaches the Code of Conduct, the employment contract, or a firm policy. Categorised in Section 5.4 as ordinary misconduct or gross misconduct.</td>
+</tr>
+<tr>
+<td><strong>Gross misconduct</strong></td>
+<td>Misconduct so serious that it destroys the trust essential to the employment relationship and may justify dismissal without prior warnings. Examples in Section 5.4.</td>
+</tr>
+<tr>
+<td><strong>Underperformance</strong></td>
+<td>A sustained failure to meet the reasonable, communicated requirements of a role, distinct from a one-off mistake.</td>
+</tr>
+<tr>
+<td><strong>Suspension</strong></td>
+<td>A temporary, precautionary removal from active duties on full pay while an investigation proceeds. It is not a penalty and implies no finding of guilt.</td>
+</tr>
+<tr>
+<td><strong>Grievance</strong></td>
+<td>A concern, complaint, or dispute an individual formally raises and asks the firm to resolve.</td>
+</tr>
+<tr>
+<td><strong>Disciplinary authority</strong></td>
+<td>The person empowered to decide the outcome of a disciplinary case at a given stage, per the matrix in Section 8.</td>
+</tr>
+<tr>
+<td><strong>Appeal authority</strong></td>
+<td>The person who hears an appeal — always someone other than, and senior to, the original decision-maker.</td>
+</tr>
+<tr>
+<td><strong>Working day</strong></td>
+<td>Any day other than a Sunday or a gazetted holiday observed by the firm.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Principles that govern every case</h2>
+<h3>5.1 The principles of natural justice</h3>
+<p>Every formal action under this policy observes the following, without exception:</p>
+<ul>
+<li>The individual is told, in writing, the specific allegation or concern against them and the evidence relied on.</li>
+<li>The individual is given a genuine opportunity to respond before any decision is taken.</li>
+<li>The person deciding the outcome is not the same person who raised, investigated, or has a personal stake in the matter.</li>
+<li>The individual may be accompanied at any formal hearing by a colleague of their choice.</li>
+<li>The outcome is communicated in writing, with reasons, and with the right of appeal.</li>
+</ul>
+<h3>5.2 Proportionality</h3>
+<p>The response always fits the matter. A first, minor lapse is met with informal counselling or a written warning, not dismissal. Penalties escalate only where conduct or performance does not improve, or where the seriousness of a single act justifies it. The firm does not apply a heavier penalty than a reasonable employer would in the same circumstances.</p>
+<h3>5.3 Consistency and non-discrimination</h3>
+<p>Like cases are treated alike. The procedure and the standard of proof do not change with a person's grade, billing value, tenure, or relationship with leadership. No action under this policy may be taken on grounds prohibited by law or by the Code of Conduct, including a person's gender, religion, caste, disability, or the fact that they have previously raised a grievance or a POSH complaint.</p>
+<h3>5.4 Categories of misconduct</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Illustrative examples (not exhaustive)</th>
+<th>Typical first response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ordinary misconduct</strong></td>
+<td>Unauthorised absence, persistent lateness, minor policy breaches, misuse of firm systems, discourtesy to a colleague or client.</td>
+<td>Informal counselling or a written warning, escalating on repetition.</td>
+</tr>
+<tr>
+<td><strong>Gross misconduct</strong></td>
+<td>Theft or fraud; falsification of records or timesheets; leak or misuse of client data or Microsoft credentials; deliberate breach of confidentiality; violence or threats; being unfit for work through intoxicants; serious insubordination; conduct that destroys client trust.</td>
+<td>Suspension pending investigation; may lead to dismissal without prior warnings.</td>
+</tr>
+</tbody>
+</table>
+<p>A single act of gross misconduct may justify dismissal. The category does not, however, remove the right to a fair process — investigation, notice, hearing, and appeal still apply.</p>
+<h3>5.5 Confidentiality</h3>
+<p>Disciplinary and grievance matters are handled on a strict need-to-know basis. Records are stored securely by HR and are not shared beyond those involved in deciding or supporting the case. Breaching the confidentiality of a live case is itself a disciplinary matter.</p>
+<h3>5.6 Protection from retaliation</h3>
+<p>No one is penalised, disadvantaged, or treated less favourably for raising a grievance in good faith, for being a witness, or for participating in a disciplinary or grievance process. Retaliation is treated as misconduct in its own right. A grievance raised in bad faith or known to be false is the only exception and may itself be a disciplinary matter.</p>
+<h2>6. Disciplinary procedure</h2>
+<p>The firm resolves most concerns informally. The formal procedure is used where the informal route has failed, or where the seriousness of the matter requires it from the outset.</p>
+<h3>6.1 Informal stage</h3>
+<p>A manager who has a concern about conduct or performance raises it directly and promptly with the individual, explains what needs to change, and agrees a reasonable timeframe. The conversation is noted but does not constitute formal action. Many concerns end here and go no further.</p>
+<h3>6.2 Investigation</h3>
+<p>Where a concern is serious, or informal resolution has not worked, the firm appoints an investigator who has had no prior involvement in the matter. The investigation establishes the facts: it gathers documents, interviews relevant people, and produces a written findings report with a recommendation on whether there is a case to answer. The investigator decides facts; the investigator does not decide the penalty.</p>
+<p>The firm aims to complete an investigation within <strong>10 working days</strong> of appointing the investigator. Where the matter is complex, the investigator may extend this, informing the individual in writing of the revised timeline.</p>
+<h3>6.3 Suspension (precautionary)</h3>
+<p>Where allegations are serious — particularly suspected gross misconduct, a risk to client data, or a risk to other people — the firm may suspend the individual on full pay while the investigation proceeds. Suspension is precautionary, is kept as short as possible, and is not a penalty or a finding of guilt. It is confirmed in writing with the reason and expected duration.</p>
+<h3>6.4 Disciplinary hearing</h3>
+<p>If the investigation finds a case to answer, the firm convenes a disciplinary hearing. At least <strong>3 working days</strong> before the hearing, the individual receives in writing:</p>
+<ul>
+<li>The specific allegation(s).</li>
+<li>The investigation findings and any evidence relied on.</li>
+<li>Notice of the right to be accompanied by a colleague.</li>
+<li>The possible outcomes, including (where relevant) that dismissal is a possible outcome.</li>
+</ul>
+<p>At the hearing, the individual may state their case, respond to the evidence, call relevant facts to attention, and ask questions. The disciplinary authority (Section 8) chairs the hearing and was not the investigator.</p>
+<h3>6.5 Outcomes</h3>
+<p>Having heard the individual, the disciplinary authority may decide:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>When it applies</th>
+<th>Live for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No action</strong></td>
+<td>The concern is not made out, or is explained satisfactorily.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Verbal warning (recorded)</strong></td>
+<td>A minor first instance of misconduct or underperformance.</td>
+<td>6 months</td>
+</tr>
+<tr>
+<td><strong>Written warning</strong></td>
+<td>A repeated or more serious matter, or where a verbal warning has not produced improvement.</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><strong>Final written warning</strong></td>
+<td>Further misconduct while a warning is live, or a serious first offence short of gross misconduct.</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><strong>Dismissal</strong></td>
+<td>Gross misconduct, or continued failure after a final written warning. Notice or pay in lieu per contract, except summary dismissal for gross misconduct.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Other measures — such as a performance improvement plan, reassignment, withholding of an increment, or demotion — may accompany or substitute for a warning where proportionate. The outcome is confirmed in writing within <strong>5 working days</strong> of the hearing, with reasons and the right of appeal.</p>
+<h3>6.6 Underperformance (capability)</h3>
+<p>Where the concern is capability rather than conduct, the firm uses a supportive route before any sanction: a written performance improvement plan with specific, measurable objectives, the support needed to meet them, and a review period of normally <strong>30 to 60 days</strong>. Formal disciplinary outcomes apply only if performance does not reach the required standard after a fair opportunity to improve.</p>
+<h2>7. Grievance procedure</h2>
+<p>A grievance is a concern an individual wants the firm to resolve. The firm wants people to raise concerns early and treats doing so as constructive, not as complaining.</p>
+<h3>7.1 Informal resolution</h3>
+<p>Most grievances are best resolved directly and informally. The individual raises the concern with their manager, who tries to resolve it within <strong>5 working days</strong>. Where the grievance is about the manager, the individual raises it with the manager's manager or with HR.</p>
+<h3>7.2 Formal grievance — Stage 1</h3>
+<p>If the informal route does not resolve the matter, or is inappropriate, the individual submits a written grievance to HR setting out the concern and the resolution they seek. HR acknowledges it within <strong>2 working days</strong> and arranges a grievance meeting within <strong>7 working days</strong>. The individual may be accompanied by a colleague. The grievance hearer — someone with no personal involvement in the matter — investigates as needed and issues a written outcome with reasons within <strong>7 working days</strong> of the meeting.</p>
+<h3>7.3 Formal grievance — Stage 2 (appeal)</h3>
+<p>If the individual is dissatisfied with the Stage 1 outcome, they may appeal in writing within <strong>5 working days</strong>, stating why. The appeal is heard by a more senior person who was not involved at Stage 1. The appeal outcome is issued in writing within <strong>10 working days</strong> and is final within the firm's internal process.</p>
+<h3>7.4 Collective and recurring grievances</h3>
+<p>Where several people raise the same concern, or a grievance points to a systemic issue, HR may convert it into a review of the underlying policy or practice and feed the outcome back to those who raised it.</p>
+<h2>8. Decision authority matrix</h2>
+<p>The disciplinary authority and appeal authority are always different people, and the appeal authority is always senior to the decision-maker.</p>
+<table>
+<thead>
+<tr>
+<th>Stage / outcome</th>
+<th>Disciplinary / decision authority</th>
+<th>Appeal authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Informal counselling</td>
+<td>Line manager</td>
+<td>Not applicable (informal)</td>
+</tr>
+<tr>
+<td>Verbal / written warning</td>
+<td>Line manager with HR</td>
+<td>Head of HR</td>
+</tr>
+<tr>
+<td>Final written warning</td>
+<td>Head of HR with the relevant Delivery/Practice Head</td>
+<td>A leadership-team member not previously involved</td>
+</tr>
+<tr>
+<td>Dismissal</td>
+<td>Head of HR with CEO endorsement</td>
+<td>Chief Executive Officer; where the CEO made the original decision, an independent external reviewer appointed by the CEO</td>
+</tr>
+<tr>
+<td>Grievance — Stage 1</td>
+<td>A manager or HR partner unconnected to the matter</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Grievance — Stage 2</td>
+<td>—</td>
+<td>A leadership-team member senior to and uninvolved at Stage 1</td>
+</tr>
+</tbody>
+</table>
+<p>The Chief Executive Officer is the owner of this policy and the final internal authority on every matter under it. Where the individual concerned is a member of the leadership team, or where the CEO has a personal involvement in the matter, the CEO appoints an independent external reviewer — for example external legal counsel or an external HR adjudicator — to hear the case or the appeal, so that an unbiased decision-maker is preserved without the CEO sitting in judgement of their own decision.</p>
+<p><strong>Direct CEO Approvals and Leadership Review</strong></p>
+<p>Where an employee bypasses the prescribed process and obtains direct approval from the CEO, the matter shall still be referred to the Leadership Team for review and input. Following such review, the decision may be reconsidered and revised, if necessary, based on the Leadership Team's recommendations.</p>
+<h2>9. Roles and responsibilities</h2>
+<ul>
+<li><strong>The individual</strong> — engages honestly with the process, attends hearings, and raises concerns in good faith.</li>
+<li><strong>Line managers</strong> — address concerns early and informally, document conversations, and escalate fairly rather than letting matters drift.</li>
+<li><strong>Investigator</strong> — establishes the facts impartially and reports findings without deciding the penalty.</li>
+<li><strong>Disciplinary / grievance authority</strong> — chairs the hearing, weighs the evidence, decides proportionately, and records reasons.</li>
+<li><strong>Head of Human Resources (policy owner)</strong> — owns the procedure, ensures consistency across cases, maintains records, advises decision-makers, and reports patterns to leadership.</li>
+<li><strong>Appeal authority</strong> — reviews the original decision afresh and may uphold, vary, or overturn it.</li>
+<li><strong>Chief Executive Officer (approver)</strong> — endorses dismissals, hears senior appeals, and is the final internal authority.</li>
+</ul>
+<h2>10. Interaction with other procedures</h2>
+<ul>
+<li><strong>Sexual harassment</strong> is handled solely under the <strong>POSH Policy</strong> by the Internal Committee. A grievance or disciplinary matter that turns out to involve sexual harassment is transferred to the POSH route immediately, and this policy steps aside for that allegation.</li>
+<li><strong>Code of Conduct</strong> breaches are investigated and decided through the disciplinary procedure in this policy; the Code defines the standard, this policy provides the process.</li>
+<li><strong>Attendance and leave</strong> matters are first managed under the Attendance Policy and Leave Policy; only persistent or wilful breaches escalate into this disciplinary procedure.</li>
+<li>Where conduct may also be a <strong>criminal matter</strong>, the firm may report it to the authorities and may run its internal process in parallel, to the extent permitted by law.</li>
+</ul>
+<h2>11. Exceptions</h2>
+<p>Any departure from this procedure — for example, compressing a timeline to manage an urgent client-data risk — must be authorised in advance by the Head of HR, must still preserve the core principles of natural justice in Section 5.1, and must be recorded in writing with the reason. Natural justice itself is never an exception: notice, the right to be heard, an unbiased decision-maker, and the right to appeal are not waivable.</p>
+<h2>12. Enforcement, records, and review</h2>
+<ul>
+<li><strong>Records.</strong> HR keeps a confidential file for each formal case: the allegation or grievance, evidence, hearing notes, the decision and its reasons, and the appeal outcome. Records are retained per the firm's record-retention standard and applicable law, then securely destroyed.</li>
+<li><strong>Expiry of warnings.</strong> A warning ceases to have effect after the live period in Section 6.5, provided conduct has improved, and is disregarded for future cases thereafter.</li>
+<li><strong>Misuse of the policy.</strong> Raising a knowingly false grievance, retaliating against someone who raised one, or breaching the confidentiality of a case are each disciplinary matters.</li>
+<li><strong>Review.</strong> The policy owner reviews this policy annually, or sooner on a change in law or a pattern that the case record reveals.</li>
+</ul>
+<h2>13. Version history</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Author / owner</th>
+<th>Summary of change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-06-02</td>
+<td>Head of Human Resources</td>
+<td>Initial draft for review. Establishes combined disciplinary and grievance procedure anchored on the principles of natural justice; defines categories of misconduct, time-bound stages, decision-authority matrix, and interaction with the POSH and Code of Conduct routes.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>This document provides internal procedural guidance and drafting assistance. It is not legal advice. Before sign-off it should be reviewed against the firm's standing orders and current Indian labour legislation — including the Industrial Employment (Standing Orders) Act 1946 and the Industrial Disputes Act 1947 — by qualified counsel.</em></p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

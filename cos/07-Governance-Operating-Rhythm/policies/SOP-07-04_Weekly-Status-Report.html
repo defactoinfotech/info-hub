@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Status Report SOP &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">07 · Governance &amp; Operating Rhythm</a><span class="sep">/</span><span>Policies</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 07 · Governance Procedure (SOP)</div>
+    <h1>Weekly Status Report SOP</h1>
+    <div class="sub">Companion to POL-07-04 — the click-by-click WSR portal workflow for each actor.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Human Resources / PMO</span><span><b>Accountable:</b> Owner (CEO)</span><span><b>Review cadence:</b> Annual</span><span><b>Status:</b> Draft v0.1 for counsel review</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../07-Governance-Operating-Rhythm/policies/SOP-07-04_Weekly-Status-Report/SOP-07-04_Weekly-Status-Report.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../07-Governance-Operating-Rhythm/policies/SOP-07-04_Weekly-Status-Report/SOP-07-04_Weekly-Status-Report.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 07 · Governance Procedure (SOP) · SOP-07-04</strong> <em>Owner (Responsible): Human Resources / PMO · Accountable: Owner (CEO) · Status: Draft v0.1 for counsel review · Effective: on ratification · Review: annual · Carried into the OS 27 Jun 2026</em></div>
+    <div class="prose">
+
+<blockquote><strong>This is drafting assistance, not legal advice.</strong> It must be reviewed by qualified counsel before adoption. Items marked <strong>[confirm]</strong> are assumptions to validate.</blockquote>
+<blockquote>Carried forward unchanged in substance from the merged policy library (<code>_archive/2026-06-27_source-projects-merged/policies-procedures/Weekly-Status-Report-SOP/</code>) on 27 Jun 2026; front matter normalised to OS house style.</blockquote>
+<blockquote><strong>Companion to POL-07-04 Weekly Status Report.</strong> The policy sets the rules; this SOP sets the steps.</blockquote>
+<h2>1. Purpose</h2>
+<p>This Standard Operating Procedure (SOP) is the companion to the Weekly Status Report Submission Policy. The policy sets the rules; this SOP sets the <strong>clicks</strong>. Each section below is a step-by-step procedure for one actor — submitter, reporting manager, or HR/PMO oversight — for one specific action in the de facto Weekly Status Report portal.</p>
+<p>This SOP is descriptive of the current WSR portal. Where a screen, label, or step changes after a future release of the portal, HR will issue a revised SOP.</p>
+<blockquote><strong>A note on portal specifics.</strong> The WSR portal is the internal de facto infotech web application for status reporting. Exact button labels, the portal URL, and single-sign-on behaviour are confirmed by IT at rollout and may differ slightly from the labels used here. Where this SOP names a button (for example, <strong>Submit</strong>), use the equivalent control in your version of the portal.</blockquote>
+<h2>2. Scope</h2>
+<p>Applies to every actor in the WSR workflow at de facto infotech: in-scope back-office and support submitters (HR, Finance &amp; Accounts, Administration, Office Services, internal IT); first-line reviewers (reporting managers); function-level reviewers (Function Heads); and consolidated oversight (HR / PMO).</p>
+<p>Project delivery staff who file a D365 timesheet instead of a WSR (per Section 3.2 of the policy) do not use this SOP for their core role. A back-office employee who also works on a tracked project uses the D365 Timesheet SOP for the project hours and this SOP for their non-project WSR.</p>
+<h2>3. Conventions used in this SOP</h2>
+<table><thead><tr><th>Notation</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Menu &gt; Page</code></td><td>Navigate through the portal menu in that order.</td></tr><tr><td><strong>Button name</strong></td><td>A button or control you click in the portal.</td></tr><tr><td><em>Field name</em></td><td>A field you fill in.</td></tr><tr><td><code>&gt;</code> between actions</td><td>Do them in sequence.</td></tr><tr><td><strong>STOP</strong></td><td>A point where you wait for the system or another person before continuing.</td></tr></tbody></table>
+<p>All paths refer to the <strong>de facto Weekly Status Report portal web application</strong>, opened in a current browser (Edge, Chrome, or equivalent) and signed in with your <code>@defactoinfotech.com</code> account via single sign-on.</p>
+<h2>4. Procedure A — Compose and submit the WSR (Submitter)</h2>
+<p>Do this <strong>once a week</strong>, by <strong>Monday 12:00 noon IST</strong> for the preceding Monday–Sunday week. Composing it across the week as you go (Procedure B) is the recommended habit.</p>
+<ol><li>Open a browser and go to the WSR portal (the internal URL published by IT — bookmark it on first use). Sign in with your <code>@defactoinfotech.com</code> account; single sign-on should log you straight in.</li><li>On the home screen you see your reporting weeks listed, most recent at the top, each with a status (<code>Not started</code>, <code>Draft</code>, <code>Submitted</code>, <code>Returned</code>, <code>Acknowledged</code>).</li><li>For the week you are reporting, click <strong>New report</strong> (or open the existing <strong>Draft</strong> if you started one during the week).</li></ol>
+<ul><li>Confirm the <em>Reporting period</em> shown is the correct Monday–Sunday week.</li><li>Confirm your <em>Reporting manager</em> is correct. If it is wrong, <strong>STOP</strong> and raise it with HR before submitting — the report routes to whoever is named here.</li></ul>
+<ol><li>Complete the five mandatory sections of the form:</li></ol>
+<ul><li><em>Accomplishments this week</em> — list what you completed or meaningfully advanced, as outcomes. One bullet per item. Name the deliverable, vendor, requisition, ticket, or system. (See Section 5.3 of the policy for the quality bar.)</li><li><em>Work in progress</em> — list open items carried into next week, each with a one-line status and an <code>on track / at risk / blocked</code> flag.</li><li><em>Planned for next week</em> — list the two to five things you intend to deliver next week.</li><li><em>Blockers, risks, and dependencies</em> — list anything slowing you down or needing a decision, resource, or another team. If there are none, type <strong>None</strong> — do not leave it blank.</li><li><em>Leave and availability</em> — note any planned leave or partial unavailability next week. (This is a heads-up only; you still file the actual leave in the leave system.)</li></ul>
+<ol><li>If your function has <em>function-specific metrics</em> configured (for example invoices raised, open requisitions, tickets closed), fill those fields too.</li><li>Click <strong>Save draft</strong> at any point to save without submitting. The status stays <code>Draft</code>.</li><li>Run the pre-submission check (one pass):</li></ol>
+<ul><li>Accomplishments are outcomes, not "worked on X".</li><li>Blockers field is filled (or says <strong>None</strong>).</li><li>Planned-for-next-week is realistic and specific.</li><li>Nothing copied verbatim from last week.</li></ul>
+<ol><li>Click <strong>Submit</strong>. In the confirmation dialog, click <strong>Submit</strong> again. The status changes from <code>Draft</code> to <code>Submitted</code>, and the report routes to your reporting manager.</li><li><strong>STOP.</strong> Nothing more is required unless the report is returned for revision (Procedure C).</li></ol>
+<h2>5. Procedure B — Build the report through the week (Submitter, recommended)</h2>
+<p>The best report is written close to the work, not reconstructed on Monday morning.</p>
+<ol><li>Open the WSR portal at the start of the week and click <strong>New report</strong> for the current week. The form opens as a <code>Draft</code>.</li><li>At the end of each working day (or whenever you finish something), add a bullet to <em>Accomplishments</em> and update <em>Work in progress</em> and <em>Blockers</em>. Click <strong>Save draft</strong>.</li><li>By Friday, the report is substantially written. On Monday you review it, add anything from the weekend or final Friday work, run the pre-submission check, and click <strong>Submit</strong> (Procedure A, steps 7–8).</li></ol>
+<h2>6. Procedure C — Correct after submitting (Submitter)</h2>
+<h3>6.1 Recall before the manager has actioned it</h3>
+<p>Use this when you spot a mistake <strong>after submitting but before your manager has reviewed the report</strong>.</p>
+<ol><li>Open the submitted report from the home screen.</li><li>Click <strong>Recall</strong>. The status returns to <code>Draft</code>. (If <strong>Recall</strong> is greyed out, your manager has already opened or actioned it — go to 6.2.)</li><li>Correct the report.</li><li>Click <strong>Submit</strong> again.</li><li>The recall and resubmission still count against the original Monday 12:00 noon deadline.</li></ol>
+<h3>6.2 Resubmit after a return for revision</h3>
+<p>Use this when your manager has sent the report back.</p>
+<ol><li>You receive a notification: "Your Weekly Status Report was returned for revision." Open the report — its status is <code>Returned</code> and the manager's comment is shown at the top.</li><li>Make the changes the comment asks for.</li><li>Click <strong>Submit</strong>. The report routes back to your manager.</li><li>Do this within <strong>one working day</strong> of the return (Section 8.2 of the policy).</li></ol>
+<h2>7. Procedure D — Review a report (Reporting Manager)</h2>
+<p>Do this for <strong>every report from your direct reports</strong>, by <strong>Tuesday end-of-day</strong>.</p>
+<ol><li>You receive a notification when a direct report submits: "Weekly Status Report submitted — [Name] — Week [period]." Click the deep link, or open the portal and go to <code>Reviews &gt; Pending my review</code>.</li><li>Click a report to open it. You see all five sections plus any function metrics.</li><li><strong>Read it.</strong> Check that:</li></ol>
+<ul><li>Accomplishments are outcomes you can recognise, not vague activity.</li><li>Work-in-progress flags (<code>on track / at risk / blocked</code>) make sense.</li><li>Planned-for-next-week is realistic.</li><li>The blockers field is filled honestly (an empty blockers field when you know there are blockers is a reason to return it).</li></ul>
+<ol><li><strong>Act on the blockers.</strong> For each item in the blockers field, do one of: resolve it, escalate it, or add a comment telling the submitter what is happening with it. This is the point of the whole exercise.</li><li>Choose the outcome:</li></ol>
+<ul><li>To accept the report, click <strong>Acknowledge</strong>. The submitter is notified that you have read it. The report's status becomes <code>Acknowledged</code>.</li><li>To send it back, click <strong>Return for revision</strong> and write a specific comment — what is missing, what to expand, which section to fix (e.g., "Accomplishments are too vague — name the three reconciliations you closed and the outcome of each"). The report returns to the submitter.</li></ul>
+<ol><li><strong>Carry the substance into your one-to-one.</strong> Use the report as the agenda for your weekly or fortnightly one-to-one — the WSR does not replace the conversation.</li><li><strong>STOP.</strong> Once acknowledged, the report is a closed record for that week.</li></ol>
+<blockquote><strong>Read every report.</strong> A report filed and never read wastes your team member's time and is recorded against you under Section 11 of the policy. Acknowledge what you have read.</blockquote>
+<h2>8. Procedure E — Function dashboard review (Function Head)</h2>
+<p>Do this for your function each week, by <strong>Wednesday end-of-day</strong>.</p>
+<ol><li>Open the portal and go to <code>Dashboards &gt; My function</code>.</li><li>Review the consolidated view:</li></ol>
+<ul><li><em>Completion rate</em> — who in the function submitted, who is in draft, who has not started.</li><li><em>Late filers</em> — anyone past the Monday 12:00 noon deadline.</li><li><em>Returned reports</em> — reports a manager sent back and whether they were resubmitted.</li><li><em>Recurring blockers</em> — the same blocker appearing across multiple reports, which usually points to a systemic issue.</li></ul>
+<ol><li>Address any manager in your function who is not reading or acknowledging their team's reports (visible as <code>Submitted</code> reports with no <code>Acknowledged</code> status past Tuesday EOD).</li><li>Where a blocker is bigger than one team — a system that keeps failing, a process that keeps stalling people — raise it to the leadership team.</li></ol>
+<h2>9. Procedure F — Consolidated oversight (HR / PMO)</h2>
+<p>Do this weekly, by <strong>Thursday end-of-day</strong>.</p>
+<ol><li><strong>HR:</strong> open <code>Dashboards &gt; Organisation</code> for the cross-company WSR completion view.</li><li><strong>PMO:</strong> pull the WSR completion export and combine it with the weekly Timesheet Hygiene data to produce the single <strong>Weekly Accountability</strong> summary (who accounted for their week — timesheet or WSR — and who did not).</li><li>Circulate the Weekly Accountability summary to the leadership team and the Function Heads per the distribution list, by Thursday EOD.</li><li>Flag persistent non-compliance — repeat late filers, or managers who repeatedly do not acknowledge reports — to the relevant Function Head, and to the leadership team where the pattern is systemic.</li></ol>
+<h2>10. Procedure G — Out-of-office advance submission (Submitter)</h2>
+<p>Do this when planned leave or travel overlaps the Monday deadline.</p>
+<ol><li>Before your leave begins, open the WSR portal and complete the report for the <strong>preceding completed week</strong> (Procedure A).</li><li>Click <strong>Submit</strong> before you go. Do not ask a colleague to submit on your behalf — the report is your personal attestation.</li><li>If your leave spans a whole reporting week with no work performed, note this in the <em>Leave and availability</em> section of the surrounding reports so the gap is explained; you do not file a report for a week you did not work, unless your manager asks for a handover note.</li></ol>
+<h2>11. Procedure H — Browser and mobile access</h2>
+<p>The WSR portal is a web application and works in any current browser, on desktop or mobile.</p>
+<ol><li>On a phone or tablet, open the portal URL in the mobile browser and sign in with your <code>@defactoinfotech.com</code> account.</li><li>The form is the same five sections; it reflows for the smaller screen.</li><li><strong>Always click Save draft</strong> before navigating away or losing signal — an unsaved mobile draft is not a saved report, and a saved draft is not a submitted report. Submit only when the report is complete.</li></ol>
+<h2>12. Troubleshooting</h2>
+<table><thead><tr><th>Symptom</th><th>Cause</th><th>Action</th></tr></thead><tbody><tr><td>Cannot sign in to the portal.</td><td>SSO session or account issue.</td><td>Sign out of all browser sessions and retry; if it persists, raise a ticket with internal IT.</td></tr><tr><td>Wrong reporting manager shown on the report.</td><td>Org-chart mapping in the portal is out of date.</td><td><strong>STOP</strong> — do not submit. Email HR to correct the mapping, then submit.</td></tr><tr><td><strong>Submit</strong> button is greyed out.</td><td>A mandatory section is empty (often the blockers field).</td><td>Fill every mandatory section; type <strong>None</strong> in blockers if there are none. Retry.</td></tr><tr><td><strong>Recall</strong> button is greyed out.</td><td>Your manager has already opened or actioned the report.</td><td>Wait for it to be returned, or ask your manager to return it, then use Procedure C.2.</td></tr><tr><td>Submitted report still shows <code>Submitted</code> days later.</td><td>Manager has not reviewed it.</td><td>Raise it in your one-to-one; HR sees this in the weekly summary and follows up with managers.</td></tr><tr><td>Did not receive the submission notification as a manager.</td><td>Notification setting or routing issue.</td><td>Check <code>Reviews &gt; Pending my review</code> directly; raise a ticket with IT if notifications fail.</td></tr><tr><td>Lost a draft written on mobile.</td><td>Navigated away before <strong>Save draft</strong>.</td><td>Re-enter the content and <strong>Save draft</strong> before leaving the screen each time.</td></tr></tbody></table>
+<h2>13. Roles</h2>
+<table><thead><tr><th>Role</th><th>Procedures owned</th></tr></thead><tbody><tr><td>Submitter</td><td>A (compose &amp; submit), B (build through the week), C (correct), G (out-of-office), H (browser/mobile)</td></tr><tr><td>Reporting Manager</td><td>D (review)</td></tr><tr><td>Function Head</td><td>E (function dashboard)</td></tr><tr><td>HR / PMO Oversight</td><td>F (consolidated oversight)</td></tr><tr><td>Policy Owner</td><td>Maintains this SOP. Issues revisions on any WSR portal change.</td></tr></tbody></table>
+<h2>14. Related Documents</h2>
+<ul><li>de facto infotech Weekly Status Report Submission Policy — governs the rules behind every procedure in this SOP.</li><li>de facto infotech Timesheet Submission SOP — the equivalent procedure for project delivery staff.</li><li>de facto infotech Communication Policy — internal communications cadence and channels.</li><li>de facto infotech Leave Policy — leave applications referenced in the availability section of the report.</li></ul>
+<h2>15. Approvals</h2>
+<table><thead><tr><th>Prepared by</th><th>Approved by</th></tr></thead><tbody><tr><td><strong>Head of HR</strong> — de facto infotech Pvt. Ltd.</td><td><strong>CEO</strong> — de facto infotech Pvt. Ltd.</td></tr></tbody></table>
+<h2>Version history</h2>
+<table><thead><tr><th>Version</th><th>Date</th><th>Author</th><th>Change</th></tr></thead><tbody><tr><td>0.1</td><td>27 Jun 2026</td><td>System 07</td><td>Initial draft for counsel review.</td></tr><tr><td>0.1.1</td><td>1 July 2026</td><td>System 07 enhancement pass</td><td>Non-substantive enhancement pass — header ID stamped. No change to policy positions or thresholds; open <code>[confirm]</code>/<code>[propose:]</code> items remain.</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

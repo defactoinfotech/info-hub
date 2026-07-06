@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D365 F&O Timesheet User Guide &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../../index.html">Home</a><span class="sep">/</span><a href="../../_hub.html">03 · Finance &amp; Operations</a><span class="sep">/</span><span>Pol 03 06 Timesheet Submission</span></div>
+    <div class="kick">de facto infotech · Delivery · D365 Timesheet User Guide (Microsoft)</div>
+    <h1>D365 F&O Timesheet User Guide</h1>
+    <div class="sub">Vendor reference to the Project Management & Accounting Timesheets workspace in Microsoft Dynamics 365 Finance and Operations — sourced from Microsoft Learn, contextualised for the de facto infotech tenant.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Head of PMO</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Refresh on each D365 release wave (spring / autumn)</span><span><b>Status:</b> Canonical</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../../03-Finance-Operations/policies/POL-03-06_Timesheet-Submission/Timesheet-User-Guide-Microsoft_Canonical.pdf"><span class="ic">PDF</span>Download PDF</a></div>
+    
+    <div class="prose">
+<h2>1. About this guide</h2>
+<p>This is a <strong>vendor-reference guide</strong> to the Timesheets capability of Microsoft Dynamics 365 Finance and Operations — specifically the Timesheets workspace and supporting forms within the Project Management and Accounting (PMA) module. The guide is sourced from Microsoft Learn and the official product documentation, then contextualised for the de facto infotech tenant.</p>
+<p>Where this guide describes a feature, the specific <strong>de facto infotech configuration</strong> of that feature — the click path, the workflow we have enabled, the approvers we have named — is documented in the <strong>Timesheet Submission SOP</strong>. Where this guide describes a <strong>rule or expectation</strong>, the binding statement of that rule is in the <strong>Timesheet Submission Policy</strong>.</p>
+<p>Read this guide when you want to understand how a feature is supposed to work in the product, what the configuration surface is, where the integration points sit, or where to go for authoritative Microsoft documentation. Read the SOP when you want to know which buttons to click in our system. Read the policy when you want to know what is mandatory.</p>
+<p>This guide reflects the D365 F&amp;O release wave current at the date on the cover page. Microsoft ships changes to PMA in both spring and autumn release waves; refresh this guide on each wave.</p>
+<h2>2. What "Timesheets" means in D365 F&amp;O</h2>
+<p>In D365 F&amp;O, a <strong>timesheet</strong> is the structured weekly record of project hours captured by a worker in the PMA module. The timesheet is the source of:</p>
+<ul>
+<li>Project cost (hours × cost rate) — which posts to project cost accounts.</li>
+<li>Project revenue (hours × sales rate) — which posts to project WIP / accrued revenue.</li>
+<li>Resource utilisation reports.</li>
+<li>Invoice proposal lines (for billable hours on time-and-materials projects).</li>
+</ul>
+<p>The timesheet sits on top of the <strong>Hour journal</strong> infrastructure. When a timesheet is approved through workflow, the system creates corresponding hour-journal lines and routes them to posting. Finance posts the journal; from that moment the hours are part of the project actuals.</p>
+<p>Timesheets are distinct from <strong>time and attendance</strong> (which lives in HR and is concerned with shifts, clocking, and payroll). The two systems are deliberately separated.</p>
+<h2>3. Roles and security</h2>
+<p>D365 F&amp;O ships with security roles that align to timesheet activity. The relevant standard roles are:</p>
+<table>
+<thead>
+<tr>
+<th>Standard role</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project timesheet user</strong></td>
+<td>Create and submit own timesheets; recall before approval; view own timesheet history.</td>
+</tr>
+<tr>
+<td><strong>Project timesheet approver</strong></td>
+<td>Open assigned work items; approve or reject submitted timesheets; view team / project timesheet activity.</td>
+</tr>
+<tr>
+<td><strong>Project supervisor</strong></td>
+<td>Wider read access across teams; can act as back-up approver.</td>
+</tr>
+<tr>
+<td><strong>Project manager</strong></td>
+<td>Manage project setup, WBS, assigned resources; approve as configured.</td>
+</tr>
+<tr>
+<td><strong>Project accountant</strong></td>
+<td>Manage project posting, hour journals, invoice proposals.</td>
+</tr>
+<tr>
+<td><strong>Project accounting manager</strong></td>
+<td>Full project accounting authority; period management, posting profile setup.</td>
+</tr>
+<tr>
+<td><strong>System administrator</strong></td>
+<td>Configure parameters, workflows, number sequences, security.</td>
+</tr>
+</tbody>
+</table>
+<p>de facto infotech maps every employee to a role on joining. Mapping changes — for example a developer being promoted to PM — go through HR &amp; PMO, not directly through D365 security.</p>
+<h2>4. The Timesheets workspace</h2>
+<p>The starting point for any timesheet activity is the <strong>Timesheets workspace</strong> (<code>Project management and accounting &gt; Timesheets &gt; My timesheets</code>). The workspace presents:</p>
+<ul>
+<li><strong>My timesheets</strong> — your own draft and submitted timesheets.</li>
+<li><strong>Timesheets to review</strong> — timesheets pending your approval (if you hold an approver role).</li>
+<li><strong>Timesheet activity</strong> — counts of submitted, pending, approved, rejected in configurable buckets.</li>
+<li><strong>Quick links</strong> — to favourites, recent projects, and the mobile app sign-in.</li>
+</ul>
+<p>The workspace is filterable by period code, status, and submitter. From here the user can open an existing timesheet, create a new one, or copy an earlier timesheet to seed the new period.</p>
+<h2>5. Creating a timesheet</h2>
+<p>There are four ways to create a timesheet in D365 F&amp;O:</p>
+<ol>
+<li><strong>From scratch</strong> — the standard path. Click <strong>New</strong> in the workspace and confirm the period code and resource. A blank weekly grid opens.</li>
+<li><strong>Copy from a previous timesheet</strong> — clones the prior week's lines (project, activity, category, line property) into a new period, with the day cells empty. Useful for steady-state delivery work.</li>
+<li><strong>From assignments</strong> — if the project manager has assigned the worker to specific activities in the PMA resource module, the system pre-populates lines based on those assignments.</li>
+<li><strong>Delegated entry</strong> — a configured delegate (e.g., a coordinator entering on behalf of an external contractor) can create the timesheet for the resource. The owning resource remains the attestation party.</li>
+</ol>
+<p>de facto infotech permits paths 1 and 2 by default. Paths 3 and 4 require PMO configuration on the project card; they are not enabled tenant-wide.</p>
+<h2>6. Timesheet line structure</h2>
+<p>Each timesheet line carries the following mandatory and optional fields:</p>
+<h3>6.1 Mandatory fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Legal entity</strong></td>
+<td>The de facto infotech entity the hours belong to (default <code>DFI</code>).</td>
+</tr>
+<tr>
+<td><strong>Project ID</strong></td>
+<td>Reference to the project record. Lookup is filtered to projects in <code>Active</code> state.</td>
+</tr>
+<tr>
+<td><strong>Activity number</strong></td>
+<td>Reference to the WBS / activity line under the project.</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>Cost / revenue category. Defaults from activity but can be changed where the activity allows.</td>
+</tr>
+<tr>
+<td><strong>Line property</strong></td>
+<td>Billable / Non-billable / Internal. Defaults from project setup.</td>
+</tr>
+<tr>
+<td><strong>Hours per day</strong></td>
+<td>Decimal value per day cell (Mon–Sun).</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Optional fields commonly used</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>External description</strong></td>
+<td>Customer-facing comment; surfaces on invoice support documents.</td>
+</tr>
+<tr>
+<td><strong>Internal description</strong></td>
+<td>Internal comment for PMs / PMO; not surfaced externally.</td>
+</tr>
+<tr>
+<td><strong>Tax information</strong></td>
+<td>Per-line tax group override (uncommon at de facto infotech; left as project default).</td>
+</tr>
+<tr>
+<td><strong>Sales price override</strong></td>
+<td>Override of the default sales rate; restricted by security role.</td>
+</tr>
+<tr>
+<td><strong>Cost price override</strong></td>
+<td>Override of the default cost rate; restricted by security role.</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Fields populated by the system</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Worker</strong></td>
+<td>Inferred from the timesheet owner.</td>
+</tr>
+<tr>
+<td><strong>Project contract</strong></td>
+<td>Inferred from the project.</td>
+</tr>
+<tr>
+<td><strong>Cost rate</strong></td>
+<td>Looked up from the rate matrix at line save.</td>
+</tr>
+<tr>
+<td><strong>Sales rate</strong></td>
+<td>Looked up from the rate matrix at line save.</td>
+</tr>
+<tr>
+<td><strong>Currency</strong></td>
+<td>From the project contract.</td>
+</tr>
+<tr>
+<td><strong>Posting layer</strong></td>
+<td>Configured globally.</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Periods and the period code</h2>
+<p>Timesheet periods are defined globally on the <strong>Timesheet periods</strong> form (<code>Project management and accounting &gt; Setup &gt; Timesheets &gt; Period types</code>). de facto infotech runs a <strong>Weekly Mon–Sun</strong> period type, with period codes generated annually in advance.</p>
+<ul>
+<li>The current period code can be seen in the workspace header.</li>
+<li>A timesheet can only be created for a period that has been generated and is open.</li>
+<li>Closing a period prevents new submissions; reopening a period requires the <code>Project accounting manager</code> role.</li>
+</ul>
+<h2>8. Saving, validating, and submitting</h2>
+<p>Three actions are available on a timesheet:</p>
+<ol>
+<li><strong>Save</strong> — persists the timesheet in <code>Draft</code> status. The data is on the server but is not in the workflow. Save before navigating away.</li>
+<li><strong>Validate</strong> — runs the system's pre-submission validation: mandatory fields populated, period open, project active, daily totals consistent with the parameter configuration. Validation is also implicitly run when <strong>Submit</strong> is clicked.</li>
+<li><strong>Submit</strong> — sends the timesheet into the configured workflow. The workflow icon on the header shows current location.</li>
+</ol>
+<p>The system blocks <strong>Submit</strong> if any validation rule fails; the failed rule and the offending line are highlighted.</p>
+<h2>9. Workflow</h2>
+<p>D365 F&amp;O ships a configurable workflow for timesheet approval. The workflow editor is opened from <code>Project management and accounting &gt; Setup &gt; Timesheets &gt; Project timesheet workflows</code>. A workflow consists of:</p>
+<ul>
+<li><strong>Submit step</strong> — initiates the workflow on user action.</li>
+<li><strong>One or more approval steps</strong> — each step routes to a named approver, role, or formula-resolved user; each step has an SLA, escalation behaviour, and a delegation rule.</li>
+<li><strong>Decision steps</strong> (optional) — conditional branches (e.g., route to PMO only if billable hours &gt; threshold).</li>
+<li><strong>Manual decisions</strong> — gates that require human action (approve, reject, request change).</li>
+<li><strong>Automated actions</strong> — set fields, send notifications, trigger sub-workflows.</li>
+<li><strong>End step</strong> — final state.</li>
+</ul>
+<p>de facto infotech has the following workflow configured (canonical, per the Timesheet Submission Policy):</p>
+<pre><code>Submit → Project Manager approval → PMO approval → Finance posting → End
+</code></pre>
+<p>Each step has an SLA defined in the policy (Section 7.1). The standard escalation behaviour on SLA breach is <strong>assign to back-up approver</strong>, with a notification copy to PMO.</p>
+<h2>10. Recall and corrections</h2>
+<p>Before any approver opens the timesheet for action, the submitter can <strong>Recall</strong> the timesheet from the workflow. Recall returns the timesheet to <code>Draft</code> status and the submitter can edit and resubmit.</p>
+<p>Once an approver has actioned the timesheet — approved or rejected — Recall is no longer available. To correct a post-approval or post-posting timesheet, the system requires a workflow reset via <code>Project management and accounting &gt; Periodic &gt; Timesheet &gt; Reset workflow status</code>. This action is restricted to PMO security roles at de facto infotech (see SOP Procedure G).</p>
+<p>If an approver <strong>rejects</strong> a timesheet, the system returns it to <code>Draft</code> with the rejection comment visible to the submitter. The submitter corrects the offending line(s) and resubmits, restarting the workflow at step 1.</p>
+<h2>11. Mobile app</h2>
+<p>Microsoft publishes the <strong>Project Timesheet</strong> mobile application for iOS and Android. The app provides:</p>
+<ul>
+<li>Daily and weekly entry against the same line model as the web client.</li>
+<li>Offline drafts that sync when connectivity returns.</li>
+<li>Submit action equivalent to the web client.</li>
+<li>Push notifications on approval / rejection (configurable).</li>
+</ul>
+<p>The mobile app authenticates against the same Azure AD tenant as the web client. de facto infotech uses the production environment label <code>DFI — Production</code> for app sign-in.</p>
+<p>The app does not currently expose all configuration surfaces of the web client (e.g., complex sales-rate override scenarios). Cases requiring those surfaces must be handled in the web client.</p>
+<h2>12. Pre-population, favourites, and quick entry</h2>
+<p>D365 F&amp;O provides several productivity features that reduce the friction of daily entry:</p>
+<ul>
+<li><strong>Copy from previous timesheet</strong> — clones the prior week's line scaffold (covered in Section 5).</li>
+<li><strong>Favourites</strong> — pin frequently used (project, activity, category) combinations so they appear at the top of the lookup.</li>
+<li><strong>Default project / activity / category</strong> — set on the user's resource record; auto-populates the first new line.</li>
+<li><strong>Bulk daily entry</strong> — enter an aggregate weekly total and let the system spread it evenly across days; rarely used at de facto infotech because it conflicts with the same-day-entry rule in the policy.</li>
+</ul>
+<p>PMO maintains the favourites of new joiners during onboarding to accelerate their first weeks.</p>
+<h2>13. Categories, cost rates, and sales rates</h2>
+<p>Each timesheet line resolves to a cost rate and a sales rate at save time. The lookup is:</p>
+<ol>
+<li><strong>Category</strong> — selected on the line (e.g., Development).</li>
+<li><strong>Cost rate matrix</strong> — looks up cost by (legal entity, project, category, resource); returns the applicable cost rate effective on the line date.</li>
+<li><strong>Sales rate matrix</strong> — looks up sales rate by (project contract, project, category); returns the applicable sales rate.</li>
+<li><strong>Currency conversion</strong> — applied if line currency differs from project currency.</li>
+</ol>
+<p>de facto infotech maintains cost and sales matrices in PMA setup, owned jointly by PMO and Finance. Rate-card changes follow the change-control process documented separately.</p>
+<h2>14. Line property — Billable / Non-billable / Internal</h2>
+<p>The <code>Line property</code> field on every timesheet line drives downstream financial behaviour:</p>
+<table>
+<thead>
+<tr>
+<th>Line property</th>
+<th>Cost effect</th>
+<th>Revenue effect</th>
+<th>Appears on invoice proposal?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Billable</strong></td>
+<td>Posts to project cost.</td>
+<td>Recognises revenue per project model (T&amp;M or fixed).</td>
+<td>Yes.</td>
+</tr>
+<tr>
+<td><strong>Non-billable</strong></td>
+<td>Posts to project cost.</td>
+<td>No revenue recognition.</td>
+<td>No.</td>
+</tr>
+<tr>
+<td><strong>Internal</strong></td>
+<td>Posts to internal cost only.</td>
+<td>No revenue.</td>
+<td>No.</td>
+</tr>
+</tbody>
+</table>
+<p>The default line property is set on the project (or the project's activity) and inherits onto every line booked against it. Overriding the default is permitted by D365 but discouraged by de facto's policy (Section 5.3) — overrides typically indicate a misconfigured project setup that should be fixed centrally.</p>
+<h2>15. Posting — what happens after Finance approves</h2>
+<p>After Finance acts on the approved timesheet:</p>
+<ol>
+<li>The system creates an <strong>Hour journal</strong> holding one line per timesheet line.</li>
+<li>The journal is validated against posting setup (open period, account setup, dimensions).</li>
+<li>On posting, the system creates:</li>
+<li><strong>Project cost transactions</strong> — debit project cost, credit relevant liability / clearing account.</li>
+<li><strong>Project revenue transactions</strong> — if billable and the project's revenue recognition model demands it (e.g., on percent-complete with WIP).</li>
+<li><strong>General ledger entries</strong> — through configured posting profiles.</li>
+<li>Posted hours are visible immediately in:</li>
+<li><strong>Project transactions</strong> (the project's actuals).</li>
+<li><strong>Resource utilisation reports</strong>.</li>
+<li><strong>Invoice proposal</strong> picker (for billable T&amp;M hours).</li>
+</ol>
+<p>A posted timesheet cannot be edited directly. Corrections go through the Reopen process described in the SOP.</p>
+<h2>16. Invoice proposal flow (downstream of timesheets)</h2>
+<p>For billable T&amp;M projects, the typical downstream flow is:</p>
+<ol>
+<li>Approved + posted billable hours sit in project transactions.</li>
+<li>A project accountant opens <strong>Invoice proposal</strong>, selects the project and the date range, and creates a proposal.</li>
+<li>The proposal pulls the billable transactions matching the criteria.</li>
+<li>The accountant reviews, edits descriptions if needed (last chance — they will hit the customer invoice), and prints / sends a draft.</li>
+<li>The customer confirms; the accountant posts the invoice; the AR sub-ledger reflects the new invoice.</li>
+</ol>
+<p>The <strong>external description</strong> on the timesheet line flows through to the invoice proposal, which is why description quality is a policy-grade concern, not just an aesthetic one (Policy Section 5.4).</p>
+<h2>17. Reports and inquiries (out of the box)</h2>
+<p>D365 F&amp;O ships the following standard reports relevant to timesheets:</p>
+<table>
+<thead>
+<tr>
+<th>Report / inquiry</th>
+<th>Path</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Timesheets in progress</strong></td>
+<td>PMA &gt; Inquiries &gt; Timesheets &gt; Timesheets in progress</td>
+<td>Workflow status of all current-period timesheets.</td>
+</tr>
+<tr>
+<td><strong>Hours posted by worker</strong></td>
+<td>PMA &gt; Inquiries &gt; Worker &gt; Hours by worker</td>
+<td>Posted hours grouped by worker, project, category.</td>
+</tr>
+<tr>
+<td><strong>Project transactions</strong></td>
+<td>PMA &gt; Projects &gt; select project &gt; Project actuals</td>
+<td>All cost and revenue transactions for a project.</td>
+</tr>
+<tr>
+<td><strong>Utilisation report</strong></td>
+<td>PMA &gt; Inquiries &gt; Resources &gt; Resource utilisation</td>
+<td>Configurable utilisation report by resource and date range.</td>
+</tr>
+<tr>
+<td><strong>Workflow history</strong></td>
+<td>Open timesheet &gt; Workflow &gt; View history</td>
+<td>Audit trail of every workflow action on a timesheet.</td>
+</tr>
+</tbody>
+</table>
+<p>These are the canonical sources for the data feeding the de facto <strong>Timesheet Hygiene Report</strong> (see separate specification).</p>
+<h2>18. Integration points</h2>
+<p>Timesheets touch several other D365 modules:</p>
+<ul>
+<li><strong>Project Management and Accounting (PMA)</strong> — the home module.</li>
+<li><strong>General Ledger</strong> — posting profiles map project transactions to GL accounts.</li>
+<li><strong>Resource Management</strong> — assignments drive timesheet pre-population (when enabled).</li>
+<li><strong>HR (Human Resources)</strong> — employee master and worker records.</li>
+<li><strong>Accounts Receivable</strong> — invoice proposals create customer invoices.</li>
+<li><strong>Project Operations</strong> (separate Dataverse app) — not in de facto's footprint today; Microsoft is increasingly pushing Project Operations as the strategic timesheet experience, but PMA Timesheets in F&amp;O remains supported.</li>
+</ul>
+<h2>19. Parameters and global settings</h2>
+<p>Administrators configure timesheet behaviour through <strong>Timesheet parameters</strong> (<code>PMA &gt; Setup &gt; Timesheets &gt; Timesheet parameters</code>). Notable parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Default workflow</strong></td>
+<td>The workflow attached to new submissions.</td>
+</tr>
+<tr>
+<td><strong>Allow recall after first approval</strong></td>
+<td>If <code>Yes</code>, submitter can recall even after partial approval. de facto: <code>No</code>.</td>
+</tr>
+<tr>
+<td><strong>Enforce daily limit</strong></td>
+<td>Maximum hours per day per resource. de facto: <code>24</code> (effectively no cap).</td>
+</tr>
+<tr>
+<td><strong>Enforce weekly limit</strong></td>
+<td>Maximum hours per week. de facto: not enforced — actuals can exceed contractual hours.</td>
+</tr>
+<tr>
+<td><strong>Require all days populated</strong></td>
+<td>Block submission if any working day in the period is empty. de facto: <code>Yes</code>, with explicit exceptions for leave.</td>
+</tr>
+<tr>
+<td><strong>Default category</strong></td>
+<td>Falls back when activity has no category default.</td>
+</tr>
+<tr>
+<td><strong>Pre-populate from previous timesheet</strong></td>
+<td>Enables the "Copy from previous" path.</td>
+</tr>
+<tr>
+<td><strong>Allow delegate entry</strong></td>
+<td>Enables third-party entry on behalf of the resource.</td>
+</tr>
+<tr>
+<td><strong>Number sequence — Timesheet ID</strong></td>
+<td>Sequence for new timesheet records.</td>
+</tr>
+<tr>
+<td><strong>Posting layer</strong></td>
+<td><code>Current</code>, <code>Operations</code>, <code>Tax</code> etc.</td>
+</tr>
+</tbody>
+</table>
+<p>Parameter changes are subject to PMO + Finance change control at de facto infotech.</p>
+<h2>20. Troubleshooting (Microsoft-side)</h2>
+<p>The following are commonly seen issues in vanilla D365 PMA timesheets and the Microsoft-documented resolutions. They are reproduced here for completeness; the de facto-specific troubleshooting table is in the SOP (Section 13).</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User cannot see the Timesheets workspace.</td>
+<td>Missing <strong>Project timesheet user</strong> security role.</td>
+<td>Sysadmin assigns the role; user signs out and back in.</td>
+</tr>
+<tr>
+<td>Project does not appear in lookup despite being open.</td>
+<td>Worker not assigned as a resource on the project.</td>
+<td>Project Manager adds the worker on the project's <strong>Project team and scheduling</strong> tab.</td>
+</tr>
+<tr>
+<td>Activity does not appear in lookup.</td>
+<td>Activity not configured to allow time bookings.</td>
+<td>PMA functional opens the activity and sets the "Allow time bookings" flag.</td>
+</tr>
+<tr>
+<td><strong>Submit</strong> is disabled although all fields populated.</td>
+<td>Workflow not activated for the period type / legal entity.</td>
+<td>Sysadmin activates the workflow.</td>
+</tr>
+<tr>
+<td>Approval does not advance after PM approval.</td>
+<td>Second workflow step routes to an unconfigured role.</td>
+<td>Sysadmin completes step configuration.</td>
+</tr>
+<tr>
+<td>Posting fails with "Period closed".</td>
+<td>Project posting period or GL period is closed.</td>
+<td>Project accounting manager re-opens the project posting period.</td>
+</tr>
+<tr>
+<td>Hours posted but do not appear in invoice proposal.</td>
+<td>Line property is <code>Non-billable</code> or <code>Internal</code>, or rate matrix is missing.</td>
+<td>Verify line property at source; check rate setup.</td>
+</tr>
+<tr>
+<td>Mobile app authentication fails.</td>
+<td>Conditional Access policy or MFA enforcement on the tenant.</td>
+<td>Worker completes MFA; IT verifies mobile-device compliance status.</td>
+</tr>
+</tbody>
+</table>
+<h2>21. Localisation considerations</h2>
+<p>For Indian operations:</p>
+<ul>
+<li><strong>Date format</strong> — DD/MM/YYYY (workspace and the mobile app).</li>
+<li><strong>First day of week</strong> — Monday (matches Indian standard work week).</li>
+<li><strong>Decimal separator</strong> — period (<code>.</code>).</li>
+<li><strong>Time zone</strong> — India Standard Time (IST, UTC+5:30).</li>
+<li><strong>GST tax integration</strong> — for billable lines, the project / line tax group flows through to the invoice proposal and the resulting customer invoice; tax computation is handled centrally in the tax module and is not in scope for the timesheet user.</li>
+</ul>
+<p>For multi-entity scenarios, the legal entity selector at the top of the form determines posting context. Cross-entity bookings require explicit intercompany configuration.</p>
+<h2>22. Release wave considerations</h2>
+<p>Microsoft releases changes to D365 F&amp;O in two annual waves (spring and autumn). Recent and ongoing themes relevant to timesheets:</p>
+<ul>
+<li><strong>Project Operations convergence</strong> — Microsoft is consolidating project capabilities under Project Operations on Dataverse. PMA Timesheets in F&amp;O remain supported for tenants on the F&amp;O stack; de facto infotech is on F&amp;O.</li>
+<li><strong>Mobile experience refresh</strong> — the Project Timesheet mobile app receives periodic UI updates; the data model behind it is stable.</li>
+<li><strong>Workflow editor improvements</strong> — the workflow designer has seen incremental usability changes; review with the PMA functional lead at each wave to assess any required reconfiguration.</li>
+<li><strong>Power Platform integrations</strong> — Power Automate flows can now subscribe to timesheet events (submitted, approved, posted) for downstream automation. de facto infotech uses this for the Hygiene Report data pipeline.</li>
+</ul>
+<p>Refresh this guide and the SOP after every wave that touches Timesheets.</p>
+<h2>23. Microsoft Learn — authoritative references</h2>
+<p>The following Microsoft Learn pages are the authoritative source for the features described above. Read them when behaviour appears to diverge from this guide; defer to Microsoft Learn on product behaviour.</p>
+<ul>
+<li><strong>Project Management and Accounting overview</strong> — module overview.</li>
+<li><strong>Timesheets in Project Management and Accounting</strong> — feature reference.</li>
+<li><strong>Configure timesheet parameters</strong> — administration.</li>
+<li><strong>Set up workflows for timesheets</strong> — workflow designer reference.</li>
+<li><strong>Project Timesheet mobile app</strong> — mobile reference.</li>
+<li><strong>Hour journals and posting</strong> — financial integration.</li>
+<li><strong>Invoice proposals</strong> — downstream billing.</li>
+<li><strong>Project Operations vs PMA in F&amp;O</strong> — Microsoft's positioning of the two SKUs.</li>
+</ul>
+<p>The PMO maintains a tracked list of the exact Microsoft Learn URLs in the PMO governance register. URLs are kept out of this document because Microsoft restructures the docs site frequently; chasing dead links would otherwise be a maintenance burden.</p>
+<h2>24. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activity</strong></td>
+<td>A WBS line beneath a project; the level at which hours are booked.</td>
+</tr>
+<tr>
+<td><strong>Approval workflow</strong></td>
+<td>The configurable routing of a submitted timesheet through approval steps.</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>The cost / revenue classification of an hour (e.g., Development, Consulting).</td>
+</tr>
+<tr>
+<td><strong>Cost rate</strong></td>
+<td>The internal cost of an hour for a given resource and category combination.</td>
+</tr>
+<tr>
+<td><strong>Delegate entry</strong></td>
+<td>The configured ability for one user to enter timesheets on behalf of another.</td>
+</tr>
+<tr>
+<td><strong>Hour journal</strong></td>
+<td>The journal type that holds project hours pending posting.</td>
+</tr>
+<tr>
+<td><strong>Invoice proposal</strong></td>
+<td>A draft customer invoice assembled from posted billable transactions.</td>
+</tr>
+<tr>
+<td><strong>Legal entity</strong></td>
+<td>A company within the tenant. de facto's primary legal entity is <code>DFI</code>.</td>
+</tr>
+<tr>
+<td><strong>Line property</strong></td>
+<td>The billable / non-billable / internal flag on a timesheet line.</td>
+</tr>
+<tr>
+<td><strong>Period code</strong></td>
+<td>The identifier of a generated timesheet period.</td>
+</tr>
+<tr>
+<td><strong>Posting profile</strong></td>
+<td>The setup that maps project transactions to general ledger accounts.</td>
+</tr>
+<tr>
+<td><strong>Project Operations</strong></td>
+<td>Microsoft's Dataverse-based project app; not in de facto's footprint.</td>
+</tr>
+<tr>
+<td><strong>Project transaction</strong></td>
+<td>A posted financial event (cost or revenue) attached to a project.</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>The submitter action to pull a timesheet back from workflow before any approver acts.</td>
+</tr>
+<tr>
+<td><strong>Reset workflow status</strong></td>
+<td>The administrator action to reopen a timesheet that has already advanced through workflow.</td>
+</tr>
+<tr>
+<td><strong>Resource</strong></td>
+<td>The worker entity in D365; mapped one-to-one to an employee or contractor.</td>
+</tr>
+<tr>
+<td><strong>Sales rate</strong></td>
+<td>The customer billing rate for an hour, by (project contract, project, category).</td>
+</tr>
+<tr>
+<td><strong>WBS</strong></td>
+<td>Work Breakdown Structure — the hierarchical decomposition of project activities.</td>
+</tr>
+<tr>
+<td><strong>Worker</strong></td>
+<td>The HR-side entity representing an employee or contractor.</td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td>The configurable routing engine in D365; covers many document types including timesheets.</td>
+</tr>
+</tbody>
+</table>
+<h2>25. Related Documents</h2>
+<ul>
+<li>de facto infotech Timesheet Submission Policy — the binding rules.</li>
+<li>de facto infotech Timesheet Submission SOP — click-by-click in our configuration.</li>
+<li>Timesheet Hygiene Report Specification — analytics blueprint.</li>
+<li>Timesheet Quick-Reference Cards — Submitter, PM Approval, PMO Hygiene, Finance Posting.</li>
+<li>D365 F&amp;O — Project Management &amp; Accounting Configuration Guide (PMO).</li>
+<li>Project Setup and Activation Standard Operating Procedure (PMO).</li>
+<li>Invoice Proposal and Revenue Recognition Standard Operating Procedure (Finance).</li>
+</ul>
+<h2>26. Approvals</h2>
+<table>
+<thead>
+<tr>
+<th>Prepared by</th>
+<th>Approved by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Head of PMO</strong> — de facto infotech Pvt. Ltd.</td>
+<td><strong>CEO</strong> — de facto infotech Pvt. Ltd.</td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

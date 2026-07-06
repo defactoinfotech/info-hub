@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxonomy Definitions v3.0 &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../../index.html">Home</a><span class="sep">/</span><a href="../../_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>Canonical Set (v3.0)</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 02 · Canonical</div>
+    <h1>Taxonomy Definitions v3.0</h1>
+    <div class="sub">Company Operating System · System 02 · Taxonomy Definitions v3.0 — the layer-definitions companion to the Org Design, Org Charts, and Taxonomy workbook.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> CEO</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Reviewed annually</span><span><b>Status:</b> LIVE canonical (v3.0)</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../../02-Organisation-People/canonical/Taxonomy-Definitions_Canonical_v3.0.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../../02-Organisation-People/canonical/Taxonomy-Definitions_Canonical_v3.0.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 02 · Canonical</strong> <em>Owner: CEO · Accountable: Owner (CEO) · Status: <strong>Ratified (v3.0)</strong> · ratified by Owner (CEO) 15 June 2026 (Ratification-Sheet v0.7 · D9) · supersedes v2.3 (audit)</em></div>
+    <div class="prose">
+
+<blockquote>This is the <strong>live, complete, and authoritative</strong> definition of the organisation-design taxonomy layers for de facto infotech. It defines what a Business Unit, Department, Job Function, Job Family, Category, and Job are, the rule that separates each layer, and the current v3.0 enumeration. It is the companion reference to the <a href="Master-Org-Design_Canonical_v3.0.html">Master Org Design v3.0</a>, the <a href="Org-Charts_Canonical_v3.0.html">Org Charts v3.0</a>, and the Taxonomy workbook.</blockquote>
+<hr />
+<h2>1 · The model runs on two axes</h2>
+<p>Every <strong>Job</strong> at de facto infotech is fixed by two independent questions. <em>Where does it report?</em> — the <strong>structural axis</strong>, which is what the org chart draws. And <em>what kind of work is it?</em> — the <strong>classification axis</strong>, which is the job architecture used for grading, hiring, and comparison. A job is the single point where the two axes meet: it sits in exactly one structural location and is tagged with exactly one classification path.</p>
+<p>Keeping the two axes separate is deliberate. A Solution Architect in the Data &amp; AI BU and a Solution Architect in the Architecture &amp; Standards Office sit in different structural places but share the same classification (Architecture family, Technical/Engineering category) — so they grade and pay against the same scale even though they report to different leaders.</p>
+<table><thead><tr><th>Layer</th><th>Axis</th><th>The rule that defines it</th><th>Grade span</th><th>Current count</th></tr></thead><tbody><tr><td>Pillar / Function</td><td>Structural</td><td>The top grouping at the CEO table. A <em>pillar</em> aggregates several BUs; only Project Services Delivery does this. A <em>function</em> is a corporate horizontal that owns no practice P&amp;L.</td><td>L6–L7</td><td>7</td></tr><tr><td>Business Unit (BU)</td><td>Structural</td><td>An L6 unit that owns a distinct <strong>P&amp;L or mission</strong>, almost always anchored to one Microsoft Solution Partner designation. This is the unit the Master Org Design calls a <em>Practice</em>.</td><td>L6</td><td>6</td></tr><tr><td>Department</td><td>Structural</td><td>The standing team a person actually works in day to day, nested inside a BU, pillar, or function.</td><td>lead L3–L8</td><td>41</td></tr><tr><td>Category</td><td>Classification</td><td>The broadest grouping of <em>types of work</em>.</td><td>L0–L8</td><td>8</td></tr><tr><td>Job Family</td><td>Classification</td><td>A discipline within a category (e.g. Architecture, Software Engineering).</td><td>varies</td><td>29</td></tr><tr><td>Job Function</td><td>Classification</td><td>A specific scope of work, anchored to <strong>exactly one department and one family</strong>.</td><td>varies</td><td>143</td></tr><tr><td>Job</td><td>Both</td><td>The named seat itself. Carries a grade (L0–L8) and links one BU + Department to one Function + Family + Category.</td><td>L0–L8</td><td>153</td></tr></tbody></table>
+<p>Worked example — <em>Chief Architect</em>: the <strong>Job</strong> sits at grade <strong>L5</strong>, in the <strong>Architecture &amp; Standards Office</strong> (Department) under the <strong>Architecture &amp; Standards</strong> seat (Pillar/Function), and is classified as the <strong>Architecture</strong> function within the <strong>Architecture</strong> family, which rolls up to the <strong>Technical/Engineering</strong> category.</p>
+<hr />
+<h2>2 · The structural axis</h2>
+<h3>2.1 Pillar / Function — the CEO table</h3>
+<p>Seven seats report to the CEO. Only one of them, <strong>Project Services Delivery (L7)</strong>, is a <em>pillar</em> — it aggregates the firm's revenue-owning BUs and the delivery operations beneath them. The other six are <em>functions</em> or standalone governance seats: they own a corporate horizontal or an independent mandate, not a practice P&amp;L.</p>
+<table><thead><tr><th>Pillar / Function</th><th>Level</th><th>Type</th><th>Owns</th></tr></thead><tbody><tr><td>Project Services Delivery</td><td>L7</td><td>Pillar</td><td>The services + recurring-revenue practices, Delivery Operations, Managed Services &amp; CSP, IP coordination</td></tr><tr><td>Sales &amp; Growth</td><td>L7</td><td>Function</td><td>Revenue, Microsoft Alliance operations (via VP Sales)</td></tr><tr><td>People &amp; Culture</td><td>L7</td><td>Function</td><td>HR, talent, Academy BU</td></tr><tr><td>Finance &amp; Operations</td><td>L7</td><td>Function</td><td>Finance, billing, IT/Admin/Legal</td></tr><tr><td>Architecture &amp; Standards</td><td>L6 (direct CEO)</td><td>Function</td><td>Architecture, AI tooling standards, platform thesis, Tech Radar</td></tr><tr><td>IP</td><td>L6 (direct CEO)</td><td>BU + seat</td><td>Productised offerings, Marketplace transactability</td></tr><tr><td>PMO</td><td>L6 (direct CEO)</td><td>Function</td><td>Objective delivery governance, never demoted</td></tr></tbody></table>
+<h3>2.2 Business Unit — the P&amp;L / mission unit</h3>
+<p>A Business Unit is the structural home of a coherent book of work. The defining test is ownership: a BU owns a <strong>P&amp;L or a distinct mission</strong>, and in almost every case it is anchored to one Microsoft Solution Partner designation. This is exactly the unit the Master Org Design refers to as a <em>Practice</em> — "Practice" is the delivery-side label, "BU" is the taxonomy label, and they are the same object.</p>
+<p>There are <strong>6 current BUs</strong>.</p>
+<table><thead><tr><th>BU code</th><th>Business Unit</th><th>Reports to</th><th>Designation anchor</th><th>HC</th></tr></thead><tbody><tr><td>BAB</td><td>Modern Work &amp; Business Apps</td><td>Head of PSD</td><td>Modern Work + Business Applications</td><td>~50</td></tr><tr><td>DAI</td><td>Data &amp; AI</td><td>Head of PSD</td><td>Data &amp; AI</td><td>~32</td></tr><tr><td>DAII</td><td>Digital &amp; App Innovation</td><td>Head of PSD</td><td>Digital &amp; App Innovation (Infra embedded)</td><td>~38</td></tr><tr><td>MSCSP</td><td>Managed Services &amp; CSP</td><td>Head of PSD</td><td>Modern Work (CSP adds) + all four (managed services)</td><td>~5–15</td></tr><tr><td>ACA</td><td>Academy</td><td>Head of People &amp; Culture</td><td>All four (skills attestation)</td><td>~10</td></tr><tr><td>IP</td><td>IP</td><td>CEO direct</td><td>None (productised offerings)</td><td>~15</td></tr></tbody></table>
+<p>A further <strong>13 BU definitions</strong> exist in the workbook as the expansion roadmap, not as live units: <strong>7 future split-outs</strong> (Infrastructure, Security, Modern Work standalone, Business Applications standalone, Power Platform, AI Solutions, Managed Services post-split) and <strong>6 strategic options</strong> (Industry Solutions, Innovation Labs, Customer Experience, Advisory, Enterprise Architecture, Customer Success). Each carries the restoration / split trigger that promotes it from roadmap to current.</p>
+<h3>2.3 Department — the standing team</h3>
+<p>A Department is where the work is actually done. It nests inside a BU, pillar, or function, and is the smallest standing structural unit that has a named lead. <strong>41 departments</strong> are defined. The pattern is consistent: BUs split into delivery departments (Data &amp; AI → Data Engineering, AI Engineering, Analytics, BU Architecture), and functions split into operating teams (Sales &amp; Growth → Sales, Pre-Sales, Account Management, Inside Sales, Marketing); each BU and function also has a leadership 'office' department for its head.</p>
+<hr />
+<h2>3 · The classification axis</h2>
+<p>The classification axis answers "what kind of work" independently of where the work reports, so that grading, pay, and capability comparison are consistent across the firm.</p>
+<h3>3.1 Category — 8</h3>
+<p>The broadest grouping of work types. Each category spans several job families.</p>
+<table><thead><tr><th>Code</th><th>Category</th><th>Families</th><th>Typical L spread</th></tr></thead><tbody><tr><td>LM</td><td>Leadership &amp; Management</td><td>3</td><td>L4–L8</td></tr><tr><td>TE</td><td>Technical / Engineering</td><td>7</td><td>L0–L5</td></tr><tr><td>CD</td><td>Consulting / Customer Delivery</td><td>5</td><td>L0–L5</td></tr><tr><td>GO</td><td>Governance &amp; Operations</td><td>2</td><td>L3–L5</td></tr><tr><td>GM</td><td>Commercial / Go-to-Market</td><td>3</td><td>L2–L6</td></tr><tr><td>PT</td><td>People &amp; Talent</td><td>4</td><td>L3–L5</td></tr><tr><td>FC</td><td>Finance &amp; Corporate Services</td><td>3</td><td>L4–L7</td></tr><tr><td>PD</td><td>Product</td><td>2</td><td>L3–L4</td></tr></tbody></table>
+<h3>3.2 Job Family — 29</h3>
+<p>A discipline within a category — the unit a career ladder is built around (e.g. Software Engineering spanning L0–L5). The 29 families distribute across the 8 categories as shown above (3 + 7 + 5 + 2 + 3 + 4 + 3 + 2).</p>
+<h3>3.3 Job Function — 143</h3>
+<p>The most granular classification layer: a specific scope of work, anchored to <strong>exactly one department and exactly one family</strong>. The Job Function is what makes the two axes meet — it is the only layer that names both a department (structural) and a family (classification), and every Job inherits its department and family through its function. (Deduplicated from 152: nine functions carried two name variants under one code and were consolidated to a single canonical name each.)</p>
+<h3>3.4 Job — 153</h3>
+<p>The named seat. A Job is the leaf of both axes: it carries a grade (L0–L8) and resolves to one BU + Department on the structural side and one Function + Family + Category on the classification side. Each job is typed <strong>Current</strong> (80), <strong>Implied</strong> (47), or <strong>Future</strong> (26) so the live organisation can be separated from the roadmap. Every job carries a code in the form <code>[FAM3]-[FUN3]-[JOB3]-[level]</code> (e.g. <code>ARC-ARC-CAR-5</code> — Chief Architect; <code>FNC-FNC-GFI-0</code> — Graduate Functional Consultant Intern), and the Jobs, Responsibilities, and Tasks sheets all reconcile to the same 153-job set.</p>
+<hr />
+<h2>4 · How a Job resolves through both axes</h2>
+<p><code>`</code> STRUCTURAL                         CLASSIFICATION CEO (L8)                           Category        (8) └ Pillar / Function (7)            └ Job Family  (29) └ Business Unit (6)               └ Job Function (143) └ Department (41)                 │ └──────── JOB (153, graded L0–L8) ───────┘ <code>`</code></p>
+<p>A job is valid only when both paths are complete: a structural home (Pillar/Function → BU → Department) and a classification path (Category → Family → Function), bound at the grade.</p>
+<hr />
+<h2>5 · Naming reconciliation (v2.3 → v3.0)</h2>
+<p>Three conventions are now fixed so the taxonomy reads cleanly against the Master Org Design v3.0:</p>
+<ul><li><strong>Practice = BU.</strong> The delivery documents say <em>Practice</em>; the taxonomy says <em>BU</em>. They denote the same L6 object. The Modern Work &amp; Business Apps Practice is BU code <strong>BAB</strong>.</li><li><strong>The combined BAB unit is "Modern Work &amp; Business Apps"</strong> — it carries two designations (Modern Work <em>and</em> Business Applications), so the earlier "Business Apps BU" label understated its scope and has been retired.</li><li><strong>BU counts are stated as 6 current + 13 roadmap.</strong> Earlier headers said "19 BUs" without the current/roadmap split, which read as if all nineteen were live.</li></ul>
+<hr />
+<h2>6 · Open reconciliation items</h2>
+<p>One drift remains between the taxonomy workbook and the Master Org Design v3.0 and should be resolved at the next framework audit:</p>
+<ul><li><strong>Sales role titles.</strong> The workbook uses <em>Senior Account Director</em> / <em>Account Director</em>; the Master Org Design §4.3 uses <em>Account Executives</em> and <em>Account Managers</em>. Pick one convention and apply it across the Jobs, Responsibilities, and Tasks sheets.</li></ul>
+<p><em>Resolved in this revision:</em> the job catalogue is fixed at <strong>153</strong> (including three L0 "Graduate … Intern" seats); the Jobs, Responsib</p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

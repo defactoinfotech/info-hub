@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counsel Review Pack &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="_hub.html">06 · Legal, Risk, Compliance &amp; Security</a><span class="sep">/</span><span>Counsel Review Pack - Policy Suite v0.1</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 06 · Counsel Pack</div>
+    <h1>Counsel Review Pack</h1>
+    <div class="sub">Company Operating System · System 06 · the 20 obligation-bearing policies routed for legal review, with open questions.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> CEO / Legal</span><span><b>Accountable:</b> Owner (CEO)</span><span><b>Review cadence:</b> One-off</span><span><b>Status:</b> For external counsel review</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../06-Legal-Risk-Compliance-Security/Counsel-Review-Pack.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../06-Legal-Risk-Compliance-Security/Counsel-Review-Pack.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 06 · Counsel Routing</strong> <em>Owner: CEO / Legal · Accountable: Owner (CEO) · Status: For external counsel review · 1 June 2026</em></div>
+    <div class="prose">
+
+<blockquote><strong>Purpose.</strong> This pack routes the obligation-bearing policies in the Company Operating System for legal review before ratification. Each carries legal or regulatory weight; the specific open questions ([confirm] items) are listed per policy. Please confirm jurisdictional correctness (India · US · UK · EU/EEA · Australia), flag anything missing, and return marked up.</blockquote>
+<p>There are <strong>20 policies</strong> requiring counsel review, across data protection, security, employment, anti-corruption, governance, and revenue. The remaining 23 policies are internal-standard and do not require external review.</p>
+<h2>Policies for review</h2>
+<table><thead><tr><th>Policy</th><th>System</th><th>Framework / driver</th><th>Open legal questions</th></tr></thead><tbody><tr><td><strong>Delegation of Authority</strong> (POL-01-01)</td><td>01</td><td>Companies Act 2013 / internal</td><td>2 [confirm] items</td></tr><tr><td><strong>Risk Appetite Statement</strong> (POL-01-03)</td><td>01</td><td>ISO 31000 / internal</td><td>4 [confirm] items</td></tr><tr><td><strong>Code of Conduct</strong> (POL-02-01)</td><td>02</td><td>Internal / labour law</td><td>3 [confirm] items</td></tr><tr><td><strong>Anti-Harassment / POSH</strong> (POL-02-02)</td><td>02</td><td>POSH Act 2013 / Equality Act / Title VII</td><td>4 [confirm] items</td></tr><tr><td><strong>Leave</strong> (POL-02-03) <strong>&amp; Attendance</strong> (POL-02-04)</td><td>02</td><td>Labour law (multi-jurisdiction)</td><td>10 [confirm] items</td></tr><tr><td><strong>Compensation &amp; Benefits</strong> (POL-02-05)</td><td>02</td><td>Internal / equal-pay law</td><td>3 [confirm] items</td></tr><tr><td><strong>Revenue Recognition</strong> (POL-03-05)</td><td>03</td><td>Ind AS 115 / IFRS 15</td><td>2 [confirm] items</td></tr><tr><td><strong>Information Security</strong> (POL-06-01)</td><td>06</td><td>ISO 27001 / SOC 2</td><td>2 [confirm] items</td></tr><tr><td><strong>Acceptable Use</strong> (POL-06-02)</td><td>06</td><td>ISO 27001</td><td>2 [confirm] items</td></tr><tr><td><strong>Data Protection &amp; Privacy</strong> (POL-06-03)</td><td>06</td><td>DPDP Act / UK-EU GDPR</td><td>4 [confirm] items</td></tr><tr><td><strong>Data Retention &amp; Classification</strong> (POL-06-04)</td><td>06</td><td>DPDP / ISO 27001</td><td>2 [confirm] items</td></tr><tr><td><strong>Incident Response</strong> (POL-06-05)</td><td>06</td><td>DPDP / ISO 27001</td><td>4 [confirm] items</td></tr><tr><td><strong>Business Continuity &amp; DR</strong> (POL-06-06)</td><td>06</td><td>ISO 22301</td><td>1 [confirm] item</td></tr><tr><td><strong>AI Responsible Use</strong> (POL-06-07)</td><td>06</td><td>EU AI Act / internal</td><td>3 [confirm] items</td></tr><tr><td><strong>Vendor &amp; Third-Party Risk</strong> (POL-06-08)</td><td>06</td><td>ISO 27001 / DPDP</td><td>1 [confirm] item</td></tr><tr><td><strong>BYOD &amp; Remote Work</strong> (POL-06-09)</td><td>06</td><td>ISO 27001</td><td>2 [confirm] items</td></tr><tr><td><strong>Anti-Bribery &amp; Anti-Corruption</strong> (POL-06-10)</td><td>06</td><td>PCA / UK Bribery Act</td><td>2 [confirm] items</td></tr><tr><td><strong>Whistleblower / Protected Disclosure</strong> (POL-06-11)</td><td>06</td><td>Companies Act 2013</td><td>2 [confirm] items</td></tr><tr><td><strong>Access Control &amp; Identity</strong> (POL-09-01)</td><td>09</td><td>ISO 27001</td><td>1 [confirm] item</td></tr><tr><td><strong>Backup &amp; Recovery</strong> (POL-09-03)</td><td>09</td><td>ISO 27001</td><td>1 [confirm] item</td></tr></tbody></table>
+<h2>Open questions by policy</h2>
+<h3>Delegation of Authority (POL-01-01)</h3>
+<p><em>Framework: Companies Act 2013 / internal · Owner: CEO · Accountable: Owner (CEO)</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Authority limits and retained matters must be confirmed by the Owner (CEO) and counsel [confirm] .</li><li><strong>[confirm]</strong> — Anything above the CEO's delegated limit [confirm]</li></ul>
+<h3>Risk Appetite Statement (POL-01-03)</h3>
+<p><em>Framework: ISO 31000 / internal · Owner: CEO · Accountable: Owner (CEO)</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Appetite levels and tolerances are placeholders for the Owner (CEO) to set [confirm] .</li><li><strong>[confirm]</strong> — 3. Accepting a risk above appetite is an Owner (CEO) decision [confirm] and is recorded.</li><li><strong>[confirm]</strong> — Client delivery / quality Low–moderate [confirm]</li><li><strong>[confirm]</strong> — Financial / cash Low [confirm]</li></ul>
+<h3>Code of Conduct (POL-02-01)</h3>
+<p><em>Framework: Internal / labour law · Owner: Head of People &amp; Culture · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li>✅ <strong>RESOLVED (30 Jun 2026): gift/hospitality limit = ₹5,000 per instance</strong> (single-sourced in POL-06-10). — 4. Anti-bribery &amp; corruption — no bribes, kickbacks, or improper inducements; gifts and hospitality stay within the approved threshold [confirm threshold] and a</li><li>✅ <strong>RESOLVED (30 Jun 2026): channel = speakup@defactoinfotech.com</strong> (Microsoft-native; see Unified Reporting Channel Plan / POL-06-11). — 8. Speaking up — report suspected breaches through the defined channel [confirm whistleblowing channel] ; good-faith reporters are protected from retaliation.</li></ul>
+<h3>Anti-Harassment / POSH (POL-02-02)</h3>
+<p><em>Framework: POSH Act 2013 / Equality Act / Title VII · Owner: Head of People &amp; Culture · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. The India POSH provision</li><li><strong>[confirm membership]</strong> — - IC (Internal Committee) — the committee constituted under the POSH Act to receive and inquire into complaints [confirm membership] .</li><li><strong>[confirm appointments]</strong> — 2. The Company maintains a duly constituted Internal Committee (IC) under the POSH Act for its India operations, with the required external member and presiding</li><li><strong>[confirm]</strong> — India POSH Act 2013 Internal Committee; statutory timelines [confirm]</li></ul>
+<h3>Leave (POL-02-03) &amp; Attendance (POL-02-04)</h3>
+<p><em>Framework: Labour law (multi-jurisdiction) · Owner: Head of People &amp; Culture · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Statutory leave entitlements differ by jurisdiction and state; all [confirm] items must be set to the correct loc</li><li><strong>[confirm: calendar or fiscal]</strong> — - Leave year — the 12-month period over which entitlement accrues [confirm: calendar or fiscal] .</li><li><strong>[confirm bands]</strong> — 1. Every employee receives at least the statutory minimum leave for their jurisdiction; Company entitlements meet or exceed it [confirm bands] .</li><li><strong>[confirm]</strong> — 5. Carry-over is allowed up to a cap [confirm] ; leave beyond the cap lapses unless local law requires payout.</li><li><strong>[confirm]</strong> — Annual leave [confirm] [confirm] [confirm] [confirm]</li><li><strong>[confirm]</strong> — Annual leave [confirm] [confirm] [confirm] [confirm]</li><li><strong>[confirm]</strong> — Annual leave [confirm] [confirm] [confirm] [confirm]</li><li><strong>[confirm]</strong> — Annual leave [confirm] [confirm] [confirm] [confirm]</li><li><strong>[confirm]</strong> — Sick leave [confirm] SSP + Co [confirm] Personal/carer's</li><li><strong>[confirm]</strong> — Sick leave [confirm] SSP + Co [confirm] Personal/carer's</li></ul>
+<h3>Compensation &amp; Benefits (POL-02-05)</h3>
+<p><em>Framework: Internal / equal-pay law · Owner: Head of People &amp; Culture · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Pay structures and benefits must be checked against local minimum-wage, tax, and equal-pay law in each jurisdicti</li><li><strong>[confirm]</strong> — All employees across all jurisdictions. It covers fixed pay, variable pay, benefits, and the pay-review cycle. Sales incentive design is cross-referenced to the</li><li><strong>[confirm source]</strong> — 1. Pay is set within the band for the role level (the L0–L8 architecture from Master Org Design v3.0), positioned against a market benchmark [confirm source] .</li></ul>
+<h3>Revenue Recognition (POL-03-05)</h3>
+<p><em>Framework: Ind AS 115 / IFRS 15 · Owner: Head of Finance &amp; Operations · Accountable: CEO</em></p>
+<ul><li><strong>[confirm: Ind AS 115 / IFRS 15]</strong> — This is drafting assistance, not legal or accounting advice. Revenue recognition must be confirmed with the Company's auditors against the applicable standard [</li><li><strong>[confirm]</strong> — 1. Revenue is recognised under the applicable standard ( Ind AS 115 / IFRS 15 [confirm] ) using the five-step model: identify the contract, the performance obli</li></ul>
+<h3>Information Security (POL-06-01)</h3>
+<p><em>Framework: ISO 27001 / SOC 2 · Owner: Head of Architecture &amp; Standards · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li><strong>[confirm entity name]</strong> — This policy establishes the framework by which de facto infotech Pvt. Ltd. [confirm entity name] ("the Company") protects the confidentiality, integrity, and av</li></ul>
+<h3>Acceptable Use (POL-06-02)</h3>
+<p><em>Framework: ISO 27001 · Owner: Head of Architecture &amp; Standards · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li><strong>[confirm monitoring notice requirements per jurisdiction]</strong> — 7. The Company may monitor use of its systems for security and compliance, subject to applicable local law [confirm monitoring notice requirements per jurisdict</li></ul>
+<h3>Data Protection &amp; Privacy (POL-06-03)</h3>
+<p><em>Framework: DPDP Act / UK-EU GDPR · Owner: Data Protection Officer [confirm] · Accountable: CEO</em></p>
+<ul><li><strong>[confirm appointment]</strong> — Owner: Data Protection Officer [confirm appointment] · Accountable: CEO · Status: Draft v0.1 for counsel review · Effective: on ratification · Review: annual · </li><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li><strong>[confirm timing per Rules]</strong> — - India (DPDP Act 2023): process on a lawful basis (consent or legitimate use); honour data principal rights; appoint a Data Protection Officer where required a</li><li><strong>[confirm which state laws apply based on client/employee footprint]</strong> — - United States (state laws — CCPA/CPRA, and others): honour consumer rights (know, delete, correct, opt-out of sale/sharing) within statutory windows (generall</li></ul>
+<h3>Data Retention &amp; Classification (POL-06-04)</h3>
+<p><em>Framework: DPDP / ISO 27001 · Owner: Data Protection Officer [confirm] · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li><strong>[confirm exact periods]</strong> — - India: align financial/company records to the Companies Act and Income-Tax Act retention minimums [confirm exact periods] .</li></ul>
+<h3>Incident Response (POL-06-05)</h3>
+<p><em>Framework: DPDP / ISO 27001 · Owner: Head of Architecture &amp; Standards · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li>✅ <strong>RESOLVED (30 Jun 2026): channel = speakup@defactoinfotech.com</strong> (Microsoft-native; see Unified Reporting Channel Plan). — 1. All staff must report suspected incidents immediately via the defined channel [confirm channel] ; no one is penalised for reporting in good faith.</li><li><strong>[confirm]</strong> — India (DPDP) Data Protection Board As prescribed by the Rules [confirm]</li><li><strong>[confirm by state]</strong> — US (state laws) State AGs / individuals "Without unreasonable delay"; some states fix days [confirm by state]</li></ul>
+<h3>Business Continuity &amp; DR (POL-06-06)</h3>
+<p><em>Framework: ISO 22301 · Owner: Head of Delivery Operations · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li></ul>
+<h3>AI Responsible Use (POL-06-07)</h3>
+<p><em>Framework: EU AI Act / internal · Owner: CEO (AI retained) · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li><strong>[confirm applicability]</strong> — - EU/UK: watch the EU AI Act risk tiers for any in-scope use [confirm applicability] ; UK guidance evolving.</li><li><strong>[confirm current law]</strong> — - India / US / AU: apply data-protection and sector rules; no AI-specific omnibus assumed — [confirm current law] .</li></ul>
+<h3>Vendor &amp; Third-Party Risk (POL-06-08)</h3>
+<p><em>Framework: ISO 27001 / DPDP · Owner: Head of Finance &amp; Operations · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li></ul>
+<h3>BYOD &amp; Remote Work (POL-06-09)</h3>
+<p><em>Framework: ISO 27001 · Owner: Head of Architecture &amp; Standards · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. It must be reviewed by qualified counsel in each operating jurisdiction before adoption. Items marked [confirm] a</li><li><strong>[confirm BYOD enrolment approach]</strong> — 2. Personal devices used for work must meet a minimum baseline — supported OS, encryption, screen lock, up-to-date patches — and are enrolled in management for </li></ul>
+<h3>Anti-Bribery &amp; Anti-Corruption (POL-06-10)</h3>
+<p><em>Framework: PCA / UK Bribery Act · Owner: CEO / Legal · Accountable: Owner (CEO)</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Must be reviewed against the Prevention of Corruption Act (India), the UK Bribery Act 2010, and the US FCPA befor</li><li>✅ <strong>RESOLVED (30 Jun 2026): limit = ₹5,000 per instance</strong> (single source). — 3. Gifts and hospitality are allowed only if modest, infrequent, transparent, not intended to influence, and within the published limit [confirm] ; anything abo</li></ul>
+<h3>Whistleblower / Protected Disclosure (POL-06-11)</h3>
+<p><em>Framework: Companies Act 2013 · Owner: CEO / Legal · Accountable: Owner (CEO)</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Must be checked against the Companies Act 2013 (India) vigil mechanism, the UK Public Interest Disclosure Act, an</li><li>✅ <strong>RESOLVED (30 Jun 2026): channel = speakup@defactoinfotech.com</strong> (Microsoft-native); no standing external route — recusal of implicated persons; external-route need pending Companies Act vigil-mechanism determination [counsel]. — 1. Anyone may raise a concern through the confidential channel [confirm channel + independent route] , including anonymously , without going through their line </li></ul>
+<h3>Access Control &amp; Identity (POL-09-01)</h3>
+<p><em>Framework: ISO 27001 · Owner: Head of Architecture &amp; Standards · Accountable: CEO</em></p>
+<ul><li><strong>[confirm]</strong> — This is drafting assistance, not legal advice. Implements ISO 27001 access controls [confirm] .</li></ul>
+<h3>Backup &amp; Recovery (POL-09-03)</h3>
+<p><em>Framework: ISO 27001 · Owner: Head of Architecture &amp; Standards · Accountable: CEO</em></p>
+<ul><li><strong>[confirm targets]</strong> — 2. RPO and RTO are defined per critical system and consistent with Business Continuity &amp; DR (P06) and client contracts [confirm targets] .</li></ul>
+<h2>What we need back</h2>
+<p>For each policy: confirmation it is enforceable and compliant in each operating jurisdiction; resolution of the [confirm] items above; any missing mandatory provisions; and sign-off to proceed to ratification. Statutory items (the POSH Internal Committee constitution, breach-notification windows, the whistleblower mechanism, anti-bribery controls, and revenue treatment with the auditors) are the</p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

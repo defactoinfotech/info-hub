@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Sector Salary Trends &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>IT Salary Trends — Chandigarh–Mohali</span></div>
+    <div class="kick">de facto infotech · System 02 · Market Benchmark</div>
+    <h1>IT Sector Salary Trends</h1>
+    <div class="sub">Chandigarh & Mohali corridor · 2023–2026 · Tier-2 hub analysis across experience levels, role families, and employer categories.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Head of People & Culture</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Annual benchmark</span><span><b>Status:</b> Reference</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../02-Organisation-People/IT-Salary-Trends-Chandigarh-Mohali_Reference_v1.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../02-Organisation-People/IT-Salary-Trends-Chandigarh-Mohali_Reference_v1.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>Tier-2 Hub Analysis · 2023–2026 · All Levels · Broad IT Roles</strong>
+<em>Status: Reference market briefing · Synthesised from PayScale, Glassdoor, AmbitionBox, Naukri-JobSpeak, Levels.fyi, Aon India Salary Increase Survey, NASSCOM and Zinnov tier-2 reports.</em></div>
+    <div class="prose">
+
+<blockquote>
+<p>A strategic briefing on IT compensation in the Chandigarh–Mohali corridor. Not a substitute for role-specific market benchmarking before any individual hiring or compensation decision.</p>
+</blockquote>
+<hr />
+<h2>Executive Summary</h2>
+<p>Chandigarh and Mohali together form one of North India's most established Tier-2 IT clusters, anchored by Chandigarh IT Park, Quark City, and the Bestech / DLF towers in Mohali Sector 67–Phase 8. Between 2023 and 2026 the corridor has moved from being predominantly an IT-services and BPO destination to a hybrid hub that increasingly hosts Global Capability Centre (GCC) satellite teams, product startups, and digital-engineering captives.</p>
+<p>Compensation in the corridor has tracked national IT salary momentum — 9.3% average hikes in 2024 and 9.5% in 2025 per Aon's annual study — while remaining structurally 15–25% below Bengaluru and 25–35% below Delhi NCR for equivalent roles. The most decisive variable is no longer location; it is employer category. A senior engineer at a captive product company or GCC in Mohali can today earn 1.6x to 2.2x what an equally experienced peer earns at a local IT-services firm.</p>
+<p>Three forces are reshaping pay bands: (1) the GCC expansion into Tier-2 cities, where Chandigarh is among the named beneficiaries with reported 25% YoY hiring growth versus 10% in Tier-1; (2) the AI/ML premium, where engineers who can build, fine-tune, or integrate AI systems command 30–80% above equivalent non-AI peers; and (3) a widening fresher-to-mid-level gap as services firms hold entry compensation flat while competing aggressively for 4–8 year talent.</p>
+<p>This report breaks the trend down by experience level, role family, and employer category, and closes with a strategic outlook for solution architects and hiring managers planning compensation strategy through 2027.</p>
+<p class="section-divider">Section 1 · The Chandigarh–Mohali IT Landscape</p>
+<h2>Cluster, Employers, and Tier-2 Economics</h2>
+<h3>1.1 Cluster profile</h3>
+<p>The Chandigarh–Mohali–Panchkula tri-city employs an estimated 90,000–110,000 IT professionals as of early 2026, up from roughly 70,000 in 2023. Mohali's Sector 67 / Phase 8B IT cluster (Quark City, Bestech Business Towers, Spaze) and Chandigarh's IT Park (Rajiv Gandhi Chandigarh Technology Park) are the two principal employment poles.</p>
+<h3>1.2 Employer mix</h3>
+<ul>
+<li><strong>Tier-1 IT services majors</strong> with delivery centres: Infosys, Tech Mahindra, NIIT Technologies, Hexaware (limited), HCL satellite teams.</li>
+<li><strong>Domestic mid-market services and product firms:</strong> Net Solutions, Grazitti Interactive, Chetu, BM Coder, Pyramid Global, Skyach, Bits in Glass.</li>
+<li><strong>Emerging GCC / captive presence:</strong> smaller engineering centres for global firms, often hosted within shared IT-park space (2024–2026 inflow).</li>
+<li><strong>Funded product and SaaS startups:</strong> increasingly choosing Mohali for cost-efficient engineering teams (Hoolime, Growthzi, Searchboxed, etc.).</li>
+<li><strong>BPO / KPO and IT-enabled services:</strong> a meaningful but slower-growing share that drags down the average compensation print.</li>
+</ul>
+<h3>1.3 Why Tier-2 economics matter</h3>
+<p>Industry research (NASSCOM, Zinnov, Aon) consistently reports that Tier-2 IT parks deliver 30–40% total cost-to-company savings versus Bengaluru or Delhi NCR for an equivalent FTE, when real estate and incentive packages are factored in. For employees, headline base pay is lower, but rent in Mohali Sector 70 or Chandigarh Sector 22 typically runs 50–65% below Bengaluru's HSR Layout or Whitefield, leaving real disposable income comparable or higher at mid-career.</p>
+<p class="section-divider">Section 2 · Salary by Job Hierarchy</p>
+<h2>2026 Benchmarks vs All-India and Bengaluru</h2>
+<p>The table consolidates Chandigarh–Mohali compensation bands for general IT engineering roles and benchmarks them against the all-India and Bengaluru averages. Bands represent typical fixed cash CTC; senior bands include variable but exclude long-term incentives or ESOPs, which are still uncommon at services firms in the corridor.</p>
+<table>
+<thead>
+<tr>
+<th>Experience</th>
+<th>Chandigarh–Mohali (LPA)</th>
+<th>All-India avg (LPA)</th>
+<th>Bengaluru avg (LPA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresher (0–1 yr)</td>
+<td>2.4 – 4.5</td>
+<td>3.5 – 6.0</td>
+<td>4.5 – 8.0</td>
+</tr>
+<tr>
+<td>Junior (1–3 yrs)</td>
+<td>4.5 – 7.5</td>
+<td>6.0 – 10.0</td>
+<td>8.0 – 14.0</td>
+</tr>
+<tr>
+<td>Mid (3–7 yrs)</td>
+<td>8.0 – 16.0</td>
+<td>10.0 – 20.0</td>
+<td>14.0 – 25.0</td>
+</tr>
+<tr>
+<td>Senior (7–10 yrs)</td>
+<td>14.0 – 24.0</td>
+<td>18.0 – 32.0</td>
+<td>22.0 – 40.0</td>
+</tr>
+<tr>
+<td>Lead / Principal (10–14 yrs)</td>
+<td>22.0 – 38.0</td>
+<td>28.0 – 50.0</td>
+<td>35.0 – 65.0</td>
+</tr>
+<tr>
+<td>Architect / Sr. Manager (12–18 yrs)</td>
+<td>30.0 – 55.0</td>
+<td>35.0 – 70.0</td>
+<td>45.0 – 90.0</td>
+</tr>
+<tr>
+<td>Director / VP (18+ yrs)</td>
+<td>45.0 – 80.0+</td>
+<td>55.0 – 110.0+</td>
+<td>70.0 – 150.0+</td>
+</tr>
+</tbody>
+</table>
+<h3>2.1 Reading the bands</h3>
+<ul>
+<li>The Chandigarh–Mohali band is consistently 15–25% below the all-India average and 30–40% below the Bengaluru band at every level — a gap that has not materially closed over 2023–2026.</li>
+<li>The senior-to-fresher multiple in the corridor (roughly 12–15x at the architect tier) is wider than the all-India average (10–12x), reflecting how scarce locally-available senior product / architecture talent has become.</li>
+<li>Director and VP bands are broad because of the small absolute population — a handful of GCC unit heads can swing the average by 10 LPA in either direction.</li>
+</ul>
+<h3>2.2 The fresher squeeze</h3>
+<p>Local services firms in Mohali continue to advertise fresher CTCs of ₹17,000–21,000 per month (≈2.0–2.5 LPA), unchanged in nominal terms since 2022. Even when adjusted for the better candidates, fresher pay at most local services shops sits at 2.5–3.5 LPA. By contrast, Tier-1 services majors (Infosys, TCS satellite, Tech Mahindra) hold their corridor fresher offers near the all-India 3.5–4.5 LPA standard, and the small population of product / GCC employers offer 6–9 LPA for top engineering graduates from Thapar, PEC, IIT Ropar, NIT Hamirpur and Chitkara.</p>
+<p class="section-divider">Section 3 · Salary by Role Family</p>
+<h2>Specialisation Now Outweighs Location</h2>
+<p>Within the corridor, role choice now dominates location as the primary lever for compensation. Specialisation premiums for AI/ML, cloud-native architecture, and cybersecurity have widened sharply since 2023, while traditional support and QA roles have grown more slowly than the IT sector average.</p>
+<table>
+<thead>
+<tr>
+<th>Role family</th>
+<th>Junior (LPA)</th>
+<th>Mid (LPA)</th>
+<th>Senior+ (LPA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Engineer / Fullstack</td>
+<td>4.5 – 7.5</td>
+<td>8.0 – 16.0</td>
+<td>14.0 – 30.0</td>
+</tr>
+<tr>
+<td>QA / SDET</td>
+<td>3.5 – 6.5</td>
+<td>7.0 – 13.0</td>
+<td>12.0 – 22.0</td>
+</tr>
+<tr>
+<td>DevOps / SRE / Cloud</td>
+<td>5.0 – 9.0</td>
+<td>10.0 – 18.0</td>
+<td>18.0 – 35.0</td>
+</tr>
+<tr>
+<td>Data Engineer / Analytics</td>
+<td>4.5 – 8.5</td>
+<td>9.0 – 17.0</td>
+<td>16.0 – 30.0</td>
+</tr>
+<tr>
+<td>Data Scientist / ML</td>
+<td>5.5 – 10.0</td>
+<td>11.0 – 22.0</td>
+<td>20.0 – 38.0</td>
+</tr>
+<tr>
+<td>AI / GenAI Engineer</td>
+<td>7.0 – 13.0</td>
+<td>14.0 – 28.0</td>
+<td>28.0 – 55.0</td>
+</tr>
+<tr>
+<td>Cybersecurity Engineer</td>
+<td>5.0 – 9.0</td>
+<td>10.0 – 19.0</td>
+<td>18.0 – 32.0</td>
+</tr>
+<tr>
+<td>UI / UX Designer</td>
+<td>3.5 – 6.5</td>
+<td>7.0 – 14.0</td>
+<td>13.0 – 24.0</td>
+</tr>
+<tr>
+<td>Project / Programme Manager</td>
+<td>6.0 – 9.0</td>
+<td>9.0 – 16.0</td>
+<td>16.0 – 30.0</td>
+</tr>
+<tr>
+<td>Solution / Software Architect</td>
+<td>n/a</td>
+<td>18.0 – 28.0</td>
+<td>28.0 – 55.0</td>
+</tr>
+<tr>
+<td>Engineering Manager</td>
+<td>n/a</td>
+<td>20.0 – 32.0</td>
+<td>32.0 – 60.0</td>
+</tr>
+</tbody>
+</table>
+<h3>3.1 Highest-momentum roles in the corridor</h3>
+<ul>
+<li><strong>AI / GenAI engineering</strong> — Largest 2023–2026 jump. Mid-level pay in the corridor has roughly doubled from 8–12 LPA to 14–28 LPA, driven by GCC satellite hiring and a thin local supply.</li>
+<li><strong>Cloud / DevOps / SRE</strong> — Steady 12–15% YoY rise; AWS / Azure / GCP certifications and Kubernetes experience are the highest-leverage credentials in the corridor.</li>
+<li><strong>Cybersecurity</strong> — Driven by India's DPDP Act compliance demand; senior offensive-security and identity-management talent is now scarce and pays Bengaluru-equivalent rates.</li>
+<li><strong>Solution architects</strong> — Local senior architects with cloud-native / domain depth (BFSI, healthcare, retail) command 32–55 LPA, a band that did not exist in the corridor in 2023.</li>
+</ul>
+<h3>3.2 Slower-momentum roles</h3>
+<ul>
+<li><strong>Manual QA, content moderation, L1 support</strong> — Largely flat in nominal terms; compounded inflation has eroded real wages by 8–12% over three years.</li>
+<li><strong>Generalist front-end (HTML/CSS only)</strong> — Increasingly compressed by GenAI tooling; only React / Next.js / TypeScript specialists are seeing real growth.</li>
+<li><strong>Traditional .NET / classic Java EE</strong> — Demand persists in BFSI captives but pay growth lags cloud-native Java and modern stacks.</li>
+</ul>
+<p class="section-divider">Section 4 · Three-Year Trend (2023–2026)</p>
+<h2>A Steepening Curve at the Senior End</h2>
+<p>The corridor's wage curve has steepened markedly at the mid-to-senior end, while staying nearly flat at the fresher services tier. The table tracks cash CTC bands (in LPA) by cohort across the period; figures synthesise PayScale, Glassdoor, AmbitionBox, Naukri-JobSpeak and Aon Salary Increase Survey readings, calibrated to corridor data points.</p>
+<table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026 (est.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresher (services)</td>
+<td>2.5 – 3.8</td>
+<td>2.5 – 4.0</td>
+<td>2.6 – 4.2</td>
+<td>2.6 – 4.5</td>
+</tr>
+<tr>
+<td>Fresher (product / GCC)</td>
+<td>5.5 – 8.0</td>
+<td>6.0 – 8.5</td>
+<td>6.5 – 9.0</td>
+<td>7.0 – 9.5</td>
+</tr>
+<tr>
+<td>Mid-level SDE (3–7 yrs)</td>
+<td>7.0 – 12.0</td>
+<td>7.5 – 13.5</td>
+<td>8.0 – 15.0</td>
+<td>8.0 – 16.0</td>
+</tr>
+<tr>
+<td>Senior SDE (7–10 yrs)</td>
+<td>11.0 – 18.0</td>
+<td>12.5 – 20.0</td>
+<td>13.5 – 22.0</td>
+<td>14.0 – 24.0</td>
+</tr>
+<tr>
+<td>AI / ML mid-level</td>
+<td>8.0 – 14.0</td>
+<td>10.0 – 18.0</td>
+<td>12.0 – 24.0</td>
+<td>14.0 – 28.0</td>
+</tr>
+<tr>
+<td>Architect / Engineering Mgr.</td>
+<td>22.0 – 40.0</td>
+<td>25.0 – 45.0</td>
+<td>28.0 – 50.0</td>
+<td>30.0 – 55.0</td>
+</tr>
+<tr>
+<td>Annual hike (avg %)</td>
+<td>8.5 – 9.0%</td>
+<td>9.0 – 9.3%</td>
+<td>9.3 – 9.5%</td>
+<td>8.8 – 9.4% (est.)</td>
+</tr>
+</tbody>
+</table>
+<h3>4.1 What changed in the last three years</h3>
+<ul>
+<li><strong>2023 — The reset year.</strong> Post-pandemic over-hiring corrected; Tier-1 services majors froze fresher onboarding for parts of the year. Senior talent began testing the market.</li>
+<li><strong>2024 — The GCC pivot.</strong> Aon recorded 9.3% average hikes across India IT; tech sector and GCCs led at 9.9% and 9.3% respectively. Chandigarh, Jaipur, and Coimbatore reported ~25% YoY hiring growth versus 10% in Tier-1 hubs.</li>
+<li><strong>2025 — The AI premium ignites.</strong> GenAI-capable engineers commanded 30–60% premiums; BFSI GCCs reportedly offered up to 2.5x for scarce AI/data skills. Senior cloud architects in the corridor crossed 40 LPA for the first time in volume.</li>
+<li><strong>2026 — Bifurcation hardens.</strong> Hike percentages are normalising back toward 9%, but the gap between AI-adjacent and non-AI-adjacent roles continues to widen. Services firms are losing 4–7 year talent to product / GCC employers at unprecedented rates.</li>
+</ul>
+<p class="section-divider">Section 5 · Employer Category — The Decisive Lever</p>
+<h2>The 1.6x–2.2x Premium</h2>
+<p>Across every cohort, the 1.6x to 2.2x premium that product companies and GCCs pay over local services firms in the same physical building is now the single largest driver of compensation outcomes in the Chandigarh–Mohali corridor. Two engineers with identical skills, identical years of experience, and identical commutes can sit on dramatically different compensation curves.</p>
+<table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Local services / SMB (LPA)</th>
+<th>Tier-1 services major (LPA)</th>
+<th>Product / GCC / startup (LPA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresher</td>
+<td>2.0 – 3.5</td>
+<td>3.5 – 4.5</td>
+<td>6.0 – 9.5</td>
+</tr>
+<tr>
+<td>Mid (3–7 yrs)</td>
+<td>6.0 – 11.0</td>
+<td>10.0 – 15.0</td>
+<td>14.0 – 24.0</td>
+</tr>
+<tr>
+<td>Senior (7–10 yrs)</td>
+<td>11.0 – 17.0</td>
+<td>15.0 – 22.0</td>
+<td>22.0 – 38.0</td>
+</tr>
+<tr>
+<td>Architect / EM</td>
+<td>18.0 – 28.0</td>
+<td>25.0 – 38.0</td>
+<td>35.0 – 60.0</td>
+</tr>
+</tbody>
+</table>
+<p>The gap is particularly acute at the 4–7 year mark, where product / GCC employers are willing to outbid by 50–80% to secure scarce talent. This is creating a measurable retention crisis for local services firms and is the single biggest reason corridor architects increasingly act as recruitment magnets — their personal networks have become a primary hiring channel.</p>
+<p class="section-divider">Section 6 · The AI / GenAI Premium</p>
+<h2>Three Premium Tiers</h2>
+<p>Industry trackers (Persol Asia-Pacific, talentnauts, CXO Digital Pulse) document that engineers who can build, fine-tune, deploy, or integrate AI systems command 30–80% above equivalent non-AI engineers nationally. The corridor reflects this premium, with three distinct tiers emerging:</p>
+<ul>
+<li><strong>AI-adjacent engineering</strong> (LLM API integration, RAG, prompt engineering): 25–40% premium over standard SDE pay at the same level.</li>
+<li><strong>AI / ML engineering</strong> (model training, MLOps, deployment): 50–70% premium; mid-level pay is 14–28 LPA in Mohali / Chandigarh GCCs.</li>
+<li><strong>Frontier GenAI / research</strong> (transformer fine-tuning, multi-modal, alignment): 80–150% premium; corridor population is small but growing through remote roles for Bengaluru and Hyderabad GCCs.</li>
+</ul>
+<p>Crucially, the GenAI premium is not yet shared evenly. Local services firms in Mohali still classify and pay AI engineers under generic 'developer' bands. The premium is captured almost entirely by product companies, captives, and remote roles — a pattern that solution architects designing comp structures should anticipate widening, not narrowing, through 2027.</p>
+<p class="section-divider">Section 7 · Strategic Outlook &amp; Recommendations</p>
+<h2>Planning Through 2027</h2>
+<h3>7.1 Outlook for 2026–2027</h3>
+<ul>
+<li>Headline hike percentages normalise to 8.5–9.5%, but variance widens. AI-skilled cohorts continue receiving 12–18% hikes; commodity skills will see 5–7%.</li>
+<li>Tier-2 share of total IT hiring rises further (currently ~32% of planned hires). Chandigarh–Mohali is positioned to capture a disproportionate share of GCC satellite expansion targeting North India.</li>
+<li>The fresher / services band stays compressed; expect oversupply at 2–3 LPA and undersupply at 6+ LPA.</li>
+<li>Architect and engineering-manager scarcity intensifies. Expect 18–25% hike on switch for top 10% architects in the corridor.</li>
+<li>ESOP / RSU adoption begins to spread from product startups into mid-size services firms competing for senior talent.</li>
+</ul>
+<h3>7.2 Recommendations for hiring leaders</h3>
+<ul>
+<li><strong>Decouple compensation bands from city-tier rules.</strong> Pay AI / cloud-native architects on national bands, not corridor bands, or expect attrition.</li>
+<li><strong>Build a fresher-to-mid pipeline</strong> rather than buying mid-level talent at premium. The 4–7 year market is the most contested and the most expensive to acquire.</li>
+<li><strong>Invest in retention beyond cash:</strong> structured architect tracks, AI / cloud certification sponsorship, and ESOPs are now table-stakes for senior retention.</li>
+<li><strong>Track the captive / GCC ecosystem</strong> in the corridor. Hiring competitiveness will increasingly be set by these employers, not by Tier-1 services majors.</li>
+</ul>
+<h3>7.3 Recommendations for solution architects in the corridor</h3>
+<ul>
+<li>Maintain a public technical brand (talks, open-source, technical writing). The corridor's senior market is small and reputation-driven.</li>
+<li>Build depth in at least one of: cloud-native architecture, AI/ML system design, security architecture, or domain modelling (BFSI / healthcare). Generalist architects no longer command the senior premium.</li>
+<li>Expect the next role move to be the largest single compensation event of your career; corridor switches typically yield 35–55% on cash CTC for senior architects in 2025–2026.</li>
+<li>Pursue ESOP-bearing roles where possible; cash bands compress, equity bands do not.</li>
+</ul>
+<p class="section-divider">Section 8 · Methodology &amp; Caveats</p>
+<h2>Sources and Limits</h2>
+<p>Salary bands are synthesised across PayScale, Glassdoor, AmbitionBox, Indeed, Naukri-JobSpeak, Levels.fyi, the Aon India Salary Increase Survey 2024 and 2025, NASSCOM and Zinnov tier-2 reports, and direct corridor job-posting reviews on Naukri and LinkedIn for Chandigarh / Mohali / Panchkula filters.</p>
+<p>All figures are total cash CTC unless otherwise stated. Long-term incentives (ESOPs, RSUs) are excluded from the bands because their adoption in the corridor remains uneven. Bands represent the typical 25th–75th percentile range for the cohort; outliers exist in both directions.</p>
+<p>Three-year trend lines for 2023 and 2024 reflect retrospective benchmarks; 2026 figures are partly forward-looking estimates calibrated to Q1–Q2 2026 hiring data and Aon's 2025 survey forward guidance for FY26.</p>
+<p>This document is intended as a strategic briefing and is not a substitute for role-specific market benchmarking before any individual hiring or compensation decision.</p>
+<h3>Sources</h3>
+<ul>
+<li>Aon India Salary Increase Survey — cited via Business Standard (Oct 2024) and Staffing Industry Analysts (FY25 outlook).</li>
+<li>Scaler Topics — IT Salary Overview in India 2026.</li>
+<li>PayScale — Software Engineer / Software Developer salary, Chandigarh.</li>
+<li>Glassdoor — Software Engineer, Senior Software Engineer, Software Developer, Data Scientist salaries (Chandigarh / Mohali).</li>
+<li>Indeed Career — DevOps engineer salary, Mohali; Data Scientist salary, Chandigarh.</li>
+<li>Talentnauts — Core Compensation Benchmarks for AI and ML Engineers in India 2025.</li>
+<li>Persol Asia-Pacific — AI, ML salaries in India's 2025 tech surge.</li>
+<li>CXO Digital Pulse — GCC salary race / skills chase 2025.</li>
+<li>Analytics India Magazine — GCC salary trends India 2026.</li>
+<li>Trade Brains / Analytics Insight — Top Tier-2 Cities IT Hubs 2026.</li>
+<li>upGrad — Software Architect, Cloud Architect, Project Manager salary in India 2025–2026.</li>
+<li>NASSCOM / Zinnov publications on Tier-2 GCC expansion (referenced via secondary trackers).</li>
+</ul>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

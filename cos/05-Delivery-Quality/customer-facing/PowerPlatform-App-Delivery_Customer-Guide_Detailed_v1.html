@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Build Your Custom App — The Complete Guide &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">05 · Delivery &amp; Quality</a><span class="sep">/</span><span>Customer-Facing</span></div>
+    <div class="kick">de facto infotech · Delivery · Power Platform App Build (Detailed)</div>
+    <h1>How We Build Your Custom App — The Complete Guide</h1>
+    <div class="sub">The complete handbook for your custom low-code application on Microsoft Power Platform — process-first on the Business Process Catalog, governed by Success by Design, built agile and low-code-first. The five phases in detail, the governing reviews, environments and lifecycle, quality, change control, who does what, go-live and support, and an FAQ.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Project Services Delivery</span><span><b>Accountable:</b> Head of Project Services Delivery</span><span><b>Review cadence:</b> Reviewed annually</span><span><b>Status:</b> Client Guide</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../05-Delivery-Quality/customer-facing/PowerPlatform-App-Delivery_Customer-Guide_Detailed_v1.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../05-Delivery-Quality/customer-facing/PowerPlatform-App-Delivery_Customer-Guide_Detailed_v1.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<p>Welcome. This guide is the complete explanation of how de facto infotech delivers your <strong>custom application on Microsoft Power Platform</strong> — from the first conversation to a live, supported system your own team can own and grow. It is the fuller companion to our short overview: where the overview gives you the map, this guide walks every road on it. Read it once at the start and you will understand not only <em>what</em> we do at each stage, but <em>why</em> we do it that way and <em>what</em> it means for you.</p>
+<p>Your project is not a packaged-product roll-out. We are building a <strong>purpose-built, low-code application</strong> — using Power Apps, Power Automate, and Dataverse, with the wider Microsoft cloud where it adds value — designed around the way <em>your</em> business actually works. Custom build gives you exactly the app you need; it also places real design decisions in your hands, which is why we run it on a disciplined, review-driven method rather than improvising. Discipline is what turns the freedom of a custom build into a predictable result.</p>
+
+<h2>What's in this guide</h2>
+<p>This guide follows your project in roughly the order you will live it:</p>
+<ul>
+<li><strong>The two foundations</strong> — the Microsoft frameworks every engagement rests on, and what "process-first" really means.</li>
+<li><strong>Low-code first</strong> — our default build philosophy and why it protects your budget and your future.</li>
+<li><strong>The five phases in detail</strong> — what happens, what you receive, what we ask of you, and the gate that closes each one.</li>
+<li><strong>Building in sprints</strong> — how agile delivery works in practice and how it sits inside the method.</li>
+<li><strong>The reviews</strong> — the quality gates that govern your project and the people who own them.</li>
+<li><strong>Environments and lifecycle, quality, reporting, change, and roles</strong> — the machinery that keeps a custom build safe, visible, and honest.</li>
+<li><strong>Go-live and beyond, tailoring, what we ask of you, an FAQ, and a glossary.</strong></li>
+</ul>
+
+<h2>Why a shared method matters</h2>
+<p>Most projects that disappoint do not fail on technology — they fail on misalignment. Scope drifts, expectations diverge, problems surface late, and decisions stall. A shared, written method is the antidote. When both sides know the phases, the gates, the reporting rhythm, and who decides what, there is nowhere for a surprise to hide. You always know where your project stands, what is coming next, and what is needed from you to keep it moving. That is the entire purpose of this document: not process for its own sake, but a common language that keeps your project predictable.</p>
+
+<h2>The two foundations</h2>
+<p>Everything that follows rests on two Microsoft frameworks. Understanding them in plain terms makes the rest of this guide easy to follow, and it is worth a few minutes because almost every later section refers back to them.</p>
+
+<h3>Success by Design (SBD)</h3>
+<p><strong>Success by Design</strong> is Microsoft's delivery methodology for the Power Platform and Dynamics 365 — the distilled lessons of thousands of real implementations. Rather than measuring progress by hours booked, SBD moves a project through five clear phases and assures it at structured checkpoints called <strong>reviews</strong>. Each review has a named approver and a simple outcome: <em>proceed</em>, <em>proceed with agreed conditions</em>, or <em>hold</em>. Progress is earned at these gates, not assumed. The effect is that risk is found and addressed early — in design, where a fix is cheap — rather than late, in production, where it is expensive and visible. For custom low-code work, SBD governs the <em>whole</em> engagement, while the build itself runs in agile sprints inside it.</p>
+
+<h3>The Business Process Catalog (BPC)</h3>
+<p>The <strong>Business Process Catalog</strong> is Microsoft's standardised library of end-to-end business processes — scenarios such as Order to Cash, Source to Pay, Hire to Retire, and Acquire to Dispose — each broken down into process areas and individual processes. We scope your app as a set of <strong>in-scope business processes</strong>, not as a loose wish-list of features. Every screen, flow, table, and user story then traces back to a named process. The catalogue gives both sides a shared, industry-standard vocabulary, so "what the app must do" is described the same way by your people and ours.</p>
+
+<h3>Process-first: the unit of scope</h3>
+<p>This is the idea that ties the two foundations together. <em>Process-first</em> means the business process — not the feature, the screen, or the hours — is the unit of scope. Working this way gives you three things you can hold on to throughout the project:</p>
+<ul>
+<li><strong>Scope you can see and agree on.</strong> The in-scope process list is a single page both sides sign up to. It is the baseline everything is measured against.</li>
+<li><strong>Change you can control.</strong> A change is always describable as a process added, or a deliberate re-prioritisation of what gets built — never a vague "more work".</li>
+<li><strong>Quality you can measure.</strong> Every process is designed, built, and tested, and you can see the coverage at any time. "How far along are we?" has a real answer, not an estimate.</li>
+</ul>
+
+<h2>Low-code first — our default position</h2>
+<p>Because this is a custom build, <em>how</em> we build matters as much as <em>what</em> we build. Our default is <strong>low-code first</strong>: we use the platform's native, supported capabilities — Power Apps screens, Dataverse tables, standard connectors, Power Automate flows, built-in security roles — wherever they meet your need, before reaching for custom code. We treat pro-code extensions as deliberate, well-understood exceptions, sized and agreed with you explicitly rather than added by reflex.</p>
+<p>This is not a limitation; it is a deliberate strategy to protect the things you care about. The table below shows why the default matters.</p>
+<table>
+<thead>
+<tr><th>Dimension</th><th>Low-code (our default)</th><th>Pro-code (deliberate exception)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Speed to build</strong></td><td>Fast — configuration, not construction</td><td>Slower — design, code, test, maintain</td></tr>
+<tr><td><strong>Cost to change</strong></td><td>Low — your team can often adjust it</td><td>Higher — usually needs a developer</td></tr>
+<tr><td><strong>Upgrade safety</strong></td><td>High — Microsoft maintains the platform under you</td><td>Needs revalidation as the platform evolves</td></tr>
+<tr><td><strong>Maintenance burden</strong></td><td>Lower — fewer moving parts you own</td><td>Concentrated here — most defects and effort</td></tr>
+<tr><td><strong>When we use it</strong></td><td>Wherever it meets the need</td><td>Only where low-code genuinely cannot</td></tr>
+</tbody>
+</table>
+<p>The practical promise is this: favouring low-code keeps your app affordable to own and quick to evolve. Where your business genuinely needs something low-code cannot do — a custom connector, a custom control, an Azure Function, a complex plug-in — we build it deliberately, size it with you, and you will always know which parts of your app are configuration and which are custom code. There are no hidden complexities baked in.</p>
+
+<h2>Your delivery journey — the five phases in detail</h2>
+<p>Every engagement moves left to right through the five Success by Design phases. Each closes with a review that confirms the work is ready before the next phase begins. Here is the whole journey on one line before we take each phase in turn.</p>
+<table>
+<thead>
+<tr><th>Phase</th><th>In one sentence</th><th>The gate that closes it</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1 · Discover</strong></td><td>We confirm what we are building and agree the in-scope processes.</td><td>Mobilisation checkpoint</td></tr>
+<tr><td><strong>2 · Initiate</strong></td><td>We design the solution and baseline the plan and backlog.</td><td>Solution Blueprint Review</td></tr>
+<tr><td><strong>3 · Implement</strong></td><td>We build the app low-code-first in agile sprints you steer.</td><td>Implementation Reviews</td></tr>
+<tr><td><strong>4 · Prepare</strong></td><td>We test, train, and rehearse go-live.</td><td>Go-live Readiness Review</td></tr>
+<tr><td><strong>5 · Operate</strong></td><td>We deploy, support intensively, then hand over cleanly.</td><td>Transition &amp; post-implementation review</td></tr>
+</tbody>
+</table>
+
+<h3>Phase 1 · Discover</h3>
+<p><strong>What happens.</strong> We validate your requirements and map them onto the in-scope business processes from the catalogue. We confirm the app vision, the delivery approach, the team on both sides, and the commercials. This is where we separate the must-haves from the nice-to-haves and turn a conversation into an agreed baseline.</p>
+<p><strong>What you receive.</strong> An agreed in-scope process list and a product vision — together the scope baseline for the whole project — plus a confirmed approach and mobilisation plan.</p>
+<p><strong>What we ask of you.</strong> Access to the decision-makers and process owners who know how the work really happens, and a willingness to make the early scope calls that set the project's direction.</p>
+<p><strong>The gate.</strong> The <strong>Mobilisation checkpoint</strong> confirms the process list is agreed, the contract and team are in place, and the project is properly set up to start.</p>
+
+<h3>Phase 2 · Initiate</h3>
+<p><strong>What happens.</strong> We run <strong>solution design workshops</strong> — story mapping against your in-scope processes — to shape the Dataverse data model, the app architecture, integrations and connectors, the security model, and the environment and ALM strategy. We translate the design into a prioritised <strong>product backlog</strong> of user stories, each tracing to a process, and we baseline the plan, schedule, and budget.</p>
+<p><strong>What you receive.</strong> A solution blueprint and a baselined plan, schedule, and backlog you have helped prioritise.</p>
+<p><strong>What we ask of you.</strong> Engaged participation from process owners in the workshops — this is where architecture and scope are set, and decisions made well here pay off through the entire build.</p>
+<p><strong>The gate.</strong> The <strong>Solution Blueprint Review</strong> — the single most important review in the project. It confirms the data model, app architecture, integrations, security roles, environment/ALM strategy, and Power Platform governance are all sound, and that the backlog, plan, and budget are baselined.</p>
+
+<h3>Phase 3 · Implement</h3>
+<p><strong>What happens.</strong> We configure and build your app <strong>low-code-first</strong> from the backlog, working in short agile <strong>sprints</strong> managed in Azure DevOps. Each sprint ends with a <strong>demo of working software</strong>; you give feedback, and we fold it into the next sprint's plan. We unit-test as we go and run continuous integration through our environments, so quality is built in, not bolted on at the end.</p>
+<p><strong>What you receive.</strong> Working, tested app increments you see and steer every sprint — never a black box you wait months to open.</p>
+<p><strong>What we ask of you.</strong> A product owner who prioritises the backlog and makes timely decisions, and stakeholders who attend the demos and give honest, early feedback.</p>
+<p><strong>The gate.</strong> <strong>Implementation Reviews</strong> — checkpoints across the build on data, integration, security, environments/ALM, and testing. They are deliberately modular: a problem in one area holds that area, not your whole project.</p>
+
+<h3>Phase 4 · Prepare</h3>
+<p><strong>What happens.</strong> We run integration testing and <strong>user acceptance testing as process walkthroughs</strong> — you confirm the app against your real processes, not abstract test scripts. We complete performance and security testing, finalise training, and plan the deployment in detail, including the rollback path.</p>
+<p><strong>What you receive.</strong> A tested, accepted app and a rehearsed go-live plan, with training ready for your users.</p>
+<p><strong>What we ask of you.</strong> Business users to run the acceptance walkthroughs, and sign-off against the acceptance criteria agreed earlier.</p>
+<p><strong>The gate.</strong> The <strong>Go-live Readiness Review</strong> confirms everything is built, tested, and accepted; no critical defect is open without an agreed plan; and deployment, rollback, training, and support are all ready.</p>
+
+<h3>Phase 5 · Operate</h3>
+<p><strong>What happens.</strong> We deploy to production and run <strong>hypercare</strong> — an intensive support window during which we stay close while your people settle in. We record your acceptance against the process-based criteria, complete knowledge transfer, deliver the runbook, and transition open items to support with named owners. Adoption is monitored process by process.</p>
+<p><strong>What you receive.</strong> A live app, a process-organised runbook, an agreed support model, and a clean handover of the keys to your own team.</p>
+<p><strong>What we ask of you.</strong> Engagement during hypercare and confirmation that the agreed acceptance criteria are met.</p>
+<p><strong>The gate.</strong> The <strong>transition and post-implementation review</strong> confirms go-live is done, hypercare is complete, acceptance is recorded, and open items have owners in support. Within two weeks of go-live we capture what worked and what we would improve.</p>
+
+<h2>Building in sprints — what agile means for you</h2>
+<p>The build phase runs agile. Your backlog of user stories — each tracing to an in-scope process — is prioritised with you and delivered in short sprints, typically two to three weeks long, managed in Azure DevOps. At the end of each sprint we demo working software, you give feedback, and we adjust the next sprint accordingly. You are not waiting months to see your app; you watch it take shape and help steer it throughout.</p>
+<p>Agile and SBD's review gates work together, not against each other. The sprints produce the software; the reviews assure that the design is sound and the build is on track. Prioritising the backlog with you means the highest-value processes are built first — so if scope or budget ever tightens, you already have the parts that matter most. This is one of agile's quiet protections: value is front-loaded by design.</p>
+
+<h2>The reviews that govern your project</h2>
+<p>The reviews are where quality is assured. They exist so that no problem ever reaches you as a surprise. Each has a clear purpose and a named approver, and each ends in one of three outcomes: <strong>proceed</strong>, <strong>proceed with conditions</strong> (specific actions, owners, and dates), or <strong>hold</strong>.</p>
+<table>
+<thead>
+<tr><th>Review</th><th>When</th><th>What it confirms</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Mobilisation checkpoint</strong></td><td>End of Discover</td><td>The in-scope process list is agreed with you, the contract and team are in place, and the project is properly set up.</td></tr>
+<tr><td><strong>Solution Blueprint Review</strong></td><td>End of Initiate</td><td>The most important review. The Dataverse data model, app architecture, integrations and connectors, security roles, environment/ALM strategy, and Power Platform governance are all sound; the backlog, plan, and budget are baselined.</td></tr>
+<tr><td><strong>Implementation Reviews</strong></td><td>During Implement</td><td>Modular checkpoints on data, integration, security, environments/ALM, and testing. A problem in one area holds that area — not your whole project.</td></tr>
+<tr><td><strong>Go-live Readiness Review</strong></td><td>End of Prepare</td><td>Everything is built, tested, and accepted; no critical defects open without an agreed plan; deployment, rollback, training, and support all ready.</td></tr>
+<tr><td><strong>Operate transition</strong></td><td>Within Operate</td><td>Go-live is done, hypercare is complete, acceptance is recorded against your criteria, and open items have owners in support.</td></tr>
+</tbody>
+</table>
+<p>For qualifying Power Platform engagements, <strong>Microsoft FastTrack</strong> contributes to these reviews. We align to FastTrack rather than duplicate it — giving your project an extra layer of Microsoft assurance at no additional cost to you.</p>
+
+<h2>Application lifecycle and environments</h2>
+<p>A custom app needs disciplined plumbing so that changes are safe and reversible. We build, test, and release your app through <strong>separate Power Platform environments</strong> — typically Development, Test, and Production — and package everything as <strong>managed solutions</strong> deployed through an automated pipeline. Nothing is ever hand-edited directly in your live environment, which is what keeps releases predictable and rollbacks possible.</p>
+<p>This is application lifecycle management (ALM), and it matters to you for three reasons: changes are <strong>tested before they reach production</strong>, releases are <strong>repeatable and reversible</strong>, and your environment stays <strong>clean and auditable</strong>. When you later want to extend the app, the same pipeline carries the change safely.</p>
+<p>We also apply <strong>Power Platform governance</strong> from the start: data loss prevention (DLP) policies that control which connectors can share data, environment and security roles that control who can do what, and connector controls that keep data where it belongs. Your app is safe, compliant, and well-governed the day it goes live — not retrofitted later under pressure.</p>
+
+<h2>How we assure quality across your whole project</h2>
+<p>Quality is not a single test at the end; it is a set of habits applied throughout. Across your project you can expect:</p>
+<ul>
+<li><strong>Traceability</strong> — every story traces to a process, so we can show coverage at any point and nothing in scope is quietly forgotten.</li>
+<li><strong>Testing at every level</strong> — unit testing inside sprints, integration testing in Prepare, and user acceptance testing run as process walkthroughs you own.</li>
+<li><strong>Design assurance at the gates</strong> — the reviews catch architectural and security issues while they are still cheap to fix.</li>
+<li><strong>Defect discipline</strong> — issues are logged, triaged by severity, and no critical defect crosses the go-live gate without an agreed plan.</li>
+<li><strong>Performance and security testing</strong> — confirmed before go-live, not assumed.</li>
+</ul>
+<p>The result is that quality is visible and earned, stage by stage, rather than promised at the finish line.</p>
+
+<h2>Keeping you informed</h2>
+<p>You will never have to ask where your project stands. Every engagement reports on a single weekly rhythm, in one consistent format, tagged with the current phase, alongside the sprint demos during the build. Each weekly status gives you:</p>
+<ul>
+<li>An <strong>overall status</strong> — green, amber, or red — with a one-line reason, plus separate flags for schedule, budget, scope, and risk, so a wobble in one area is visible without alarming the rest.</li>
+<li><strong>Process coverage</strong> — how many of your in-scope processes are designed, built, and tested. This is the clearest measure of real progress.</li>
+<li>The <strong>top risks and issues</strong>, the <strong>next milestones and review</strong>, and any <strong>decisions we need from you</strong>.</li>
+</ul>
+<p>Behind the status, we maintain a live <strong>RAID log</strong> — Risks, Assumptions, Issues, and Dependencies — that feeds every review. Risks are scored and escalated automatically when they cross a threshold, so the right people look at the right problem early. And if a project ever turns red, a recovery owner is named within 24 hours and a written recovery plan follows within 48. No red project is ever a surprise, and no red project is ever left to drift.</p>
+
+<h2>Changing scope along the way</h2>
+<p>Custom builds evolve as you see the app take shape — that is a strength of agile, not a problem. What we control is the <em>impact</em> of change. Because we work process-first and manage a backlog, a change is always clear: <strong>a new process or story added to scope, or a re-prioritisation of what gets built.</strong> Anything that affects scope, schedule, or budget is captured as a change request that records the impact and how it will be handled commercially, and is agreed with you before the work starts.</p>
+<p>The distinction is simple. <strong>Re-ordering the backlog within the agreed scope</strong> is normal sprint planning and needs no paperwork — you can reprioritise freely. <strong>Adding genuinely new scope</strong> does need a change request. Every approved change updates the backlog and the plan, and the change log is reconciled at the Go-live Readiness Review. You are never billed for, or surprised by, scope you did not approve.</p>
+
+<h2>Who does what</h2>
+<p>A custom build is a partnership, and partnerships work best when responsibilities are explicit. At a glance:</p>
+<table>
+<thead>
+<tr><th>Area</th><th>de facto infotech leads</th><th>You lead</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Scope &amp; priorities</strong></td><td>Mapping requirements to processes; advising on trade-offs</td><td>Deciding priorities; signing off the in-scope list</td></tr>
+<tr><td><strong>Design</strong></td><td>Data model, architecture, security, integrations, ALM</td><td>Confirming how your processes actually work</td></tr>
+<tr><td><strong>Build</strong></td><td>Configuring and building low-code-first; testing</td><td>Reviewing demos; steering each sprint</td></tr>
+<tr><td><strong>Acceptance</strong></td><td>Preparing test walkthroughs; fixing defects</td><td>Running UAT; signing off against criteria</td></tr>
+<tr><td><strong>Go-live</strong></td><td>Deployment, hypercare, runbook, knowledge transfer</td><td>User readiness; confirming acceptance</td></tr>
+<tr><td><strong>Decisions</strong></td><td>Flagging what we need and by when</td><td>Making timely calls via the product owner</td></tr>
+</tbody>
+</table>
+
+<h2>Go-live and beyond</h2>
+<p>The Operate phase is built around a clean handover, not an abrupt finish. Before we step back, you receive a <strong>runbook organised by process</strong>, a knowledge-transfer session with the team that will support you, an agreed support model and service levels, and a defined <strong>hypercare window</strong> during which we stay close while your people settle in. Adoption is monitored process by process, and a <strong>post-implementation review</strong> captures what worked and what we would improve.</p>
+<p>Because the app is yours, we hand over the keys properly: the managed solution, the environment and ALM setup, and the documentation your team needs to run, extend, and govern the app over time. If your engagement includes ongoing managed services, support then continues on a steady cadence, carrying forward the disciplines established during delivery — the same reporting rhythm, the same RAID discipline, the same release pipeline.</p>
+
+<h2>Tailoring the method to your project</h2>
+<p>The method scales to the size and risk of the work. The phases and the spirit of the gates never disappear, but their formality flexes. A small, single-process app may collapse some reviews into lighter checkpoints and run a handful of sprints; a large, multi-process programme with integrations will run the full set of reviews and many sprints, with the Solution Blueprint Review given particular weight. We agree the right level of ceremony with you up front, so you get assurance proportionate to the risk — never bureaucracy for its own sake, and never a large build run without proper gates.</p>
+
+<h2>What we ask of you</h2>
+<p>Great custom apps are partnerships. The method works best when both sides hold up their part. From you, we ask:</p>
+<ul>
+<li>A <strong>product owner</strong> with the authority to prioritise the backlog and make timely decisions — agile delivery moves at the speed of your decisions.</li>
+<li><strong>Decision-makers and process owners</strong> available for the Discover and solution design workshops, where scope and architecture are set.</li>
+<li><strong>Engagement in every sprint</strong> — reviewing demos and running the user acceptance walkthroughs against your real processes, so feedback comes early when it is cheap to act on.</li>
+<li><strong>Timely decisions</strong> on the items we flag in the weekly status, so the project keeps moving.</li>
+<li><strong>Honest, early conversation</strong> when something changes on your side — a shifted priority, a new constraint, a dependency at risk. The earlier we know, the more cleanly we can adjust.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<p><strong>How soon will we see something working?</strong> During the Implement phase, at the end of every sprint. You see and steer working software throughout the build, not at the end.</p>
+<p><strong>What if our priorities change mid-project?</strong> Re-ordering the backlog within scope is normal and free. Genuinely new scope goes through a quick change request so the impact on time and cost is clear before work starts.</p>
+<p><strong>Who owns the app when you are finished?</strong> You do — entirely. You receive the managed solution, the environments and ALM setup, the runbook, and the documentation to run, extend, and govern it.</p>
+<p><strong>Will the app survive Microsoft's platform updates?</strong> Yes — that is a core reason we build low-code first. Microsoft maintains the platform beneath you, and any pro-code we add is deliberately scoped and revalidated as needed.</p>
+<p><strong>What happens if the project goes off track?</strong> The weekly status and RAID log surface trouble early. If a project turns red, a recovery owner is named within 24 hours and a written recovery plan follows within 48.</p>
+<p><strong>What is FastTrack and does it cost extra?</strong> Microsoft FastTrack is Microsoft's own assurance programme for qualifying engagements. We align our reviews to it, adding a layer of Microsoft assurance at no extra cost to you.</p>
+
+<h2>Glossary</h2>
+<ul>
+<li><strong>Success by Design (SBD)</strong> — Microsoft's review-driven delivery methodology; the five-phase backbone of your project.</li>
+<li><strong>Business Process Catalog (BPC)</strong> — Microsoft's standard library of business processes; the basis on which we scope and trace your app.</li>
+<li><strong>Process-first</strong> — using the business process as the unit of scope, so every screen and story traces to a real process.</li>
+<li><strong>Power Platform</strong> — Microsoft's low-code platform: Power Apps (apps), Power Automate (workflow), and Dataverse (data), with Power BI and connectors.</li>
+<li><strong>Dataverse</strong> — the secure, structured data platform your app's data lives in.</li>
+<li><strong>Low-code first</strong> — building with the platform's native, supported capabilities before custom code; our default, because it is faster, cheaper to maintain, and upgrade-safe.</li>
+<li><strong>Pro-code</strong> — custom-coded extensions (custom connectors, controls, Azure Functions, plug-ins); used deliberately and agreed explicitly.</li>
+<li><strong>Agile / sprint</strong> — building in short, iterative cycles with regular demos so you see and steer the app as it is built.</li>
+<li><strong>Product backlog / product owner</strong> — the prioritised list of user stories, and the person on your side who orders it and makes decisions.</li>
+<li><strong>ALM / managed solution / environments</strong> — the application lifecycle: building and testing in separate environments and releasing packaged, reversible solutions to production.</li>
+<li><strong>DLP (data loss prevention)</strong> — governance policies controlling which connectors can share data, keeping your data where it belongs.</li>
+<li><strong>RAID</strong> — the running log of Risks, Assumptions, Issues, and Dependencies that keeps the project honest.</li>
+<li><strong>UAT (user acceptance testing)</strong> — your confirmation, via process walkthroughs, that the app does what your business needs.</li>
+<li><strong>Hypercare</strong> — the intensive support window immediately after go-live.</li>
+<li><strong>FastTrack</strong> — Microsoft's own assurance programme for qualifying Power Platform engagements, which we align to.</li>
+</ul>
+<hr />
+<p><em>de facto infotech is a Microsoft Solution Partner. We build custom low-code applications on Microsoft Power Platform, delivered on Microsoft Success by Design and scoped on the Microsoft Business Process Catalog — process-first, review-assured, low-code-first, and built to last.</em></p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

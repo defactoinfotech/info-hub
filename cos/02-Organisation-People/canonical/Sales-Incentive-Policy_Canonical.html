@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Incentive Policy &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>Canonical</span></div>
+    <div class="kick">de facto infotech · Sales · Incentive Compensation</div>
+    <h1>Sales Incentive Policy</h1>
+    <div class="sub">Variable compensation + commission structure for sales roles. AI Solution SPIFF; Microsoft Co-Sell ACR SPIFF; per-deal cap; margin modulator; quarterly governance cadence.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Head of Sales & Growth</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Annual (April FY reset)</span><span><b>Status:</b> Canonical</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../02-Organisation-People/canonical/Sales-Incentive-Policy_Canonical.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../02-Organisation-People/canonical/Sales-Incentive-Policy_Canonical.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<p><strong>Organization:</strong> de facto infotech
+<strong>Owner (Responsible):</strong> Head of Sales &amp; Growth
+<strong>Accountable:</strong> CEO
+<strong>Review cadence:</strong> Quarterly + annual</p>
+<hr />
+<h2>What the Plan Rewards</h2>
+<p>A sales incentive plan is a contract: the seller commits to a number, and the company commits to pay them on a defined schedule for hitting it. The plan exists to attract sellers who want a meritocracy, and to repel ones who don't.</p>
+<p><strong>Principle:</strong> The plan rewards what we want more of. If we want bigger deals, the plan accelerates above quota. If we want margin, the plan modulates by margin. If we want renewals, the plan pays for them. The plan is a strategy document.</p>
+<h3>1.1 Six rules</h3>
+<ul>
+<li><strong>Pay on closed-won, not on signed.</strong> A signed deal that doesn't bill doesn't earn commission.</li>
+<li><strong>Pay above quota at an accelerated rate.</strong> The marginal deal is worth more to the company; the seller should feel that.</li>
+<li><strong>No cap on uncapped roles.</strong> Capping a #1 seller is the fastest way to turn them into a #2.</li>
+<li><strong>Modulate by margin where margin is negotiable.</strong> A seller who closes a margin-destroying deal earns less than one who closes a margin-positive deal.</li>
+<li><strong>Disputes are resolved fast.</strong> A commission dispute that drags 60 days demoralises everyone watching.</li>
+<li><strong>The plan changes once a year, not mid-stream.</strong> Mid-year revisions require CEO + CFO + Head of Sales &amp; Growth sign-off and 30 days notice.</li>
+</ul>
+<p>Section 2 · Eligible Roles</p>
+<h2>Who Is on a Plan vs a Bonus</h2>
+<p>Not every revenue-influencing role is on a commission plan. The line is drawn deliberately.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Plan type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account Executive (AE) — new logos</td>
+<td>Commission plan</td>
+<td>Quota-carrying; paid on bookings + collections</td>
+</tr>
+<tr>
+<td>Account Manager (AM) — farm existing</td>
+<td>Commission plan</td>
+<td>Quota-carrying on retention + expansion</td>
+</tr>
+<tr>
+<td>Inside Sales / SDR</td>
+<td>Activity + meeting bonus plan</td>
+<td>Paid per qualified meeting + sourced pipeline</td>
+</tr>
+<tr>
+<td>Solution Architect (pre-sales)</td>
+<td>Pursuit-linked bonus</td>
+<td>Win-rate driven + accelerator on attached deals</td>
+</tr>
+<tr>
+<td>BU Head</td>
+<td>P&amp;L bonus</td>
+<td>Per Performance &amp; Compensation policy; 30/60/10 mix</td>
+</tr>
+<tr>
+<td>Practice Lead</td>
+<td>Bonus, not commission</td>
+<td>Margin-weighted, not booking-weighted</td>
+</tr>
+<tr>
+<td>Customer Success Manager (CSP)</td>
+<td>Renewal + expansion bonus</td>
+<td>Paid on retention + expansion</td>
+</tr>
+<tr>
+<td>Partner Alliance Manager</td>
+<td>Co-sell bonus</td>
+<td>Paid on Microsoft co-sell ACR</td>
+</tr>
+<tr>
+<td>Marketing Manager</td>
+<td>Pipeline-sourced bonus</td>
+<td>Paid on marketing-sourced pipeline conversion</td>
+</tr>
+</tbody>
+</table>
+<p>Section 3 · Pay Mix by Role</p>
+<h2>Base, Variable, OTE</h2>
+<p>Every commission plan defines four numbers: base, variable target, OTE, and quota. They have to add up.</p>
+<h3>3.1 The four numbers</h3>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Definition</th>
+<th>Example (L5 AD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base salary</td>
+<td>Fixed annual pay; paid monthly regardless of attainment</td>
+<td>₹40 lakh</td>
+</tr>
+<tr>
+<td>Variable target</td>
+<td>Annual variable assuming 100% attainment</td>
+<td>₹40 lakh</td>
+</tr>
+<tr>
+<td>OTE — On Target Earnings</td>
+<td>Base + Variable target = total expected pay at quota</td>
+<td>₹80 lakh</td>
+</tr>
+<tr>
+<td>Quota</td>
+<td>Annual bookings number the seller commits to</td>
+<td>₹8 cr</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Standard quota-to-OTE ratio</h3>
+<p>The standard ratio at Defacto is 10:1 — every ₹1 of OTE corresponds to ₹10 of expected bookings. Sustainable economics for the company at competitive comp.</p>
+<h3>3.3 Pay mix by role</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Base / Variable</th>
+<th>Quota range (₹ cr)</th>
+<th>OTE range (₹ lakh)</th>
+<th>Cap on variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inside Sales / SDR</td>
+<td>70 / 30</td>
+<td>n/a (meeting/sourced pipeline)</td>
+<td>15–30</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>L4 Junior AE / AM</td>
+<td>60 / 40</td>
+<td>3–5</td>
+<td>30–50</td>
+<td>Uncapped</td>
+</tr>
+<tr>
+<td>L5 Account Director</td>
+<td>50 / 50</td>
+<td>5–8</td>
+<td>50–80</td>
+<td>Uncapped</td>
+</tr>
+<tr>
+<td>L5 Senior AD</td>
+<td>50 / 50</td>
+<td>8–12</td>
+<td>80–120</td>
+<td>Uncapped</td>
+</tr>
+<tr>
+<td>L5 Account Manager</td>
+<td>60 / 40</td>
+<td>12–20 (NRR + expansion)</td>
+<td>50–90</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>L5 Solution Architect</td>
+<td>70 / 30</td>
+<td>n/a (pursuit-linked)</td>
+<td>60–100</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>L5 Customer Success</td>
+<td>70 / 30</td>
+<td>NRR target</td>
+<td>40–70</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>L5 Partner Alliance</td>
+<td>70 / 30</td>
+<td>Co-sell ACR target</td>
+<td>40–70</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>L6 BU Sales Head</td>
+<td>60 / 40</td>
+<td>BU number</td>
+<td>120+</td>
+<td>1.5×</td>
+</tr>
+</tbody>
+</table>
+<p>Section 4 · Plan Structures</p>
+<h2>One Plan per Role Family</h2>
+<p>Each role family has a slightly different plan because the work is different. Below is the full plan structure for each.</p>
+<h3>4.1 Account Executive (new logos) plan</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quota</td>
+<td>Annual bookings number locked in December</td>
+</tr>
+<tr>
+<td>Commission</td>
+<td>Tiered schedule (see §5.1)</td>
+</tr>
+<tr>
+<td>Margin modulator</td>
+<td>Applied (see §5.2)</td>
+</tr>
+<tr>
+<td>Multi-year</td>
+<td>Year-1 full, year-2 50%, year-3+ 25%</td>
+</tr>
+<tr>
+<td>Payout cadence</td>
+<td>Monthly accrual, quarterly payment</td>
+</tr>
+<tr>
+<td>Crediting</td>
+<td>50% on first invoice paid; 50% at engagement close</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>Uncapped above quota</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Account Manager (existing accounts) plan</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retention bonus</td>
+<td>1.5% of renewal bookings</td>
+</tr>
+<tr>
+<td>Expansion commission</td>
+<td>Full AE schedule applied to expansion bookings</td>
+</tr>
+<tr>
+<td>NRR multiplier</td>
+<td>NRR ≥ 110%: 1.2× total payout · NRR &lt; 95%: 0.5×</td>
+</tr>
+<tr>
+<td>Logo loss penalty</td>
+<td>−5% of variable target per top-10 logo lost</td>
+</tr>
+<tr>
+<td>Payout cadence</td>
+<td>Monthly accrual, quarterly payment</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>1.5× variable target</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Solution Architect (pre-sales) plan</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pursuit attachment</td>
+<td>SA "attached" to deals they support; tracked in CRM</td>
+</tr>
+<tr>
+<td>Win bonus</td>
+<td>0.5% of attached-deal bookings on win</td>
+</tr>
+<tr>
+<td>Quarterly accelerator</td>
+<td>If quarterly attached-deal win rate &gt; 40%, 1.2× bonus</td>
+</tr>
+<tr>
+<td>Solution-pattern bonus</td>
+<td>₹50,000 per published reusable pattern (max 4/year)</td>
+</tr>
+<tr>
+<td>Payout cadence</td>
+<td>Quarterly</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>1.5× variable target</td>
+</tr>
+</tbody>
+</table>
+<h3>4.4 Inside Sales / SDR plan</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity floor</td>
+<td>X calls + Y emails per day; below floor = 0 variable</td>
+</tr>
+<tr>
+<td>Meeting bonus</td>
+<td>₹2,000 per qualified meeting that converts to opportunity</td>
+</tr>
+<tr>
+<td>Pipeline-sourced bonus</td>
+<td>0.25% of bookings on deals sourced from SDR's accounts</td>
+</tr>
+<tr>
+<td>Quarterly accelerator</td>
+<td>≥ 110% of quarterly meeting target: 1.3× bonus</td>
+</tr>
+<tr>
+<td>Payout cadence</td>
+<td>Monthly</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>1.5× variable target</td>
+</tr>
+</tbody>
+</table>
+<h3>4.5 Customer Success Manager (CSP) plan</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retention bonus</td>
+<td>1% of retained MRR</td>
+</tr>
+<tr>
+<td>Expansion bonus</td>
+<td>2% of expansion bookings</td>
+</tr>
+<tr>
+<td>NPS multiplier</td>
+<td>Customer NPS ≥ 70: 1.2× · &lt; 50: 0.8×</td>
+</tr>
+<tr>
+<td>Payout cadence</td>
+<td>Monthly accrual, quarterly payment</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>1.5× variable target</td>
+</tr>
+</tbody>
+</table>
+<h3>4.6 Partner Alliance Manager plan</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Co-sell ACR target</td>
+<td>₹X cr per quarter (Microsoft Partner Center claimed)</td>
+</tr>
+<tr>
+<td>Designation bonus</td>
+<td>₹2L per Solution Partner designation maintained</td>
+</tr>
+<tr>
+<td>MDF utilization</td>
+<td>≥ 90% utilization triggers 1.1× quarterly bonus</td>
+</tr>
+<tr>
+<td>Payout cadence</td>
+<td>Quarterly</td>
+</tr>
+<tr>
+<td>Cap</td>
+<td>1.5× variable target</td>
+</tr>
+</tbody>
+</table>
+<p>Section 5 · Commission Mechanics</p>
+<h2>How Bookings Convert to Pay</h2>
+<p>Commission is paid on closed-won bookings. We use a tiered schedule with accelerators above quota and a margin modulator on negotiable deals.</p>
+<h3>5.1 The tiered schedule (Account Director)</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>% of quota</th>
+<th>Commission rate</th>
+<th>Cumulative payout @ tier-end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tier 1</td>
+<td>0–80%</td>
+<td>5.0% of bookings</td>
+<td>40% of variable target</td>
+</tr>
+<tr>
+<td>Tier 2</td>
+<td>80–100%</td>
+<td>7.5% of bookings</td>
+<td>100% of variable target</td>
+</tr>
+<tr>
+<td>Tier 3 (accelerator)</td>
+<td>100–150%</td>
+<td>10.0% of bookings</td>
+<td>200% of variable target</td>
+</tr>
+<tr>
+<td>Tier 4 (super accelerator)</td>
+<td>&gt; 150%</td>
+<td>12.5% of bookings</td>
+<td>Uncapped</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Margin modulator</h3>
+<p>For deals where the seller has discretion on pricing, we apply a margin modulator to the commission rate:</p>
+<table>
+<thead>
+<tr>
+<th>Deal margin (gross)</th>
+<th>Multiplier on commission rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 40%</td>
+<td>1.20×</td>
+</tr>
+<tr>
+<td>30–40%</td>
+<td>1.00×</td>
+</tr>
+<tr>
+<td>20–30%</td>
+<td>0.80×</td>
+</tr>
+<tr>
+<td>&lt; 20%</td>
+<td>0.50× and requires CFO approval</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Multi-year deals</h3>
+<p>For multi-year contracts, commission is paid on year-1 at full rate, year-2 at 50%, year-3+ at 25%. Reflects that the seller's effort is concentrated in the original close, but rewards term length.</p>
+<h3>5.4 Renewals and expansions</h3>
+<ul>
+<li><strong>Like-for-like renewal:</strong> 1.5% to the AD/AM who owns the account</li>
+<li><strong>Expansion (additional services):</strong> full schedule applies as if a new deal</li>
+<li><strong>CSP renewal:</strong> 1% to the CSM (separate plan)</li>
+</ul>
+<p>Section 6 · Credit Rules</p>
+<h2>Who Gets the Booking</h2>
+<p>When two reps both think they own credit for a deal, the dispute kills momentum. The credit rules below pre-empt 90% of disputes.</p>
+<h3>6.1 Default credit assignment</h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New logo, single AE owns the relationship end-to-end</td>
+<td>100% to that AE</td>
+</tr>
+<tr>
+<td>New logo from named territory</td>
+<td>100% to AE owning the territory</td>
+</tr>
+<tr>
+<td>Existing account, expansion driven by AM</td>
+<td>100% to AM</td>
+</tr>
+<tr>
+<td>Existing account, new BU's services sold (e.g., Data &amp; AI sold into BizApps account)</td>
+<td>70% AM (relationship), 30% AE (cross-BU pursuit)</td>
+</tr>
+<tr>
+<td>SDR-sourced lead, AE closes</td>
+<td>100% AE for primary commission; SDR gets pipeline-sourced bonus per their plan</td>
+</tr>
+<tr>
+<td>Marketing-sourced lead</td>
+<td>100% AE for primary; marketing manager gets sourced-pipeline bonus per their plan</td>
+</tr>
+<tr>
+<td>Partner-sourced (Microsoft co-sell)</td>
+<td>100% AE for primary; PAM gets co-sell ACR bonus per their plan</td>
+</tr>
+<tr>
+<td>House account / inbound</td>
+<td>2% to AE who closes (lower than standard 5–10%)</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Account ownership change mid-deal</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original AE leaves the company before close</td>
+<td>100% to new AE who closes</td>
+</tr>
+<tr>
+<td>Account reassigned mid-deal (re-territorialisation)</td>
+<td>If &gt; 75% of work was done before reassignment: original AE gets credit. Else new AE.</td>
+</tr>
+<tr>
+<td>AE on extended leave during close</td>
+<td>Original AE keeps credit; closing AE gets a per-deal "assist" of 25% of standard rate</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Cross-BU deals</h3>
+<p>Lead BU gets primary credit. Supporting BU gets a defined "assist" rate (typically 30% of the standard commission). The lead BU is determined by which BU's BU Head signs the deal.</p>
+<h3>6.4 Disputed credit</h3>
+<p>If two reps both think they own credit:</p>
+<ol>
+<li>Rep raises dispute to BU Head within 5 days of the booking</li>
+<li>BU Head decides; decision is logged</li>
+<li>If a rep escalates the BU Head's decision, the Head of Sales &amp; Growth + Head of People &amp; Culture hold the pen — within 10 days</li>
+</ol>
+<p>Section 7 · Quota Setting</p>
+<h2>Where the Number Comes From</h2>
+<p>Quota is set top-down (BU plan) and bottom-up (rep capacity), reconciled in November–December. By the time the year starts, quota is locked.</p>
+<h3>7.1 The build process</h3>
+<p>1</p>
+<h4>BU plan published</h4>
+<p>BU Head receives BU number from CEO + CFO. Splits across rep coverage model.</p>
+<p>2</p>
+<h4>Rep capacity calculated</h4>
+<p>Each rep's capacity = (selling days × call capacity × win rate × avg deal size). Realistic, not aspirational.</p>
+<p>3</p>
+<h4>Reconcile</h4>
+<p>Bottom-up sum vs top-down BU number. Gap closed by adding reps, raising productivity, or revising the plan.</p>
+<p>4</p>
+<h4>Lock and communicate</h4>
+<p>Quota letters issued by December 15. Locked through year-end barring catastrophic event.</p>
+<h3>7.2 Coverage rules</h3>
+<ul>
+<li>Total rep quotas should sum to ~115–120% of BU plan (we expect some misses)</li>
+<li>Top 3 reps should not carry &gt; 50% of BU quota — concentration risk</li>
+<li>New hires get prorated quotas with a 90-day ramp; full quota from month 4</li>
+<li>Quota letters list: quota, OTE, plan structure, accelerators, and named territory / accounts</li>
+</ul>
+<h3>7.3 Mid-year recalibration</h3>
+<p>Quotas are recalibrated mid-year only on documented criteria: territory change, account loss outside rep's control, or major company-wide event. We do not recalibrate "because the rep is missing."</p>
+<p>Section 8 · SPIFFs &amp; Contests</p>
+<h2>Time-Bounded Incentives</h2>
+<p>SPIFFs (Special Performance Incentive Fund Plans) redirect attention to a specific goal for a specific period. Used sparingly.</p>
+<h3>8.1 SPIFF principles</h3>
+<ul>
+<li>Always time-bounded (typically 1 quarter)</li>
+<li>Always for a specific goal (a specific account, solution, or quarter result)</li>
+<li>Always transparent — full plan published company-wide</li>
+<li>Never used to "make up" for a poorly designed core plan</li>
+<li>Approved by CEO + CFO + Head of Sales &amp; Growth together</li>
+</ul>
+<h3>8.2 Common SPIFF types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Use case</th>
+<th>Indicative size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account-specific</td>
+<td>Close XYZ Corp by end of quarter</td>
+<td>₹2–5L flat bonus</td>
+</tr>
+<tr>
+<td>Solution-specific</td>
+<td>Drive D365 CE deals in Q3</td>
+<td>2× commission on qualifying deals</td>
+</tr>
+<tr>
+<td>Quarter-end push</td>
+<td>Close gap to BU plan</td>
+<td>Tiered: ₹1L per ₹50L incremental</td>
+</tr>
+<tr>
+<td>New product launch</td>
+<td>Sell new IP product in first 6 months</td>
+<td>1.5× commission rate</td>
+</tr>
+<tr>
+<td>Microsoft co-sell push</td>
+<td>Drive ACR-eligible bookings</td>
+<td>0.5% additional on co-sell deals</td>
+</tr>
+<tr>
+<td><strong>AI Solution SPIFF</strong> NEW</td>
+<td>Drive GenAI / Copilot / Data+AI deal types</td>
+<td><strong>1.5× commission rate</strong> on qualifying deals</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2.1 NEW · AI Solution SPIFF detail</h3>
+<p><strong>AI Solution SPIFF:</strong> <strong>1.5× standard commission</strong> on closed-won deals categorised as <strong>GenAI / Copilot / Data+AI</strong> per the deal scoring rules.</p>
+<h4>Qualifying deals</h4>
+<ul>
+<li>Deal where AI-shaped delivery (per the standalone glossary) is <strong>≥ 30% of project hours / scope</strong>, AND</li>
+<li>Deal type is GenAI build / Copilot adoption programme / Data+AI engagement / AI agent build / equivalent flagged at deal close.</li>
+<li>Sales Ops categorises at deal close using a defined deal-scoring rubric (separate from this policy; lives in Sales Ops playbook).</li>
+<li>Borderline deals (20-30% AI scope) reviewed by Head of Sales &amp; Growth — ruling logged.</li>
+</ul>
+<h4>Time-bound</h4>
+<p>Q1 FY26-27 onwards through end-Q4 FY27-28 (8 quarters). Reviewed annually at the November Annual plan review forum (§11.1).</p>
+<h4>Eligibility</h4>
+<ul>
+<li>Account Executive (new logos), Account Manager (existing accounts), Account Director, Solution Architect (pre-sales).</li>
+<li>NOT eligible: SDR (sourced-pipeline bonus structure differs); CSM (renewal-shaped plan, not deal-type-shaped).</li>
+</ul>
+<h4>Caps</h4>
+<ul>
+<li><strong>Per-deal:</strong> SPIFF stacks on top of standard commission — combined per-deal commission capped at <strong>2× annual base</strong> (runaway-deal protection).</li>
+<li><strong>Per-rep annual:</strong> SPIFF earnings counted within the 200% variable target accelerator structure (no separate cap; standard accelerator schedule applies).</li>
+</ul>
+<h4>Stacking with margin modulator (§5.2)</h4>
+<p>SPIFF (1.5×) and margin modulator (0.5–1.20×) <strong>multiply</strong>. A 40%-margin AI Solution deal pays at 1.5 × 1.20 = 1.80× standard commission. A sub-20%-margin AI Solution deal still requires CFO approval per §5.2 and pays at 1.5 × 0.50 = 0.75× standard commission (SPIFF doesn't override the margin discipline).</p>
+<p><strong>Cross-references:</strong> KRA/KPI §3 CEO scorecard (AI capability maturity) — SPIFF is the sales-side mechanism that pulls deal mix toward AI offerings, feeding the CEO scorecard upstream. Tracked in Quarterly AI Enablement Review (§11 below + KRA/KPI §6) as a leading indicator of AI deal pipeline health.</p>
+<h3>8.2.2 NEW · Microsoft Co-Sell ACR SPIFF</h3>
+<p><strong>Microsoft Co-Sell ACR SPIFF :</strong> <strong>0.5× commission uplift</strong> on closed-won deals where Defacto is named <strong>Partner of Record (CPOR or PAL)</strong> on Microsoft co-sell AND the deal generates <strong>≥ ₹4 cr (~$500K) projected ACR over 24 months</strong>.</p>
+<h4>Why it exists</h4>
+<p>For Microsoft partners with Azure-touching practices, ACR (Azure Consumed Revenue) is the metric Microsoft judges partners on — it drives Microsoft incentive payouts to Defacto, co-sell priority with Microsoft sellers, and Solution Partner designation tier. Microsoft co-sell deals close faster and at higher win rate. The 0.5× uplift (smaller than the AI Solution SPIFF) reflects that the deal economics already favour the rep + Defacto via Microsoft incentive payouts — the SPIFF is an additional pull, not the primary economic.</p>
+<h4>Qualifying deals</h4>
+<ul>
+<li>Defacto is named <strong>Partner of Record</strong> on the Microsoft co-sell opportunity (CPOR claim filed; or Partner Admin Link active on the customer tenant).</li>
+<li>Projected ACR over 24 months from the customer's signed Azure consumption ≥ <strong>₹4 cr (~$500K)</strong>, validated by Solution Architect at deal close.</li>
+<li>Microsoft seller has been engaged on the deal at minimum at qualification stage (recorded in Microsoft Partner Center co-sell pipeline).</li>
+</ul>
+<h4>Eligibility</h4>
+<p>Same role plans as §8.2.1 — Account Executive (new logos), Account Manager (existing accounts), Account Director, Solution Architect (pre-sales). NOT eligible: SDR, CSM.</p>
+<h4>Stacking with AI Solution SPIFF (§8.2.1)</h4>
+<p>The two SPIFFs <strong>can stack</strong> for deals that are both AI Solution AND Microsoft co-sell ACR-generating. Combined uplift: 1.5× (AI Solution) + 0.5× (co-sell ACR) on top of standard commission, capped at <strong>2.25× combined per-deal cap</strong>. Margin modulator (§5.2) still multiplies on top.</p>
+<p><strong>Cross-references:</strong> KRA/KPI (when applied) §5 BU Practice Head ACR target; Head of Microsoft Alliance scorecard (PDM relationship, co-sell win rate). Tracked at Quarterly Microsoft Partner Review ( cadence; replaces Quarterly AI Enablement Review).</p>
+<h3>8.3 Annual sales contest</h3>
+<p>One annual contest — top performer gets a recognition trip + bonus. Calibrated to attainment, not absolute bookings (so smaller-quota reps are eligible).</p>
+<p>Section 9 · Payout Cadence &amp; Clawback</p>
+<h2>When the Money Hits, When We Take It Back</h2>
+<p>Commission is earned on bookings, paid on collections. The lag exists because we don't pay commission on revenue we haven't received.</p>
+<h3>9.1 Crediting events</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Commission action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deal signed (booked)</td>
+<td>Booking credit registered; provisional commission accrued</td>
+</tr>
+<tr>
+<td>First milestone invoice paid</td>
+<td>50% of commission released for payment</td>
+</tr>
+<tr>
+<td>Engagement closed (full payment)</td>
+<td>Remaining 50% of commission released</td>
+</tr>
+<tr>
+<td>Multi-year deal anniversary</td>
+<td>Year-2 / Year-3 commission released on anniversary collection</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 Payment cadence</h3>
+<ul>
+<li>Commission calculated monthly, paid quarterly with regular payroll</li>
+<li>End-of-year true-up paid in March of the following year (after annual close)</li>
+<li>Accelerators above 150% calculated at year-end true-up, not in-quarter</li>
+</ul>
+<h3>9.3 Clawback triggers</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Clawback action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer cancels within 90 days</td>
+<td>100% of commission paid is recovered</td>
+</tr>
+<tr>
+<td>Customer cancels 90–180 days</td>
+<td>50% of commission paid is recovered</td>
+</tr>
+<tr>
+<td>Customer disputes invoice resulting in &gt; 20% write-off</td>
+<td>Pro-rated clawback on the written-off portion</td>
+</tr>
+<tr>
+<td>Misrepresentation in the deal (deliberate)</td>
+<td>Full clawback + termination + legal review</td>
+</tr>
+<tr>
+<td>Rep leaves before earned commission is paid</td>
+<td>Earned commission paid on schedule; unpaid portions of multi-year credits forfeit</td>
+</tr>
+</tbody>
+</table>
+<h3>9.4 What is not clawed back</h3>
+<ul>
+<li>Commission already paid on properly invoiced and collected milestones</li>
+<li>Standard renewals where the customer simply chose to switch vendors</li>
+<li>Deals that miss delivery for reasons documented as outside the seller's control</li>
+</ul>
+<h3>9.5 Clawback mechanics</h3>
+<p>Clawback is processed through payroll, with at least 30 days notice. Where the rep has left, clawback is processed against any outstanding amounts owed (final settlement, ESOP exercise window). Disputes go to Head of People &amp; Culture + CFO.</p>
+<p>Section 10 · Worked Examples</p>
+<h2>How the Plan Pays Out</h2>
+<p>Three concrete examples so the plan stops being theoretical.</p>
+<h3>10.1 Example 1: AD over-attaining at 130%</h3>
+<p><strong>Priya, L5 Account Director.</strong> Quota ₹8 cr; OTE ₹80 lakh (base ₹40L + variable ₹40L).</p>
+<p>Annual bookings: ₹10.4 cr (130% attainment).</p>
+<ul>
+<li>Tier 1 (0–80%, ₹6.4 cr): 5.0% × ₹6.4 cr = ₹32 lakh</li>
+<li>Tier 2 (80–100%, ₹1.6 cr): 7.5% × ₹1.6 cr = ₹12 lakh</li>
+<li>Tier 3 (100–130%, ₹2.4 cr): 10.0% × ₹2.4 cr = ₹24 lakh</li>
+</ul>
+<p><strong>Total commission: ₹68 lakh</strong> (170% of variable target — accelerator working as designed).</p>
+<h3>10.2 Example 2: AD with margin modulator</h3>
+<p>Same Priya, but two big deals closed at sub-30% margin (with CFO approval).</p>
+<p>₹3 cr at 25% margin: commission rate × 0.80 modulator → effective rate at Tier 2 = 7.5% × 0.80 = 6.0%.</p>
+<p>₹1 cr at &lt; 20% margin: commission rate × 0.50 modulator → effective rate at Tier 3 = 10% × 0.50 = 5.0%.</p>
+<p><strong>Net effect:</strong> Priya earns ~₹6 lakh less than the unmodulated ₹68L. Plan signals: don't optimise for booking size at the expense of margin.</p>
+<h3>10.3 Example 3: Account Manager with NRR multiplier</h3>
+<p><strong>Rahul, L5 Account Manager.</strong> Quota ₹15 cr (renewal + expansion). OTE ₹70 lakh (base ₹40L + variable ₹30L).</p>
+<p>Annual book: ₹10 cr renewals (delivered) + ₹4 cr expansions.</p>
+<ul>
+<li>Renewal commission: 1.5% × ₹10 cr = ₹15 lakh</li>
+<li>Expansion commission (Tier 1, &lt; 80% of ₹4 cr quota — but expansion runs at AE rates): 5.0% × ₹4 cr = ₹20 lakh</li>
+<li>Subtotal: ₹35 lakh</li>
+</ul>
+<p>BU NRR for the year: 108% (qualifies for 1.0×, not 1.2×). Logo loss: 1 top-10 lost (−5% of variable target = −₹1.5 lakh).</p>
+<p><strong>Final payout: ₹35L − ₹1.5L = ₹33.5 lakh.</strong> If NRR had been ≥ 110%: ₹35L × 1.2 = ₹42L. The NRR multiplier is the lever Rahul can pull next year.</p>
+<h3>10.4 Example 4: AD with AI Solution SPIFF NEW</h3>
+<p><strong>Anjali, L5 Account Director.</strong> Quota ₹8 cr; OTE ₹80L (base ₹40L + variable ₹40L).</p>
+<p>Annual bookings: ₹10 cr (125% attainment), of which <strong>₹3 cr is an AI Solution deal</strong> categorised by Sales Ops (≥ 30% AI-shaped scope per §8.2.1).</p>
+<ul>
+<li>Tier 1 (0–80%, ₹6.4 cr): 5.0% × ₹6.4 cr = ₹32L</li>
+<li>Tier 2 (80–100%, ₹1.6 cr): 7.5% × ₹1.6 cr = ₹12L</li>
+<li>Tier 3 (100–125%, ₹2.0 cr): 10.0% × ₹2.0 cr = ₹20L</li>
+<li><strong>Subtotal standard: ₹64L</strong></li>
+<li>AI Solution SPIFF on the ₹3 cr AI deal: 1.5× the commission earned on that deal portion. Effective rate at Tier 2-3 ~9% × ₹3 cr = ₹27L base commission on the AI deal. SPIFF uplift = ₹27L × 0.5 (the additional 0.5×) = <strong>₹13.5L SPIFF</strong>.</li>
+</ul>
+<p><strong>Total: ₹64L + ₹13.5L = ₹77.5L</strong> (193% of variable target). Plan signal: ₹3 cr AI deal effectively earns at ~13.5% commission vs ~9% standard — ~50% lift on AI deals.</p>
+<p>Section 11 · Governance &amp; Disputes</p>
+<h2>Plan Changes &amp; Resolution</h2>
+<p>Plan governance is what prevents the policy from drifting into one-off exceptions and political negotiations.</p>
+<h3>11.1 Plan governance forums</h3>
+<table>
+<thead>
+<tr>
+<th>Forum</th>
+<th>Frequency</th>
+<th>Owner</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual plan review</td>
+<td>November</td>
+<td>CFO + <strong>Head of Sales &amp; Growth + Head of People &amp; Culture</strong></td>
+<td>Plan structure for next year</td>
+</tr>
+<tr>
+<td>Quota letters issued</td>
+<td>December 15</td>
+<td><strong>Head of Sales &amp; Growth</strong> + CFO</td>
+<td>Locked quotas + plan documents</td>
+</tr>
+<tr>
+<td>Mid-year review</td>
+<td>July</td>
+<td>CFO + <strong>Head of Sales &amp; Growth</strong></td>
+<td>Recalibration if criteria met</td>
+</tr>
+<tr>
+<td>Quarterly commission committee</td>
+<td>End of each quarter</td>
+<td>CFO + Head of Sales &amp; Growth + Head of People &amp; Culture</td>
+<td>Disputes, exceptions, accruals review</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cadence note :</strong> AI Solution SPIFF (per §8.2.1) is a leading indicator of AI deal pipeline health. <strong>Head of Sales &amp; Growth</strong> brings AI-deal-type pipeline data to the <strong>Quarterly AI Enablement Review</strong> (per KRA/KPI §6 — CEO chairs, 60 min, quarterly). Below-target AI deal pipeline depth (per §11.5) flagged to that forum for diagnosis. Annual plan review (November) folds the Quarterly AI Enablement Review's findings into next-year plan structure decisions.</p>
+<h3>11.2 Plan exception process</h3>
+<p>Any commission decision outside the published plan goes to a 2-person panel: CFO + <strong>Head of Sales &amp; Growth</strong>. They can grant a one-time exception. They cannot change the plan in private; plan changes go through the formal process.</p>
+<h3>11.3 Dispute resolution</h3>
+<ol>
+<li>Rep raises dispute to manager + RevOps</li>
+<li>Manager + RevOps investigate within 5 days</li>
+<li>If unresolved, escalates to BU Head — decision within 10 days</li>
+<li>If still unresolved, <strong>Head of Sales &amp; Growth</strong> + CFO panel — decision within 15 days</li>
+<li>All decisions logged in dispute register</li>
+</ol>
+<h3>11.4 Plan revision rules</h3>
+<ul>
+<li>Annual revision in November; effective January 1</li>
+<li>Mid-year revisions require CEO + CFO + <strong>Head of Sales &amp; Growth</strong> sign-off and 30 days notice to all affected reps</li>
+<li>We do not "tighten" the plan after a strong quarter</li>
+<li>Plan changes are communicated in writing with effective date and rationale</li>
+</ul>
+<h3>11.5 Health metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quota attainment distribution (% reps at 100%+)</td>
+<td>50–65%</td>
+</tr>
+<tr>
+<td>Top decile of reps at 130%+</td>
+<td>≥ 1 per BU</td>
+</tr>
+<tr>
+<td>Voluntary attrition in sales</td>
+<td>≤ 18%</td>
+</tr>
+<tr>
+<td>Commission disputes per quarter</td>
+<td>≤ 5 across the company</td>
+</tr>
+<tr>
+<td>Commission paid on time</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Plan exceptions per year</td>
+<td>≤ 10</td>
+</tr>
+<tr>
+<td><strong>AI deal pipeline depth</strong> NEW</td>
+<td>Per BU, aligns with KRA/KPI §5 BU AI-amplified delivery margin lift KPIs (e.g. ≥ 25% of pipeline value tagged AI Solution for Business Apps; ≥ 50% for Data &amp; AI). Below: SPIFF / pipeline isn't pulling deal mix; investigate Sales Ops categorisation discipline or rep behaviour.</td>
+</tr>
+<tr>
+<td><strong>Microsoft co-sell deal share</strong></td>
+<td>≥ 40% of services-touching pipeline value engaged with Microsoft sellers via co-sell (Microsoft Partner Center pipeline tagged; PDM aware). Pairs with §8.2.2 Microsoft Co-Sell ACR SPIFF. Below: investigate Microsoft Alliance / co-sell process or PDM relationship health. Above: Defacto well-positioned in Microsoft sellers' partner shortlists.</td>
+</tr>
+</tbody>
+</table>
+<p>Section 12 · Watchouts</p>
+<h2>What Goes Wrong With Sales Plans</h2>
+<p>Every sales plan rots in the same predictable ways. Below are the seven we explicitly guard against.</p>
+<table>
+<thead>
+<tr>
+<th>Watchout</th>
+<th>How it shows up</th>
+<th>Discipline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sandbagged quotas</strong></td>
+<td>Reps deliberately under-forecast to over-attain</td>
+<td>Sandbag detection: forecast accuracy ±10%; sandbagged reps re-quotaed</td>
+</tr>
+<tr>
+<td><strong>Year-end air balls</strong></td>
+<td>Reps push deals out of Q4 to start next year clean</td>
+<td>Quarterly accelerators; no quarterly carryover</td>
+</tr>
+<tr>
+<td><strong>Margin ignored</strong></td>
+<td>Reps close low-margin deals to hit quota</td>
+<td>Margin modulator hits the commission rate directly</td>
+</tr>
+<tr>
+<td><strong>Credit-grabbing</strong></td>
+<td>Reps fight over credit on big deals</td>
+<td>Credit rules pre-publish 90% of cases; disputes resolved within 15 days</td>
+</tr>
+<tr>
+<td><strong>SPIFF dependence</strong></td>
+<td>Reps wait for SPIFFs before closing</td>
+<td>SPIFFs sparingly; never used to "make up" for a bad core plan</td>
+</tr>
+<tr>
+<td><strong>Plan creep</strong></td>
+<td>Mid-year changes erode trust</td>
+<td>One annual revision; mid-year only on documented criteria</td>
+</tr>
+<tr>
+<td><strong>Top performers leaving</strong></td>
+<td>Best reps cap out and leave for uncapped competitors</td>
+<td>No cap on AE / AD plans; pay above 150% generously</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bottom line:</strong> A clean plan paid quickly is the most powerful retention tool we have for sellers. Get the plan right, calculate it right, pay it on time — and the rest of the sales motion gets easier.</p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

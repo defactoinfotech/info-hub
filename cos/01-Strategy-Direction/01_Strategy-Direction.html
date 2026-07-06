@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategy &amp; Direction &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="_hub.html">01 · Strategy &amp; Direction</a><span class="sep">/</span><span>Strategy &amp; Direction (System 01)</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 01 of 09</div>
+    <h1>Strategy &amp; Direction</h1>
+    <div class="sub">Company Operating System · System 01 of 09 — where the company is going, why, and how progress is measured.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> CEO</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Reviewed annually</span><span><b>Status:</b> Ratified · 6 Jun 2026</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../01-Strategy-Direction/01_Strategy-Direction.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../01-Strategy-Direction/01_Strategy-Direction.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 01 of 09</strong> <em>Owner: CEO · Accountable: CEO · Status: Ratified · 6 Jun 2026</em></div>
+    <div class="prose">
+
+<p>Direction is the first thing value flows through. It sets where the company is going, why, and how progress is measured. The other eight systems are instruments for executing it.</p>
+<blockquote>Targets shown as <strong>[propose: X]</strong> are starting positions for the CEO to accept or amend; <strong>[CEO to set]</strong> marks a figure only the company holds. The decisions list was ratified on 6 Jun 2026.</blockquote>
+<hr />
+<h2>Charter — what this system is</h2>
+<p>Much of the strategy already exists in the founder's head and in the Master Org Design — the Microsoft-partner thesis, the three economic engines, the AI-amplified delivery bet. What has been missing is the <strong>written, published spine</strong>: a stated thesis and principles, a vision and values, a multi-year plan, an annual operating plan, and a company goal cascade the role scorecards can ladder up to. This system makes the strategy explicit, published, and measurable.</p>
+<hr />
+<h2>Strategic Thesis &amp; Design Principles</h2>
+<h3>Why this exists</h3>
+<p>A company's strategy is the set of choices about where it will and will not play, and why it will win where it plays. For de facto infotech much of that is settled in practice but unwritten. This artefact states the thesis explicitly so that every downstream system — how we sell, deliver, hire, and invest — optimises for the same thing.</p>
+<h3>The thesis — why we win</h3>
+<p><strong>We sell outcomes on the Microsoft cloud, not bodies.</strong> Our right to win is the four Solution Partner designations — Modern Work, Business Applications, Data &amp; AI, and Digital &amp; App Innovation — backed by a delivery method (Success by Design, run on the Business Process Catalog) that makes outcomes repeatable rather than heroic. We compete on dependable delivery of the Microsoft estate, not on the lowest day rate.</p>
+<p><strong>We run three economic engines, deliberately balanced.</strong></p>
+<table><thead><tr><th>Engine</th><th>Role in the model</th></tr></thead><tbody><tr><td>Project services</td><td>Momentum, reference logos, cash, capability development</td></tr><tr><td>Recurring — CSP + Managed Services</td><td>Predictable gross margin; the floor the company stands on</td></tr><tr><td>Product IP</td><td>Leverage not capped by headcount; the non-linear ceiling</td></tr></tbody></table>
+<p>The <strong>Academy</strong> is the capability line that feeds all three.</p>
+<p><strong>AI is the amplifier, not a fourth business.</strong> AI is woven through delivery, managed services, and internal operations to raise output per head. It is a cross-cutting vector the CEO retains directly during the build phase, rather than a separate practice.</p>
+<h3>The economic logic</h3>
+<p>Project services fund the company and build the bench; recurring revenue converts that base into predictable margin; product IP turns accumulated know-how into leverage. Each engine de-risks the others — services smooth the lumpiness of IP, recurring smooths the lumpiness of services.</p>
+<h3>Design principles</h3>
+<ul><li><strong>Design around principles, not individuals</strong> — roles and rules outlive any one person.</li><li><strong>Right-size for ~200 people</strong> — heavier than a startup, lighter than an enterprise; enough structure to scale, not so much it ossifies.</li><li><strong>Fit-to-standard over bespoke</strong> — in our own operations as much as in client delivery.</li><li><strong>Publish the system</strong> — so the company can run without the founder in the room.</li><li><strong>AI-amplified, human-accountable</strong> — AI raises output; a named person still owns every outcome.</li></ul>
+<h3>What "done" looks like for this artefact</h3>
+<p>The thesis and principles are ratified by the CEO, published, and referenced by the other systems — Demand positions on the four designations, Delivery runs the method, People hires to the principles, and investment decisions are tested against the three-engine logic.</p>
+<hr />
+<h2>Vision, Mission &amp; Values</h2>
+<blockquote><strong>Single authoritative source.</strong> This section is the canonical statement of the firm's vision, mission, values, tagline, and promise. Every internal and customer-facing artefact draws its positioning from here. It supersedes all prior standalone statements.</blockquote>
+<h3>Why this exists</h3>
+<p>Thesis explains why we win; vision, mission, and values explain who we are. They are the shortest, most-repeated expression of the strategy — the version that fits on a wall, in an offer letter, and in a first client meeting. They must live in the system (in hiring, performance, and decisions), not on a poster.</p>
+<h3>Tagline</h3>
+<p><strong>Microsoft, done right.</strong> Three words that summarise what customers, partners, and the Microsoft ecosystem can expect from us — the platform mastered, the implementation honest, the outcome real.</p>
+<h3>Vision  <em>(where we are going)</em></h3>
+<p>To be the Microsoft partner clients trust with the work that matters most — and the place the best Microsoft talent in the region chooses to build a career.</p>
+<h3>Mission  <em>(what we do, every day)</em></h3>
+<p>We turn the Microsoft cloud into business outcomes for our clients, delivered to a published standard, every time.</p>
+<h3>Our Promise  <em>(what clients can expect of us)</em></h3>
+<p><strong>Always Prompt. Always Flexible. Always an Expert.</strong> Three words our customers should be able to use about us without hesitation. Prompt is how we respect their time. Flexible is how we respect their reality. Expert is how we earn the right to be in the room.</p>
+<p><em>Scope: this is the firm's customer-facing promise. The brand-expression compass — how the brand looks and sounds (Microsoft expertise, delivery discipline, human warmth) — is a separate instrument owned by the Brand Guidelines (System 08 — Brand, Comms &amp; Knowledge).</em></p>
+<h3>Values  <em>(how we behave)</em></h3>
+<p>Each value ladders to a specific line in the mission or vision — the third column shows where.</p>
+<table><thead><tr><th>Value</th><th>What it means in practice</th><th>Ladders to</th></tr></thead><tbody><tr><td>Outcomes over effort</td><td>We are paid for results, not hours; we design for the result</td><td>Mission — <em>"business outcomes for our clients"</em></td></tr><tr><td>Standard over bespoke</td><td>We start from the standard and treat departures as deliberate, defended exceptions</td><td>Mission — <em>"delivered to a published standard"</em></td></tr><tr><td>Teach what you know</td><td>The Academy ethos — capability compounds when it is shared</td><td>Vision — <em>"the place the best Microsoft talent … chooses to build a career"</em></td></tr><tr><td>Say the hard thing early</td><td>Bad news travels fast here; surprises are a failure of the system</td><td>Vision — <em>"the Microsoft partner clients trust"</em></td></tr><tr><td>Leave the system better</td><td>Everyone who uses the system also tends it</td><td>Mission — <em>"… every time"</em> (the standard holds and compounds over time)</td></tr></tbody></table>
+<h3>How the values connect to the system</h3>
+<p>The values are tested where it counts: the promotion rubric (System 02) scores against them, the hiring panel (System 02) assesses for them, and the decision log (System 07) is the record of "say the hard thing early" in action. A value that is not used to make a decision is decoration.</p>
+<p><em>Scope: these are the firm's behavioural / operating values. The brand-expression values (Clarity, Discipline, Microsoft fluency, Warmth) are a separate set owned by the Brand Guidelines (System 08).</em></p>
+<h3>What "done" looks like for this artefact</h3>
+<p>Vision, mission, values, tagline, and promise are <strong>ratified — amended (D1, 2026-06-03)</strong> and published as the firm's single authoritative source, embedded in the offer letter and onboarding, and wired into the promotion rubric and hiring assessment so they shape behaviour rather than describe it.</p>
+<hr />
+<h2>Three-Year Strategic Plan</h2>
+<h3>Why this exists</h3>
+<p>The thesis says how we win; the three-year plan says what winning looks like by when, and what we must build to get there. It is the bridge between strategy and the annual operating plan, and the anchor for every major investment decision.</p>
+<h3>The headline bet</h3>
+<p>Shift the revenue mix so that <strong>recurring revenue carries the company's gross-margin floor</strong>, while project services fund growth and product IP opens a non-linear ceiling.</p>
+<h3>The three-year arc</h3>
+<table><thead><tr><th>Horizon</th><th>Theme</th><th>Target outcomes (proposed)</th></tr></thead><tbody><tr><td>Year 1 · FY26-27</td><td>Put the system in</td><td>Operating system ratified and governing; Managed Services + CSP live; recurring GM <strong>≥30%</strong>; 100% new engagements on SbD + BPC; one funded product-IP initiative started</td></tr><tr><td>Year 2 · FY27-28</td><td>Prove the engines</td><td>Recurring <strong>≥25%</strong> of revenue; product IP at first revenue; Academy supplying <strong>≥30%</strong> of new delivery hires; ISO 27001 certified</td></tr><tr><td>Year 3 · FY28-29</td><td>Scale what works</td><td>Recurring <strong>≥40% of gross margin</strong>; repeatable land-and-expand; Microsoft partner-tier advancement; SOC 2 achieved</td></tr></tbody></table>
+<p>Company-level financial absolutes for the current year (<strong>FY26-27</strong>) are <strong>revenue ₹20 Cr, growth ~40%, EBITDA 20%</strong>, sized in the Annual Operating Plan (System 01) and the financial model (Systems 03 &amp; 06). Held at ~40% a year, revenue reaches <strong>~₹39 Cr by FY28-29</strong> (Year 3); the <strong>₹50 Cr</strong> mark falls around <strong>FY29-30</strong>.</p>
+<h3>The strategic bets, and what each needs</h3>
+<ul><li><strong>Recurring revenue</strong> needs a stood-up Managed Services + CSP motion (System 03 / 06 economics, System 05 delivery, System 09 tooling).</li><li><strong>Product IP</strong> needs a small protected investment and an owner who is not also carrying a delivery number.</li><li><strong>The Academy</strong> needs to be run as capability supply, not as a cost centre (System 02).</li><li><strong>Partner-tier advancement</strong> needs the alliance worked deliberately (System 04).</li></ul>
+<h3>What "done" looks like for this artefact</h3>
+<p>The three-year targets are ratified, the strategic bets each have an owner and an investment line in the AOP, and progress against the arc is reviewed at the quarterly business review (System 07).</p>
+<hr />
+<h2>Annual Operating Plan (FY2026-27)</h2>
+<h3>Why this exists</h3>
+<p>The three-year plan is the arc; the AOP is the year. It fixes the priorities, the budget envelope, the headcount plan, and the targets the scorecard tracks — turning strategy into something the company executes against this year.</p>
+<h3>What the AOP fixes for the year</h3>
+<p>Priorities (and their owners), the budget envelope, the headcount and Academy-intake plan, and the FY26-27 targets that feed the scorecard. The five priorities below become the five company goals (System 01).</p>
+<h3>FY2026-27 priorities  <em>(proposed, for ratification)</em></h3>
+<ol><li><strong>Publish and operate the operating system</strong> — the eight systems live and reviewed on cadence.</li><li><strong>Stand up the recurring gross-margin line</strong> — Managed Services + CSP with a real margin target.</li><li><strong>Put delivery on standard</strong> — Success by Design + the Business Process Catalog as the default for every engagement.</li><li><strong>Open the product IP track</strong> — one funded, owned initiative in market.</li><li><strong>Close the control gaps</strong> — finance reporting pack, risk register, and the security/compliance roadmap (Systems 03 &amp; 06).</li></ol>
+<h3>Quarterly sequencing  <em>(Indian FY)</em></h3>
+<table><thead><tr><th>Quarter</th><th>Focus</th></tr></thead><tbody><tr><td>Q1 · Apr–Jun</td><td>Ratify the operating system; delivery on standard</td></tr><tr><td>Q2 · Jul–Sep</td><td>Recurring line live; monthly reporting pack</td></tr><tr><td>Q3 · Oct–Dec</td><td>Product-IP MVP in market; compliance roadmap</td></tr><tr><td>Q4 · Jan–Mar</td><td>Scale, certify, reforecast</td></tr></tbody></table>
+<p>Budget envelope, headcount plan, and investment sizing are <strong>[CEO to set]</strong> with Finance (Systems 03 &amp; 06).</p>
+<h3>How the AOP connects</h3>
+<p>The AOP draws its bets from the three-year plan (System 01), sets the envelope Finance &amp; Operations / Legal &amp; Risk (Systems 03 &amp; 06) budgets and models against, drives the headcount and Academy plan in Organisation &amp; People (System 02), and is the source of the company goals (System 01).</p>
+<h3>What "done" looks like for this artefact</h3>
+<p>The priorities, budget envelope, and headcount plan are ratified; each priority has an owner; and the AOP is reforecast at the Q4 business review (System 07).</p>
+<hr />
+<h2>Company Goal Cascade &amp; Scorecard</h2>
+<h3>Why this exists</h3>
+<p>This is the keystone of the operating system. It turns the annual plan into five measurable company goals, gives each an owner and key results, and publishes a one-page scorecard the company is steered by every month. Every role scorecard (System 02) ladders up to one of these goals.</p>
+<h3>The cascade — how goals flow down</h3>
+<p>Company goals → leadership owner per goal → team objectives → role KRAs/KPIs (System 02). The cascade is what makes a frontline scorecard connect to a company goal, and what lets the monthly review (System 07) see the whole company on one page.</p>
+<h3>Company goals — FY2026-27  <em>(proposed, for ratification)</em></h3>
+<table><thead><tr><th>#</th><th>Goal</th><th>Owner</th><th>Lens</th><th>Key results (proposed)</th></tr></thead><tbody><tr><td>1</td><td>Operating system live and governing</td><td>CEO</td><td>Goals</td><td>All 8 systems ratified by Q1; scorecard reviewed monthly from Q2; decision log + cadence running</td></tr><tr><td>2</td><td>Recurring revenue becomes the margin floor</td><td>CEO / Managed Services</td><td>Recurring</td><td>MS + CSP live by Q2; recurring GM <strong>≥30%</strong>; <strong>[CEO to set]</strong> recurring ARR</td></tr><tr><td>3</td><td>Delivery runs on standard</td><td>Head of PSD</td><td>Delivery</td><td>100% new engagements on SbD + BPC by Q2; on-time/on-margin <strong>≥90%</strong>; CSAT <strong>≥4.5</strong></td></tr><tr><td>4</td><td>First product IP in market</td><td>[CEO to name]</td><td>Growth</td><td>One funded initiative; MVP by Q3; <strong>[CEO to set]</strong> IP revenue</td></tr><tr><td>5</td><td>Control gaps closed</td><td>CEO / Finance</td><td>Profit</td><td>Reporting pack from Q2; risk register live; ISO 27001 stage-1 + SOC 2 gap by Q4</td></tr></tbody></table>
+<h3>The company scorecard — one page, fixed cadence</h3>
+<table><thead><tr><th>Lens</th><th>Measure</th><th>FY26-27 target (proposed)</th><th>Owner</th></tr></thead><tbody><tr><td>Growth</td><td>Bookings; pipeline coverage</td><td>Bookings <strong>₹13.5 Cr</strong>; coverage <strong>≥3x</strong></td><td>Sales Head (System 04)</td></tr><tr><td>Recurring</td><td>Recurring revenue %; recurring GM %</td><td><strong>≥15% rev; ≥30% GM</strong></td><td>CEO / MS (Systems 03 &amp; 06)</td></tr><tr><td>Delivery</td><td>On-time/on-margin; CSAT; utilisation</td><td><strong>≥90%; ≥4.5; ≥75%</strong></td><td>Delivery Head (System 05)</td></tr><tr><td>Profit</td><td>Gross margin; EBITDA</td><td><strong>40%; 20%</strong></td><td>CEO / Finance (Systems 03 &amp; 06)</td></tr><tr><td>People</td><td>Attrition; key-seat coverage; Academy throughput</td><td><strong>≤15%; 100%</strong>; <strong>[CEO to set]</strong></td><td>HR Head (System 02)</td></tr><tr><td>Goals</td><td>RAG against the five goals</td><td>All green</td><td>CEO</td></tr></tbody></table>
+<p>Reviewed monthly at the CEO Leadership Forum (System 07), with a quarterly deep-dive that reforecasts and re-RAGs the goals.</p>
+<h3>What "done" looks like for this artefact</h3>
+<p>The CEO has ratified the goals and key results; each goal has an owner; the role scorecards (System 02) are mapped to them; and the one-page scorecard is published and reviewed monthly on a fixed cadence.</p>
+<hr />
+<h2>Company scorecard — the live instrument</h2>
+<p>The company scorecard is stood up as a working instrument: <a href="../../../01-Strategy-Direction/scorecard/Company-Scorecard_v0.1.xlsx">Company Scorecard v0.1 (Excel)</a>. It holds the six lenses (Growth, Recurring, Delivery, Profit, People, Goals) with their measures, owners, the System 09 source for each, the FY26-27 targets, twelve monthly actuals columns (Indian FY, Apr–Mar), and a RAG column with red/amber/green formatting. A second sheet tracks the five company goals; a third holds the RAG key, cadence, and source mapping.</p>
+<p>It is <strong>ready to populate</strong> the moment the targets and figures are ratified (the <code>[CEO to set]</code> values), and is reviewed monthly at the CEO Leadership Forum (System 07) with a quarterly deep-dive.</p>
+<hr />
+<h2>Policy library</h2>
+<p>The system's policies are carried forward in this build under <code>policies/</code> (Draft v0.1, for counsel review). Each is a full policy document with purpose, scope, statements, roles, and review.</p>
+<table><thead><tr><th>Policy</th><th></th></tr></thead><tbody><tr><td><a href="policies/POL-01-01_Delegation-of-Authority.html">Delegation of Authority Policy</a></td><td></td></tr><tr><td><a href="policies/POL-01-02_Investment-and-Capital-Approval.html">Investment &amp; Capital Approval Policy</a></td><td></td></tr><tr><td><a href="policies/POL-01-03_Risk-Appetite-Statement.html">Risk Appetite Statement</a></td><td></td></tr></tbody></table>
+<hr />
+<h2>Decisions for ratification</h2>
+<table><thead><tr><th>#</th><th>Decision</th><th>Where</th></tr></thead><tbody><tr><td>D1</td><td>Vision, mission &amp; values (incl. tagline “Microsoft, done right.” &amp; promise) — <strong>amended &amp; ratified 2026-06-03</strong>; this section is the single authoritative source</td><td>§ Vision, Mission &amp; Values</td></tr><tr><td>D2</td><td>Three-year mix-shift targets (recurring ≥30% GM Y1 → ≥40% of GM Y3)</td><td>§ Three-Year Strategic Plan</td></tr><tr><td>D3</td><td>The five company goals for FY26-27</td><td>§ Company Goal Cascade &amp; Scorecard</td></tr><tr><td>D4</td><td>Goal owners (Goal 4 owner to be named)</td><td>§ Company Goal Cascade &amp; Scorecard</td></tr><tr><td>D5</td><td>Scorecard measures and proposed targets</td><td>§ Company Goal Cascade &amp; Scorecard</td></tr><tr><td>D6</td><td>Financial absolutes (revenue, GM, EBITDA, ARR) — [CEO to set]</td><td>§ Three-Year Strategic Plan / Annual Operating Plan</td></tr><tr><td>D7</td><td>Review cadence — monthly + quarterly deep-dive</td><td>§ Company Goal Cascade &amp; Scorecard</td></tr></tbody></table>
+<hr />
+<h2>How this connects</h2>
+<p>The annual plan (System 01) sets the envelope Finance &amp; Operations / Legal &amp; Risk (Systems 03 &amp; 06) budgets against; the scorecard (System 01) is fed by Go-to-Market / Revenue (System 04), Delivery &amp; Quality (System 05), and the data backbone (System 09), reviewed on the Governance &amp; Operating Rhythm (System 07) rhythm, and gives the role scorecards in Organisation &amp; People (System 02) their anchor.</p>
+<p><em>Sources: Master Org Design; delivery method (Success by Design + Business Process Catalog); recurring gross-margin bet carried from prior strategy. Proposed targets are starting positions; financial absolutes and final goal owners pending CEO input.</em></p>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

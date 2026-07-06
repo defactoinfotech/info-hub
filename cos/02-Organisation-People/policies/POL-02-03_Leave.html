@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1\. Philosophy &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>Policies</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System</div>
+    <h1>1\. Philosophy</h1>
+    
+    <div class="meta"><span><b>Owner (Responsible):</b> </span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Annual</span><span><b>Status:</b> Canonical</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../02-Organisation-People/policies/POL-02-03_Leave/POL-02-03_Leave.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../02-Organisation-People/policies/POL-02-03_Leave/POL-02-03_Leave.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<blockquote>
+<p><strong>System 02 · POL-02-03 — Leave.</strong> Live canonical of record, carried into System 02 and numbered on 3 July 2026. Prior/related versions are in <code>_source-library/</code> and <code>_archive/</code>.</p>
+</blockquote>
+<!--
+First-pass canonical migration: extracted from Leave-Policy/de facto infotech Leave Policy v3.0.docx via pandoc 2026-05-25.
+
+This is the markdown source-of-truth for the Leave Policy. The HTML / PDF / DOCX renders are regenerated through the `defacto-brand-themes` pipeline (theme: master green per the canonical policy theme assignments) and should never be hand-edited. To update the policy, edit this file and re-run the weekly rebuild (`rebuild-the-polices-and-publish-to-notion`).
+
+Migration notes:
+- Content extracted from v3.0 (1 April 2026 effective; leave year April–March).
+- Section structure (11 numbered sections) preserved from source.
+- Tables (leave entitlement summary, eligibility, philosophy principles) preserved from source.
+- Existing Leave-Policy_Canonical.html and .pdf at the folder root pre-date this markdown source and were generated without a markdown canonical; they will be regenerated cleanly on the next rebuild from this file.
+- All substantive policy content preserved verbatim from the v3.0 DOCX.
+-->
+
+<p><strong>de facto infotech</strong></p>
+<p><strong>Leave Policy</strong></p>
+<p><em>Version 3.0 | Effective Date: 1 April 2026 | Leave Year: April – March</em></p>
+<h1>1. Philosophy</h1>
+<p>At de facto infotech, we believe that our people are our greatest asset. We understand that sustained high performance is only possible when our team is rested, motivated, and fulfilled. Leave is therefore not merely an administrative entitlement — it is a deliberate investment in the well-being, creativity, and long-term effectiveness of every individual in our organisation.</p>
+<p>We operate in a demanding, client-driven industry where quality and continuity of delivery are paramount. Our philosophy balances two equally important truths: that employees who take time to recharge perform better, and that unplanned or poorly coordinated absence can undermine the commitments we make to our clients and to each other. We ask every member of the team to hold both of these truths at once.</p>
+<p>Our leave philosophy rests on six principles:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rest is productive</strong></td>
+<td>We actively encourage employees to utilise their full leave entitlement. Unused leave is a signal to be addressed, not a badge of honour. The December–January lean period is the ideal time for extended breaks and is strongly encouraged.</td>
+</tr>
+<tr>
+<td><strong>Plan with purpose</strong></td>
+<td>Planned leave, communicated well in advance, allows the team to absorb your absence without disruption. We ask that leave — especially Earned Leave — is applied with adequate notice and thoughtful handover.</td>
+</tr>
+<tr>
+<td><strong>Trust and transparency</strong></td>
+<td>We trust our employees to apply leave honestly and for its intended purpose. In return, we commit to a fair, consistent, and transparent process. Approvals and decisions will be communicated clearly and without bias.</td>
+</tr>
+<tr>
+<td><strong>Business continuity matters</strong></td>
+<td>Our clients depend on predictable delivery. Every team member's absence has a ripple effect. We ask employees to take personal ownership of ensuring that their planned leave does not leave the team or client under-served.</td>
+</tr>
+<tr>
+<td><strong>Well-being is non-negotiable</strong></td>
+<td>Sick leave exists for genuine illness. We will never penalise an employee for being unwell. At the same time, we expect integrity in how each leave type is used, so that the system works fairly for everyone.</td>
+</tr>
+<tr>
+<td><strong>Responsible utilisation of leave</strong></td>
+<td>Employees are expected to use leave responsibly and proportionately, reserving adequate balance for unforeseen or essential circumstances. Extended leave for non-critical or discretionary occasions—such as a friend’s or extended acquaintance’s wedding, social gatherings, leisure travel, or other personal commitments that can reasonably be managed with limited absence—should be planned carefully, kept to a reasonable duration, and may be reviewed in light of business continuity and team dependencies.</td>
+</tr>
+</tbody>
+</table>
+<p>This policy translates our philosophy into clear, practical rules. We ask every employee to read it not just as a rulebook, but as an expression of how we value and care for our team.</p>
+<h1>2. Introduction</h1>
+<p>a) <strong>Leave is a privilege</strong> extended by the Company to its employees, and <strong>not a right.</strong> It shall be the Company's discretion to grant leave to all applicant employees, considering the exigencies of business and the need of the employee at that time.</p>
+<p>b) de facto infotech conducts its business of offshore software advisory and development services. The leave year runs from 1 April to 31 March each financial year. During the period from December to January — the lean period — professionals can be spared and are encouraged to avail their maximum leave.</p>
+<p>c) The objectives of this Leave Policy are to inform all employees regarding:</p>
+<ul>
+<li>
+<p>The types of leave available and their eligibility criteria.</p>
+</li>
+<li>
+<p>Administration and accounting of leave.</p>
+</li>
+<li>
+<p>Guidelines for applicants, granting authorities, and administrative authorities.</p>
+</li>
+</ul>
+<p>d) The leave rules are subject to change in accordance with the Company's business objectives and may be modified, revised, discontinued, or amended at any time, in whole or in part, for any reason and without prior notice, consent, or approval within the sole discretion of the Company.</p>
+<p>e) Employees who anticipate recurring or significant personal responsibilities that may require extended or frequent leave (for example, being the primary or sole caregiver for dependents) are required to disclose such circumstances at the time of joining or at the earliest possible stage. Such disclosure enables the Company to plan resource allocation effectively, ensure fair workload distribution, and support the employee in a structured and transparent manner.</p>
+<p>f) Medical fitness and disclosure: Employees are required to be medically fit to perform their assigned duties at the time of joining and throughout their employment. Any pre-existing medical condition, ongoing treatment, or health constraint that may materially impact attendance, availability, or job performance must be disclosed at the time of joining or when it arises. The Company reserves the right to request supporting medical documentation where necessary. Failure to disclose such material information may result in disciplinary action in accordance with Company policy.</p>
+<h1>3. Eligibility</h1>
+<p>To apply for a leave of absence, you must be a salaried employee. Temporary and seasonal employees, and individuals who perform services as a contractor to the Company, are not eligible.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Probation: Employees on probation are granted leave on the same terms as full-time employees but are advised not to avail leave during probation unless in critical situations, as it may impact their performance review and confirmation.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Employees on notice period may avail Sick Leave or Casual Leave per this policy. Earned Leave during notice period is discouraged unless critically important, as it may impact business continuity.</p>
+<h1>4. Leave Entitlement Summary</h1>
+<p>The following table summarises all leave types, entitlements, carry-forward provisions, key conditions, and eligibility. Detailed rules for each leave type are in Sections 5–8.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leave Type</strong></td>
+<td><strong>Entitlement</strong></td>
+<td><strong>Carry-Forward</strong></td>
+<td><strong>Key Conditions</strong></td>
+<td><strong>Eligibility</strong></td>
+</tr>
+<tr>
+<td><strong>National Holidays</strong></td>
+<td>8 days</td>
+<td>—</td>
+<td>Fixed; per annual calendar published each April.</td>
+<td>All employees</td>
+</tr>
+<tr>
+<td><strong>Festival Holidays (Optional)</strong></td>
+<td>2 days</td>
+<td>—</td>
+<td>For national/religious/traditional days of choice. Apply 1 week in advance; otherwise treated as CL or Unpaid.</td>
+<td>All employees</td>
+</tr>
+<tr>
+<td><strong>Earned Leave (EL)</strong></td>
+<td>12 days / year</td>
+<td>Up to 18 days</td>
+<td>Accrues @ 1 day per 20 working days. 15-day advance notice required. Cannot be clubbed. Weekends/holidays within period counted as leave. Year-end closure (last week Dec) deducted from EL.</td>
+<td>All salaried employees</td>
+</tr>
+<tr>
+<td><strong>Casual Leave (CL)</strong></td>
+<td>7 days / year (+5 for Exceptional Performers)</td>
+<td>None (lapses)</td>
+<td>Accrues @ 0.58/month. Apply at least one full working day before the date of leave for one or two days; at least three working days before for three or more consecutive days. Cannot be clubbed. Sick absences must use SL, not CL. Forfeited on exit.</td>
+<td>All salaried employees</td>
+</tr>
+<tr>
+<td><strong>Sick Leave (SL)</strong></td>
+<td>7 days / year</td>
+<td>Up to 15 days</td>
+<td>Credited in full in April. Inform manager by scheduled start time. Medical certificate for 2+ consecutive days. Minor OTC-treatable conditions may be rejected.</td>
+<td>All salaried employees</td>
+</tr>
+<tr>
+<td><strong>Bereavement Leave</strong></td>
+<td>5 days</td>
+<td>—</td>
+<td>Spouse/partner, children, parents, parents-in-law, siblings, grandparents, grandchildren. Must be availed within 30 calendar days of loss.</td>
+<td>All employees</td>
+</tr>
+<tr>
+<td><strong>Paternity Leave</strong></td>
+<td>5 days</td>
+<td>—</td>
+<td>Biological/registered father; up to 2 children only. Must be availed within 30 calendar days of birth/adoption.</td>
+<td>Male employees</td>
+</tr>
+<tr>
+<td><strong>Maternity Leave</strong></td>
+<td>26 weeks</td>
+<td>—</td>
+<td>Requires 18 months continuous service. Max 8 weeks pre-delivery. Adoption: 12 wks (\&lt;3 months), 8 wks (\&lt;12 months), 4 wks (&gt;12 months). Miscarriage: 45 days.</td>
+<td>Women employees</td>
+</tr>
+<tr>
+<td><strong>Recuperation Leave</strong></td>
+<td>As accrued</td>
+<td>—</td>
+<td>Compensation for working on weekends/holidays (business-critical only). Prior manager approval mandatory. If unapproved, adjusted against CL/EL or marked Absent.</td>
+<td>All employees</td>
+</tr>
+<tr>
+<td><strong>Leave Without Pay (LWP)</strong></td>
+<td>Discretionary</td>
+<td>—</td>
+<td>All PTO must be exhausted first. 2-week advance notice. No pay; other benefits continue. No PTO accrual during LWP.</td>
+<td>≥24 months service + Top 2 ratings in last 2 years</td>
+</tr>
+<tr>
+<td><strong>Sabbatical</strong></td>
+<td>Up to 1 year</td>
+<td>—</td>
+<td>No pay; benefits at org discretion. No PTO accrual. Exception for relevant higher studies.</td>
+<td>≥3 years service + Top 2 ratings in last 3 years</td>
+</tr>
+</tbody>
+</table>
+<h1>5. Holidays and Closures</h1>
+<h2>5.1 National / Festival Holidays</h2>
+<p>In keeping with the National and Festival Holidays Act, India employees are provided 8 days per leave year as fixed National Holidays, as per a pre-published holiday calendar shared at the start of each leave year.</p>
+<p>In addition, employees are provided 2 days per leave year as optional Festival Holidays, to be used for any national, religious, or traditional day of personal preference.</p>
+<p><strong>Eligibility:</strong> 8 fixed National Holidays + 2 optional Festival Holidays per leave year.</p>
+<p><strong>Administration:</strong> Optional Festival Leave must be applied and approved via the leave portal at least 1 week in advance. Leave not applied and approved within this window will not be considered Festival Leave — it will be balanced against available Casual Leave or treated as Unpaid Leave, subject to Manager/HR approval.</p>
+<h1>6. Paid Time Off (PTO)</h1>
+<h2>6.1 Earned Leave (EL)</h2>
+<p><strong>Objective:</strong> To provide long-duration planned leave for rest and recuperation.</p>
+<p><strong>Eligibility:</strong> 12 Earned Leaves per leave year. EL accrues at 1 day per 20 days of work. Employees joining during the year receive pro-rated EL.</p>
+<p><strong>Accumulation:</strong> Unused EL carries forward up to a maximum of 18 days. Any balance above 18 days lapses at year-end.</p>
+<p><strong>Year-end Closure:</strong> The office remains closed during the last week of December each year. These days are adjusted against each employee's Earned Leave balance.</p>
+<p><strong>Encashment:</strong> Upon termination of employment, any remaining EL balance is encashed at the employee's fixed salary rate at the time of exit.</p>
+<p><strong>Administration:</strong> EL must be applied via the leave portal and approved by the Manager and/or HR at least 15 days in advance. Applications with less than 15 days' notice will not be treated as EL — they will be balanced against Casual Leave or treated as Unpaid Leave, subject to Manager/HR approval.</p>
+<ul>
+<li>
+<p>Earned Leave cannot be clubbed with any other leave type.</p>
+</li>
+<li>
+<p>Weekends and company-declared holidays falling within the EL period are counted as leave.</p>
+</li>
+<li>
+<p>EL must be applied in multiples of 1 full day.</p>
+</li>
+<li>
+<p>EL is credited for probationary employees but granted only in exceptional circumstances, subject to Manager and HR approval on a case-by-case basis.</p>
+</li>
+</ul>
+<h2>6.2 Casual Leave (CL)</h2>
+<p><strong>Objective:</strong> To attend to personal exigencies arising out of unforeseen circumstances.</p>
+<p><strong>Eligibility:</strong> 7 days of paid Casual Leave per leave year. CL accrues at 0.58 days per month. Employees joining during the year receive pro-rated CL. Unused CL lapses at year-end and is not carried forward.</p>
+<p><strong>Top Performer Bonus:</strong> Employees rated <strong>1 – Exceptional Performer</strong> in the annual performance review are credited with <strong>5 additional Casual Leave days</strong> for use within that leave year (April to March). These additional days do not carry forward.</p>
+<p><strong>Administration:</strong> CL should be applied and approved via the leave portal at least one full working day before the date of leave for one or two days; at least three working days before for three or more consecutive days.
+ Where this is not possible (e.g., sudden emergency), the employee must inform the Manager or HR no later than their scheduled start time, giving reasons, and must obtain system approval immediately upon resuming duty. Grant of CL is subject to business exigencies and the discretion of the leave sanctioning authority.</p>
+<ul>
+<li>
+<p>Casual Leave cannot be clubbed with any other leave type.</p>
+</li>
+<li>
+<p>Weekends and company-declared holidays falling within the CL period are counted as leave.</p>
+</li>
+<li>
+<p>If the employee is sick or unwell, the absence must be applied under Sick Leave — not Casual Leave.</p>
+</li>
+<li>
+<p>Upon termination of employment, any remaining CL balance is forfeited and not encashed.</p>
+</li>
+</ul>
+<h2>6.3 Sick Leave (SL)</h2>
+<p><strong>Objective:</strong> To provide rest during recovery from sickness.</p>
+<p><strong>Eligibility:</strong> 7 days of paid Sick Leave per year, credited in full at the start of April. Employees joining during the year receive pro-rated SL.</p>
+<p><strong>Accumulation:</strong> Unused SL carries forward up to a maximum of 15 days.</p>
+<p><strong>Administration:</strong> Employees availing SL must inform their Manager or HR no later than their scheduled start time on the day of absence. If sick leave extends beyond 2 consecutive days, a medical certificate from a registered medical practitioner may be required. Upon resuming duty, the employee must submit the leave application along with sickness and fitness certificates to the Manager and HR. Any sick time exceeding the SL balance may be adjusted against available CL or EL, subject to prior approval.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Important: Sick Leave is a contingency leave and must be availed only when an employee is genuinely unable to perform duties due to physical or mental illness. SL must not be used as a substitute for Casual Leave. Availing SL for other than genuine sickness constitutes malingering and will be dealt with appropriately. The Company reserves the right to obtain a second medical opinion. Minor conditions controllable by OTC medicines that do not require a full-day absence may be rejected at management's discretion.</em></td>
+</tr>
+</tbody>
+</table>
+<h2>6.4 Bereavement Leave</h2>
+<p><strong>Objective:</strong> To attend to personal exigencies arising from the loss of a family member.</p>
+<p><strong>Eligibility:</strong> 5 days of paid Bereavement Leave in the event of the death of: Spouse / common-law partner, Children, Parents, Parents-in-law, Siblings, Grandparents, or Grandchildren.</p>
+<p><strong>Administration:</strong> The employee must notify their Manager immediately upon taking Bereavement Leave. The leave application must be submitted in the leave system as soon as the employee resumes duty. All 5 days must be availed within 30 calendar days of the loss. The employee must provide contact details to the Manager for emergency communication during the absence.</p>
+<h2>6.5 Paternity Leave</h2>
+<p><strong>Objective:</strong> To attend to family needs arising from the birth or adoption of a child.</p>
+<p><strong>Eligibility:</strong> 5 days of paid Paternity Leave for the biological or registered father of a child, applicable for up to 2 children only. Employees who already have two children at the time of joining de facto infotech are not entitled to this leave.</p>
+<p><strong>Administration:</strong> The employee must notify their Manager immediately. The leave application must be submitted in the leave system upon resuming duty. All 5 days must be availed within 30 calendar days of the birth or adoption. The employee must provide contact details to the Manager for emergency communication.</p>
+<h2>6.6 Maternity Leave</h2>
+<p><strong>Objective:</strong> To attend to family needs arising from the birth or adoption of a child.</p>
+<p><strong>Eligibility:</strong> An employee is entitled to Maternity Leave under the Maternity Benefit Act and the Maternity Benefit (Amendment) Act, 2017, provided she has been in <strong>continuous employment with de facto infotech for a minimum of 18 months.</strong></p>
+<ul>
+<li>
+<p>Up to 26 weeks of paid leave; not more than 8 weeks may be taken before the expected delivery date.</p>
+</li>
+<li>
+<p>In case of illness arising from pregnancy, EL (if available) may be combined with Maternity Leave.</p>
+</li>
+<li>
+<p>Miscarriage or medical termination of pregnancy: 45 continuous days of paid leave from the date of occurrence.</p>
+</li>
+<li>
+<p>Adoption — child below 3 months of age: 12 weeks of Maternity Leave.</p>
+</li>
+<li>
+<p>Adoption — child below 12 months of age: 8 weeks of Maternity Leave.</p>
+</li>
+<li>
+<p>Adoption — child above 12 months of age: 4 weeks of Maternity Leave.</p>
+</li>
+</ul>
+<p><strong>Administration:</strong> The employee must notify her Manager as soon as she is aware that Maternity Leave will be required. The application should be submitted in the leave system as early as possible. Contact details must be provided to the Manager for emergency communication during the absence.</p>
+<h2>6.7 Recuperation Leave</h2>
+<p><strong>Objective:</strong> To provide rest and recuperation to employees who have worked on weekends or public holidays for business-critical reasons. De facto infotech strongly discourages working on weekends or holidays — this provision applies to genuine business-critical situations only.</p>
+<p><strong>Eligibility:</strong> Employees who have worked on weekends or public holidays, subject to prior Manager discussion and approval.</p>
+<p><strong>Administration:</strong> Prior Manager approval must be obtained before working on a weekend or holiday. Recuperation Leave must be applied in the leave system as soon as possible and approved by the Manager. Leave can be availed only on the immediate next day after the worked day and cannot be encashed. If not approved, the leave will be adjusted against available CL or EL; if neither is available, the employee will be marked Absent.  .</p>
+<h1>7. Leave Without Pay (LWP)</h1>
+<p><strong>Objective:</strong> To attend to personal needs for any reason, after all paid leave entitlements have been exhausted.</p>
+<p><strong>Eligibility:</strong> Employees who have completed at least 24 months of continuous service AND have been rated in the top two performance ratings for the past two consecutive years may apply for LWP at the discretion of their Manager and HR, after considering client service needs, office operations, and other business factors.</p>
+<ul>
+<li>
+<p>During LWP, the employee receives no compensation but continues to be eligible for all other benefits.</p>
+</li>
+<li>
+<p>Employees on LWP do not earn any PTO credit during the unpaid period.</p>
+</li>
+</ul>
+<p><strong>Administration:</strong> The employee must notify their Manager at least 2 weeks before the intended LWP period. LWP can only be availed after all other Paid Time Off has been exhausted. The validity of the reason is determined by the Manager and HR; supporting documentation may be required. The application must be submitted in the leave system as soon as possible. Contact details must be provided to the Manager for emergency communication during the absence.</p>
+<h1>8. Sabbatical</h1>
+<p><strong>Objective:</strong> A sabbatical is an extended period away from work. The employee may use this time as they choose — for rest, learning new skills, writing, or inner work.</p>
+<p><strong>Eligibility:</strong> Employees who have completed at least 3 years of continuous service AND have been rated in the top two performance ratings for the past three consecutive years may apply for Sabbatical at the discretion of their Manager and HR, after considering client service needs, office operations, and other business factors.</p>
+<ul>
+<li>
+<p>The Sabbatical period must not exceed 1 year, except in exceptional circumstances where the employee will pursue higher studies directly relevant to their role and beneficial to their future at the Company.</p>
+</li>
+<li>
+<p>During Sabbatical, the employee receives no compensation but may continue to be eligible for certain benefits at the organisation's discretion.</p>
+</li>
+<li>
+<p>Employees on Sabbatical do not earn any PTO credit for the Sabbatical period.</p>
+</li>
+</ul>
+<p><strong>Administration:</strong> The employee must notify their Manager as early as possible upon deciding to apply for Sabbatical. The Manager and HR will determine the validity of the reason. Supporting documents may be required. The application must be submitted in the leave system as soon as possible.</p>
+<h1>9. Absenteeism</h1>
+<p>Irrespective of an employee’s Casual Leave (CL) balance, failure to report for work without prior approval or notification to their Manager or HR will be treated as absenteeism, as it adversely impacts delivery commitments and business operations. No compensation is paid for absent days, and no benefits accrue during the absenteeism period.</p>
+<ul>
+<li>
+<p>If marked Absent for more than 3 days in a leave year, or for at least 5 consecutive days, the employee must provide a written explanation with supporting proof to their Manager and HR.</p>
+</li>
+<li>
+<p>The HR department will examine the situation and take appropriate action, which may include penalty, suspension, or termination of employment.</p>
+</li>
+<li>
+<p>Absence on a day adjoining a holiday: the holiday(s) are also counted as absent. Example — absence on a Friday means Friday, Saturday, and Sunday are all marked as absent.</p>
+</li>
+<li>
+<p>Employees do not earn any PTO credit for absent periods.</p>
+</li>
+</ul>
+<h1>10. Leave Plans</h1>
+<p>A Leave Plan defines how leave accrues for different employee groups within de facto infotech. These plans are devised as per business need and may vary between functions.</p>
+<p>The plan for the Delivery function may differ from that of the Support function. The Support function may have greater flexibility, while the Delivery function may operate under a more structured and rigid plan. EL accrual for the Delivery team is based on the deliveries production plan.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Specific Leave Plans for each employee group will be communicated separately by HR at the start of each leave year.</em></td>
+</tr>
+</tbody>
+</table>
+<h1>11. Consequences of Non-Compliance</h1>
+<p>Scheduled and planned leave is essential for the efficient running of the business. Set weekly and monthly delivery target capacities must also be achieved. An individual's performance has a direct impact on the business and an indirect impact on fellow team members.</p>
+<p>To maintain healthy delivery output, the management holds full discretion to:</p>
+<ul>
+<li>
+<p>Reject any previously approved leave if business needs require it.</p>
+</li>
+<li>
+<p>Reject any applied leave against available balances.</p>
+</li>
+<li>
+<p>Reject sick leave where the condition (e.g., headache, minor fever controllable by OTC medication) does not, in management's judgement, warrant a full-day absence.</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>System approval is the only valid approval. Verbal or written email approvals from any authority do not constitute confirmed leave. Leave is only approved when it is recorded and approved in the leave management system.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Non-compliance with this policy — including taking unapproved leave or failing to meet delivery targets due to absences — will directly impact performance appraisals. Incidents tagged to an employee's performance record may result in no appraisal being conducted for that review cycle. This clause applies particularly to members of the Delivery team.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td><p>Prepared by</p>
+<p><strong>HR Department</strong></p>
+<p>de facto infotech Pvt. Ltd.</p></td>
+<td><p>Approved by</p>
+<p><strong>Managi
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

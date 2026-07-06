@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timesheet-Hygiene-Report-Spec_Canonical &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../../index.html">Home</a><span class="sep">/</span><a href="../../_hub.html">03 · Finance &amp; Operations</a><span class="sep">/</span><span>Sop 03 06 Timesheet Submission</span></div>
+    <div class="kick">de facto infotech · Timesheet-Hygiene-Report-Spec_Canonical</div>
+    <h1>Timesheet-Hygiene-Report-Spec_Canonical</h1>
+    
+    <div class="meta"><span><b>Owner (Responsible):</b> </span><span><b>Accountable:</b> Chief Executive Officer</span><span><b>Review cadence:</b> Annual</span><span><b>Status:</b> Canonical</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../../03-Finance-Operations/policies/SOP-03-06_Timesheet-Submission/Timesheet-Hygiene-Report-Spec_Canonical.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../../03-Finance-Operations/policies/SOP-03-06_Timesheet-Submission/Timesheet-Hygiene-Report-Spec_Canonical.docx"><span class="ic">DOC</span>Download Word</a></div>
+    
+    <div class="prose">
+<h2>1. Purpose</h2>
+<p>The Timesheet Hygiene Report is the PMO's weekly evidence base for timesheet discipline at de facto infotech. It exists to make timesheet quality and timeliness measurable, comparable, and accountable across the practice — not as another dashboard to look at, but as the operating instrument the PMO uses every Wednesday to close the weekly cycle and surface where intervention is needed.</p>
+<p>This specification is the <strong>blueprint for the report</strong>. It defines the data sources, the dataset columns, the views the report must contain, the anomaly thresholds that drive flags, the distribution list, and the refresh cadence. Any team member building or maintaining this dashboard works from this document; any team member receiving it reads it knowing exactly what each view means and how each flag was computed.</p>
+<p>The spec is deliberately tool-neutral on platform (Power BI is the de facto choice today; the same dataset can drive Tableau, Fabric, or any other tool). It is <strong>not</strong> neutral on definitions — every column and every threshold is canonical, so we don't get into the situation where two practices argue about whose utilisation number is right.</p>
+<h2>2. Scope</h2>
+<h3>2.1 In scope</h3>
+<ul>
+<li>Every timesheet submitted in D365 F&amp;O PMA for the reporting week (Mon 00:00 – Sun 23:59 IST).</li>
+<li>Every approver action (approve / reject / hold) on those timesheets up to the report publication time.</li>
+<li>Every Reopen request raised in the prior 7 days and the rolling 26-week trend.</li>
+<li>Every employee or contractor in scope of the Timesheet Submission Policy (Section 3.1).</li>
+</ul>
+<h3>2.2 Out of scope</h3>
+<ul>
+<li>Back-office staff who submit a Weekly Status Report instead. They appear in the report only when the cross-coverage rule (policy 3.3) puts them on an internal project for the week.</li>
+<li>Leave / attendance analytics. The Hygiene Report uses the leave register read-only to cross-check missing days; it does not report on leave itself.</li>
+<li>Project profitability or rate-card analytics. Those live in the Project Performance dashboard owned by Finance.</li>
+</ul>
+<h2>3. Refresh cadence, publication, and ownership</h2>
+<ul>
+<li><strong>Source refresh:</strong> every 4 hours from D365 (incremental), with a full refresh at 23:00 IST nightly.</li>
+<li><strong>Report cut-off:</strong> Wednesday 16:00 IST. Data after the cut-off is captured in next week's report.</li>
+<li><strong>Publication:</strong> Wednesday EOD (by 19:00 IST). The PMO exports the dashboard as PDF and circulates it per Section 9 below.</li>
+<li><strong>Owner:</strong> Head of PMO (canonical owner of this spec and of the published report).</li>
+<li><strong>Builder:</strong> the PMO analytics analyst maintains the dashboard. Schema changes need a written change request approved by the policy owner and Finance.</li>
+</ul>
+<h2>4. Data sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What we pull</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D365 F&amp;O — Timesheet header</td>
+<td>Timesheet ID, submitter, period, submission timestamp, status, workflow history.</td>
+<td>4-hourly</td>
+</tr>
+<tr>
+<td>D365 F&amp;O — Timesheet line</td>
+<td>Project, activity, category, line property, hours per day, external &amp; internal comments, line approval state.</td>
+<td>4-hourly</td>
+</tr>
+<tr>
+<td>D365 F&amp;O — Project Management &amp; Accounting</td>
+<td>Project setup (PM, back-up approver, default line property, billing model, state), WBS, category catalogue.</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>D365 F&amp;O — HR</td>
+<td>Employee master, practice mapping, reporting manager, joining date, employment type.</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>Leave management system</td>
+<td>Approved leave records for the reporting week (read-only).</td>
+<td>4-hourly</td>
+</tr>
+<tr>
+<td>PMO Reopen mailbox / register</td>
+<td>Reopen requests received, approved, rejected — with reason codes.</td>
+<td>Daily</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Canonical dataset — column dictionary</h2>
+<p>The dataset behind the report uses one canonical fact table (<code>fct_timesheet_line</code>) joined to dimension tables. The following columns are load-bearing for the views in Section 6. Names are the canonical names; the platform-specific physical name may differ but the semantic must not.</p>
+<h3>5.1 Identifiers</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>employee_id</code></td>
+<td>string</td>
+<td>D365 worker reference number.</td>
+</tr>
+<tr>
+<td><code>employee_name</code></td>
+<td>string</td>
+<td>Display name; not used for joins.</td>
+</tr>
+<tr>
+<td><code>practice</code></td>
+<td>string</td>
+<td>Practice the employee belongs to (e.g., D365 F&amp;O, Power Platform, Customer Engagement, Data &amp; AI, Support).</td>
+</tr>
+<tr>
+<td><code>reporting_manager_id</code></td>
+<td>string</td>
+<td>The employee's line manager.</td>
+</tr>
+<tr>
+<td><code>employment_type</code></td>
+<td>string</td>
+<td>One of <code>FTE</code>, <code>Probation</code>, <code>Contractor</code>, <code>Sub-contractor</code>.</td>
+</tr>
+<tr>
+<td><code>timesheet_id</code></td>
+<td>string</td>
+<td>D365 timesheet number.</td>
+</tr>
+<tr>
+<td><code>period_start_date</code></td>
+<td>date</td>
+<td>First day of the reporting week (Monday).</td>
+</tr>
+<tr>
+<td><code>period_end_date</code></td>
+<td>date</td>
+<td>Last day of the reporting week (Sunday).</td>
+</tr>
+<tr>
+<td><code>project_id</code></td>
+<td>string</td>
+<td>D365 project number.</td>
+</tr>
+<tr>
+<td><code>activity_id</code></td>
+<td>string</td>
+<td>Activity / WBS line number.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td>Cost / revenue category (e.g., Consulting, Development, Testing).</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Hours and classification</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line_property</code></td>
+<td>enum</td>
+<td><code>Billable</code>, <code>Non-billable</code>, <code>Internal</code>.</td>
+</tr>
+<tr>
+<td><code>hours_total</code></td>
+<td>decimal</td>
+<td>Total hours on the line for the week.</td>
+</tr>
+<tr>
+<td><code>hours_billable</code></td>
+<td>decimal</td>
+<td>Hours where <code>line_property = Billable</code>.</td>
+</tr>
+<tr>
+<td><code>hours_non_billable</code></td>
+<td>decimal</td>
+<td>Hours where <code>line_property = Non-billable</code>.</td>
+</tr>
+<tr>
+<td><code>hours_internal</code></td>
+<td>decimal</td>
+<td>Hours where <code>line_property = Internal</code> (includes Bench, L&amp;D, Pre-sales, Internal Admin).</td>
+</tr>
+<tr>
+<td><code>is_active_project</code></td>
+<td>bool</td>
+<td>Project was in <code>Active</code> state when the line was logged.</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Description quality</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>external_description</code></td>
+<td>string</td>
+<td>Verbatim text from the line.</td>
+</tr>
+<tr>
+<td><code>desc_length</code></td>
+<td>int</td>
+<td>Character count of <code>external_description</code>. Used by the description-quality flag.</td>
+</tr>
+<tr>
+<td><code>desc_is_generic</code></td>
+<td>bool</td>
+<td><code>true</code> if the description normalises (lowercased, trimmed) to one of the configured generic strings — see threshold table.</td>
+</tr>
+<tr>
+<td><code>desc_is_repeated</code></td>
+<td>bool</td>
+<td><code>true</code> if the same normalised description appears on this submitter's lines on 3+ days in the week.</td>
+</tr>
+</tbody>
+</table>
+<h3>5.4 Workflow timing</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>submitted_at</code></td>
+<td>timestamp</td>
+<td>When the timesheet was submitted in D365.</td>
+</tr>
+<tr>
+<td><code>is_late_submission</code></td>
+<td>bool</td>
+<td><code>true</code> if <code>submitted_at</code> is after Monday 12:00 IST of the week following <code>period_end_date</code>.</td>
+</tr>
+<tr>
+<td><code>pm_decision_at</code></td>
+<td>timestamp</td>
+<td>When the PM approved or rejected.</td>
+</tr>
+<tr>
+<td><code>pm_sla_breach</code></td>
+<td>bool</td>
+<td><code>true</code> if (<code>pm_decision_at</code> − <code>submitted_at</code>) &gt; 24 working hours.</td>
+</tr>
+<tr>
+<td><code>pmo_decision_at</code></td>
+<td>timestamp</td>
+<td>When the PMO approved or rejected.</td>
+</tr>
+<tr>
+<td><code>pmo_sla_breach</code></td>
+<td>bool</td>
+<td><code>true</code> if (<code>pmo_decision_at</code> − <code>pm_decision_at</code>) &gt; 24 working hours.</td>
+</tr>
+<tr>
+<td><code>finance_post_at</code></td>
+<td>timestamp</td>
+<td>When Finance posted the hour journal.</td>
+</tr>
+<tr>
+<td><code>finance_sla_breach</code></td>
+<td>bool</td>
+<td><code>true</code> if (<code>finance_post_at</code> − <code>pmo_decision_at</code>) &gt; 48 working hours.</td>
+</tr>
+<tr>
+<td><code>reject_count_in_workflow</code></td>
+<td>int</td>
+<td>Number of times the timesheet was rejected and resubmitted.</td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 Reopen and rolling counters</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reopen_event_count_26w</code></td>
+<td>int</td>
+<td>Number of Reopen events for this submitter in the rolling 26-week window, excluding PMO-caused / project-setup reasons.</td>
+</tr>
+<tr>
+<td><code>late_submission_count_26w</code></td>
+<td>int</td>
+<td>Number of late submissions for this submitter in the rolling 26-week window.</td>
+</tr>
+<tr>
+<td><code>missing_days_count</code></td>
+<td>int</td>
+<td>Working days in the week with no entry, not covered by leave, holiday, or weekend.</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Dashboard views</h2>
+<p>The report is a single Power BI workspace with seven views. Each view is one tab; each tab has one headline number and one drill-down table.</p>
+<h3>View 1 — Submission timeliness</h3>
+<p><strong>Headline:</strong> <em>Submitters on time / late / not submitted.</em></p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On time</td>
+<td>Count of submitters whose timesheet was submitted by Mon 12:00 IST.</td>
+</tr>
+<tr>
+<td>Late</td>
+<td>Count submitted after the deadline but before the report cut-off.</td>
+</tr>
+<tr>
+<td>Not in yet</td>
+<td>Count with no submitted timesheet at cut-off.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drill-down:</strong> table of late + not-in submitters with <code>employee_name</code>, <code>practice</code>, <code>reporting_manager</code>, <code>late_submission_count_26w</code>. Sort descending by <code>late_submission_count_26w</code>.</p>
+<h3>View 2 — Approver SLA</h3>
+<p><strong>Headline:</strong> <em>Approver SLA breaches by stage.</em></p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PM</td>
+<td>Count of <code>pm_sla_breach = true</code> timesheets in the week.</td>
+</tr>
+<tr>
+<td>PMO</td>
+<td>Count of <code>pmo_sla_breach = true</code> timesheets in the week.</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Count of <code>finance_sla_breach = true</code> timesheets in the week.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drill-down:</strong> list of the breaching timesheets with the approver name, the time held, and the reason captured (if any). Group by approver to identify patterns.</p>
+<h3>View 3 — Utilisation distribution</h3>
+<p><strong>Headline:</strong> <em>Average billable utilisation by practice this week.</em></p>
+<p>A horizontal bar chart, one row per practice, showing the <strong>billable utilisation %</strong> computed as <code>hours_billable / hours_total</code> aggregated across all submitters in the practice.</p>
+<p><strong>Drill-down:</strong> a histogram per practice of individual submitter billable utilisation %, with reference bands at 70%, 80%, 90%. Outliers (&lt;50% or &gt;100%) are flagged.</p>
+<h3>View 4 — Billable mix anomalies</h3>
+<p><strong>Headline:</strong> <em>Lines whose line-property does not match the project default.</em></p>
+<p>A list view of every line where the line-property used differs from the project default at logging time. (Most cases are legitimate — the project was reconfigured — but this is the population the PMO must scan.)</p>
+<p><strong>Drill-down:</strong> <code>project_id</code>, <code>activity_id</code>, <code>submitter</code>, <code>line_property</code>, project default, hours, project setup change history.</p>
+<h3>View 5 — Description quality</h3>
+<p><strong>Headline:</strong> <em>Description-quality flags raised this week.</em></p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic descriptions</td>
+<td>Count of lines where <code>desc_is_generic = true</code>.</td>
+</tr>
+<tr>
+<td>Too short</td>
+<td>Count of lines where <code>desc_length &lt; 20</code>.</td>
+</tr>
+<tr>
+<td>Repeated across days</td>
+<td>Count of lines where <code>desc_is_repeated = true</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drill-down:</strong> list of offending lines with <code>submitter</code>, <code>project_id</code>, <code>activity_id</code>, the verbatim description, the day count.</p>
+<h3>View 6 — Missing days vs leave</h3>
+<p><strong>Headline:</strong> <em>Days missing from a submitter's week that are not covered by leave, holiday, or weekend.</em></p>
+<p>A table per submitter showing weekdays with <code>hours_total = 0</code> cross-checked against the leave register. Reads green if <code>missing_days_count = 0</code>; amber if 1; red if ≥2.</p>
+<h3>View 7 — Reopen rate</h3>
+<p><strong>Headline:</strong> <em>Reopen events this week, and submitters at risk of crossing the rolling threshold.</em></p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This week</td>
+<td>Count of Reopen events approved this week.</td>
+</tr>
+<tr>
+<td>At risk</td>
+<td>Submitters with <code>reopen_event_count_26w</code> ≥ 2.</td>
+</tr>
+<tr>
+<td>Crossed</td>
+<td>Submitters with <code>reopen_event_count_26w</code> &gt; 2 (escalation trigger).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drill-down:</strong> the affected submitters, the dates of each Reopen event, the reason codes, and PMO disposition.</p>
+<h2>7. Anomaly thresholds</h2>
+<p>These thresholds drive the flags that appear in every view. They are the only place numbers live — every dashboard tile reads from this table.</p>
+<table>
+<thead>
+<tr>
+<th>Threshold name</th>
+<th>Default value</th>
+<th>Drives</th>
+<th>Owner / review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Late submission cut-off</td>
+<td>Monday 12:00 noon IST of following week</td>
+<td><code>is_late_submission</code>, View 1.</td>
+<td>Policy Section 6.1. Change requires policy revision.</td>
+</tr>
+<tr>
+<td>PM SLA</td>
+<td>24 working hours</td>
+<td><code>pm_sla_breach</code>, View 2.</td>
+<td>Policy Section 7.1.</td>
+</tr>
+<tr>
+<td>PMO SLA</td>
+<td>24 working hours</td>
+<td><code>pmo_sla_breach</code>, View 2.</td>
+<td>Policy Section 7.1.</td>
+</tr>
+<tr>
+<td>Finance SLA</td>
+<td>48 working hours</td>
+<td><code>finance_sla_breach</code>, View 2.</td>
+<td>Policy Section 7.1.</td>
+</tr>
+<tr>
+<td>Billable utilisation green band</td>
+<td>≥ 80 %</td>
+<td>View 3 colour.</td>
+<td>Delivery Head + PMO; review quarterly.</td>
+</tr>
+<tr>
+<td>Billable utilisation amber band</td>
+<td>70 – 79 %</td>
+<td>View 3 colour.</td>
+<td>Same.</td>
+</tr>
+<tr>
+<td>Billable utilisation red band</td>
+<td>&lt; 70 %</td>
+<td>View 3 colour.</td>
+<td>Same.</td>
+</tr>
+<tr>
+<td>Generic-description set</td>
+<td><code>work</code>, <code>development</code>, <code>as discussed</code>, <code>done</code>, <code>tasks</code>, <code>daily work</code>, <code>support</code>, <code>meeting</code> (case-insensitive, normalised)</td>
+<td><code>desc_is_generic</code>, View 5.</td>
+<td>PMO; review quarterly.</td>
+</tr>
+<tr>
+<td>Description minimum length</td>
+<td>20 characters</td>
+<td>View 5 "Too short".</td>
+<td>PMO.</td>
+</tr>
+<tr>
+<td>Repeated-description day threshold</td>
+<td>Same normalised description on 3+ days</td>
+<td><code>desc_is_repeated</code>, View 5.</td>
+<td>PMO.</td>
+</tr>
+<tr>
+<td>Missing-day threshold (amber → red)</td>
+<td>1 day amber · ≥ 2 days red</td>
+<td>View 6 colour.</td>
+<td>PMO.</td>
+</tr>
+<tr>
+<td>Repeat-late escalation</td>
+<td>≥ 3 late submissions in rolling 26 weeks</td>
+<td>View 1 escalation flag.</td>
+<td>Policy Section 12. Mirrors the discipline ladder.</td>
+</tr>
+<tr>
+<td>Repeat-Reopen escalation</td>
+<td>&gt; 2 in rolling 26 weeks (non-PMO causes)</td>
+<td>View 7 "Crossed" card.</td>
+<td>Policy Section 9.2.</td>
+</tr>
+<tr>
+<td>Working-hour calendar</td>
+<td>Mon–Fri, 09:00–18:00 IST, excluding declared holidays</td>
+<td>All SLA breach computations.</td>
+<td>PMO + HR; aligned with the leave year calendar.</td>
+</tr>
+</tbody>
+</table>
+<p>Thresholds are stored in a <code>dim_thresholds</code> reference table — never hard-coded into report visuals — so a single edit propagates.</p>
+<h2>8. Drill-down behaviour and security</h2>
+<ul>
+<li>Every headline tile drills to its drill-down table on click.</li>
+<li>Reporting managers see only their direct + skip-level reports.</li>
+<li>Practice leads see their full practice.</li>
+<li>PMO and Delivery Head see everyone.</li>
+<li>Finance sees only the SLA and posting views; not utilisation or descriptions (no business need).</li>
+<li>HR sees only the discipline-relevant views (Late submissions, Repeat-late, Repeat-Reopen, Missing days).</li>
+<li>Row-level security in the report enforces the rules above; do not implement at view level.</li>
+</ul>
+<h2>9. Distribution</h2>
+<h3>9.1 Standing distribution</h3>
+<table>
+<thead>
+<tr>
+<th>Recipient</th>
+<th>Format</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery Head</td>
+<td>PDF + link to live dashboard</td>
+<td>Every Wednesday EOD</td>
+</tr>
+<tr>
+<td>Practice Leads</td>
+<td>PDF (their practice filtered) + link</td>
+<td>Every Wednesday EOD</td>
+</tr>
+<tr>
+<td>Reporting Managers</td>
+<td>Link to live dashboard, scoped</td>
+<td>Continuous</td>
+</tr>
+<tr>
+<td>Finance Lead</td>
+<td>PDF (SLA &amp; posting only) + link</td>
+<td>Every Wednesday EOD</td>
+</tr>
+<tr>
+<td>HR Lead</td>
+<td>PDF (discipline views) + link</td>
+<td>Every Wednesday EOD</td>
+</tr>
+<tr>
+<td>CEO</td>
+<td>Monthly roll-up PDF</td>
+<td>First working day of the next month</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 The Wednesday email</h3>
+<p>A short email accompanies the PDF. The body has exactly four numbers, in this order:</p>
+<ol>
+<li><strong>Submission timeliness</strong> — "X on time, Y late, Z not in" with absolute counts and the week's late-submission rate as a single percentage.</li>
+<li><strong>Approver SLA</strong> — "PM A, PMO B, Finance C" breach counts.</li>
+<li><strong>Average billable utilisation</strong> — practice-weighted, week-on-week delta.</li>
+<li><strong>Reopen + Missing days</strong> — "R reopens this week; M submitters with missing days".</li>
+</ol>
+<p>The PMO does not add narrative commentary in the email. Anyone needing more context follows the link to the live dashboard.</p>
+<h3>9.3 Escalation feeds (from the report into action)</h3>
+<ul>
+<li><strong>Repeat-late "Crossed"</strong> entries in View 1 are auto-fed to the HR escalation register (Procedure G in the SOP).</li>
+<li><strong>Repeat-Reopen "Crossed"</strong> entries in View 7 are auto-fed to the Delivery Head escalation register.</li>
+<li><strong>PM SLA breaches</strong> that repeat for the same PM 3+ weeks running are added to the PM's quarterly performance review pack.</li>
+</ul>
+<h2>10. Roles and responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head of PMO (Policy Owner)</td>
+<td>Owns this specification, the published report, and the threshold table. Approves schema and threshold changes.</td>
+</tr>
+<tr>
+<td>PMO Analytics Analyst</td>
+<td>Builds and maintains the dashboard, monitors data freshness, fixes refresh failures, runs the weekly export.</td>
+</tr>
+<tr>
+<td>D365 Functional (PMA)</td>
+<td>Maintains the upstream data — project setup, employee assignments, workflow configuration.</td>
+</tr>
+<tr>
+<td>Finance Systems Lead</td>
+<td>Owns the GL-side reconciliation between posted hours and project actuals; advises on posting blockers in the data.</td>
+</tr>
+<tr>
+<td>HR Lead</td>
+<td>Consumes the discipline views; feeds repeat-offender outcomes back to the PMO for the next cycle.</td>
+</tr>
+<tr>
+<td>Delivery Head</td>
+<td>Sponsors escalations, acts on the Wednesday email, signs off on threshold changes that affect performance bands.</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Change control</h2>
+<ul>
+<li><strong>Cosmetic changes</strong> (colour, layout, label edits) — PMO analyst can ship directly; record in the change log.</li>
+<li><strong>New view</strong> — Head of PMO sign-off; verify no overlap with existing views.</li>
+<li><strong>Threshold change</strong> — Head of PMO + Finance for SLA-related; Head of PMO + Delivery Head for utilisation-related; HR consult for discipline-related.</li>
+<li><strong>Schema change to <code>fct_timesheet_line</code></strong> — written change request; reviewed by the PMO analyst, the D365 PMA functional lead, and Finance Systems Lead.</li>
+<li><strong>Distribution list change</strong> — Head of PMO can amend with email notification to affected recipients.</li>
+</ul>
+<p>The change log is maintained alongside this specification in the Policies workspace.</p>
+<h2>12. Related Documents</h2>
+<ul>
+<li>de facto infotech Timesheet Submission Policy — the rules behind every view and threshold.</li>
+<li>de facto infotech Timesheet Submission SOP — click-by-click for every actor producing data into this report.</li>
+<li>Timesheet Quick-Reference Cards — Submitter, PM Approval, PMO Hygiene, Finance Posting.</li>
+<li>D365 F&amp;O — Project Management &amp; Accounting Configuration Guide (PMO).</li>
+<li>de facto infotech Leave Policy — the leave register feeds View 6.</li>
+<li>Code of Conduct — referenced for the discipline escalation path.</li>
+</ul>
+<h2>13. Approvals</h2>
+<table>
+<thead>
+<tr>
+<th>Prepared by</th>
+<th>Approved by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Head of PMO</strong> — de facto infotech Pvt. Ltd.</td>
+<td><strong>CEO</strong> — de facto infotech Pvt. Ltd.</td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

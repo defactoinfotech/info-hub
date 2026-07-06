@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estimation &amp; Scoping Policy &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../_hub.html">05 · Delivery &amp; Quality</a><span class="sep">/</span><span>Policies</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 05 · Delivery Policy</div>
+    <h1>Estimation &amp; Scoping Policy</h1>
+    <div class="sub">Company Operating System · System 05 · producing estimates and scopes that are realistic, consistent, and deliverable.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> Head of Project Services Delivery</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Reviewed annually</span><span><b>Status:</b> Ratified v2.2 · 4 Jul 2026</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../05-Delivery-Quality/policies/POL-05-04_Estimation-and-Scoping/POL-05-04_Estimation-and-Scoping.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../05-Delivery-Quality/policies/POL-05-04_Estimation-and-Scoping/POL-05-04_Estimation-and-Scoping.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 05 · Delivery Policy · POL-05-04</strong> <em>Owner: Head of Project Services Delivery · Accountable: CEO · Status: Ratified v2.2 · 4 Jul 2026 · Effective: 4 Jul 2026 · Review: annual</em></div>
+    <div class="prose">
+
+<blockquote><strong>Ratified.</strong> v2.1 (28 Jun 2026, ratified 2 Jul 2026) builds this policy out from a one-page statement into the <strong>detailed estimation &amp; scoping procedure</strong> for System 05. It carries forward the v2.0 portfolio broadening and adds the estimation method, per-service-line estimation bases, confidence bands, contingency sizing, independent review, and the calibration loop. The as-ratified <strong>v1.0</strong> (6 Jun 2026) is retained in <code>_archive/2026-06-28_POL-05-04-v1-as-ratified/</code>; v2.1 supersedes it. Where this procedure and POL-05-00 differ on a lifecycle-level rule, POL-05-00 governs.</blockquote>
+<h2>1. Purpose</h2>
+<p>To produce estimates and scopes that are realistic, consistent, and deliverable — so that proposals are sound, prices hold, engagements are profitable, and clients get what they were promised. A good estimate is not a number; it is a defensible model of scope, effort, risk, and assumptions that the delivery team can stand behind after the ink dries.</p>
+<h2>2. Scope and applicability</h2>
+<p>2.1 This procedure governs <strong>all estimation and scoping</strong> for proposals (POL-04-04) and engagements in any jurisdiction, across de facto's full service portfolio: <strong>Dynamics 365 implementation</strong>, <strong>low-code app development</strong> (Power Platform), <strong>application modernisation</strong>, <strong>custom application development</strong>, <strong>managed services</strong> (AMS), and <strong>Microsoft licence resale</strong>.</p>
+<p>2.2 It applies from the first sizing at qualification through to the estimate handed across at the Sales-to-Delivery handover (POL-05-00 §5.4) and re-confirmed at the Solution Blueprint Review. It feeds <strong>pricing</strong> (POL-04-01) and the <strong>bid</strong> (POL-04-04), and is re-applied whenever a change request re-estimates scope (POL-05-03).</p>
+<p>2.3 The estimating method and the unit in which scope is expressed are adapted to the service line (§5–§6); the principles (§4) and the discipline (method, contingency, review, calibration) apply to all of them. <strong>Licence resale is a commercial calculation, not an effort estimate</strong> — it is scoped and priced for quantity, term, and margin only (§6).</p>
+<h2>3. Definitions</h2>
+<ul><li><strong>Estimate</strong> — the projected effort, cost, and time for a defined scope (for licence resale, the projected cost, margin, and term).</li><li><strong>Scope</strong> — the defined work, expressed in the <strong>scoping unit</strong> appropriate to the service line (§6).</li><li><strong>Estimation basis</strong> — the method by which size is converted to effort/cost for a service line (process-count bands, story points, capacity model, etc.).</li><li><strong>Effort driver</strong> — a measurable attribute that moves effort (e.g., count of in-scope processes, number of integrations, ticket volume).</li><li><strong>Confidence band</strong> — the expected accuracy of an estimate given how firm the scope is: <strong>ROM</strong> (±50%), <strong>Budgetary</strong> (±25%), <strong>Definitive</strong> (±10%).</li><li><strong>Contingency</strong> — an explicit allowance for assessed uncertainty, sized to risk; neither hidden padding nor absent.</li><li><strong>Independent review</strong> — a check of a material estimate by a qualified person who is not the author.</li><li><strong>Estimate-to-actual variance</strong> — the gap between estimated and actual effort/cost, captured at close to calibrate future estimating.</li></ul>
+<h2>4. Principles</h2>
+<p>4.1 <strong>Scope before estimate.</strong> Nothing is estimated until scope is expressed in the service line's scoping unit (§6); fit-to-standard / out-of-the-box capability is scoped before bespoke build.</p>
+<p>4.2 <strong>Documented, not guessed.</strong> Every estimate records its basis, drivers, rates, assumptions, exclusions, and contingency. An estimate without a visible basis is not a de facto estimate.</p>
+<p>4.3 <strong>Contingency is explicit</strong> and sized to assessed risk (§7) — never buried in inflated line items, never omitted.</p>
+<p>4.4 <strong>Material estimates are independently reviewed</strong> before they inform price (§8).</p>
+<p>4.5 <strong>Assumptions, exclusions, and dependencies travel</strong> with the estimate into the proposal and the contract (§9).</p>
+<p>4.6 <strong>Actuals are captured</strong> against estimates to calibrate the model (§11).</p>
+<p>4.7 <strong>Estimates are not cut to win</strong> without a matching scope or risk adjustment; loss-leaders are explicit, approved commercial decisions (POL-04-01).</p>
+<h2>5. Confidence bands by lifecycle stage</h2>
+<p>An estimate's required accuracy rises as scope firms up. The band is stated on every estimate.</p>
+<table><thead><tr><th>Band</th><th>Accuracy</th><th>When</th><th>Basis of scope</th></tr></thead><tbody><tr><td><strong>ROM (Rough Order of Magnitude)</strong></td><td>±50%</td><td>Early qualification, before scope is fixed</td><td>Analogy / high-level scoping unit only</td></tr><tr><td><strong>Budgetary</strong></td><td>±25%</td><td>Proposal / bid (POL-04-04)</td><td>Scope framed in the scoping unit; fit-to-standard assumed; key assumptions stated</td></tr><tr><td><strong>Definitive</strong></td><td>±10%</td><td>Solution Blueprint Review / baseline</td><td>Process design or story decomposition complete; fit/gap classified</td></tr></tbody></table>
+<p>5.1 A binding fixed price is set on a <strong>Budgetary or better</strong> estimate, never on a ROM. A ROM is never presented to a client as a price.</p>
+<h2>6. Estimation bases by service line</h2>
+<p>Scope is expressed in the unit appropriate to the service line, and effort is derived using its estimation basis. Effort bands and rate cards are maintained by the practices and marked <strong>[practice to calibrate]</strong> where a figure is company-held.</p>
+<table><thead><tr><th>Service line</th><th>Scoping unit</th><th>Estimation basis</th><th>Primary effort drivers</th><th>Contingency posture</th></tr></thead><tbody><tr><td><strong>D365 implementation</strong></td><td>BPC L3 process / L4 scenario</td><td>Process-count × per-process effort bands, adjusted by fit / configure / extend classification</td><td>In-scope L3/L4 count, customer-extension nodes, integrations, data-migration objects, environments, regulated-industry overlay</td><td>Rises with extension % and integration count</td></tr><tr><td><strong>Low-code app development (Power Platform)</strong></td><td>Custom BPC process (solution-specific catalog), L3 process/L4 scenario</td><td>Process-count × per-process effort bands, adjusted by standard / configure / custom-build classification (the low-code equivalent of fit / configure / extend)</td><td>In-scope L3/L4 process count; custom connectors; data sources &amp; Dataverse model depth; integrations; environments; ALM / DLP / governance complexity</td><td>Moderate; rises with custom connectors, integrations, and model depth</td></tr><tr><td><strong>Application modernisation</strong></td><td>Component / migration wave</td><td>Estate-assessment-led per-component effort (re-host / re-platform / re-architect)</td><td>Component count, code volume &amp; complexity, target-state pattern, tech-debt, integration &amp; test surface</td><td>High until assessment complete; drops sharply after</td></tr><tr><td><strong>Custom application development</strong></td><td>User story / deliverable / function point</td><td>Story-point velocity, or function-point / WBS bottom-up</td><td>Story count &amp; size, NFRs (performance, availability, security), integration contracts, UX complexity, requirement volatility</td><td>Moderate–high; sized to volatility</td></tr><tr><td><strong>Managed services (AMS)</strong></td><td>Service / SLA band</td><td>Capacity model — FTE &amp; skill mix to meet forecast ticket volume at SLA, plus a minor-enhancement bucket</td><td>Forecast ticket volume by category, SLA targets, coverage window, environment count, knowledge-transfer ramp</td><td>Sized to demand uncertainty; re-checked at service reviews</td></tr><tr><td><strong>Microsoft licence resale</strong></td><td>Licence SKU / quantity / term</td><td><strong>Not effort-estimated</strong> — quantity × unit cost × term, with margin</td><td>SKU mix, quantity, term, Microsoft price list, incentives / rebates</td><td>N/A (pass-through); margin protected, not contingency</td></tr></tbody></table>
+<p>6.1 Where an engagement spans multiple service lines (for example, a D365 implementation with a custom integration and an AMS tail), each component is estimated on its own basis and the estimate is assembled from the parts, with cross-component dependencies and integration effort estimated explicitly.</p>
+<h2>7. The estimation method</h2>
+<p>Every material estimate follows the same steps:</p>
+<ol><li><strong>Frame the scope</strong> in the service line's scoping unit (§6); record what is explicitly out of scope.</li><li><strong>Size</strong> using the estimation basis and the current effort bands / rate card.</li><li><strong>Apply effort drivers and modifiers</strong> — complexity, regulated-industry overlay, team familiarity, delivery model (onshore/offshore/hybrid), and non-functional requirements.</li><li><strong>Add contingency</strong> sized to assessed risk (§7.1), shown as a separate, visible line.</li><li><strong>State assumptions, exclusions, and dependencies</strong> (§9).</li><li><strong>Independent review</strong> for material estimates (§8).</li><li><strong>Reconcile to price and bid</strong> (POL-04-01 / POL-04-04); record the confidence band.</li></ol>
+<p>7.1 <strong>Contingency sizing.</strong> Contingency is set from a short risk assessment (scope volatility, integration/3rd-party risk, data quality, client readiness, novelty). It is a separate line, not spread into rates. As scope firms across the confidence bands (§5), contingency is drawn down or released, not silently retained.</p>
+<h2>8. Independent review</h2>
+<p>8.1 An estimate is <strong>independently reviewed before it informs a price</strong> when it is <em>material</em> — any of: a fixed-price bid; TCV at or above the steering-committee threshold (POL-05-00 §6.3 Band B); the first engagement with a strategic client; the first delivery of a new accelerator or service line; or any estimate with a Definitive-band commitment.</p>
+<p>8.2 The reviewer is a qualified estimator, architect, or practice lead <strong>not on the bid team</strong>, or the Head of Project Services Delivery's delegate. The review checks the basis, the drivers, the assumptions, the contingency, and the confidence band — not just the arithmetic.</p>
+<p>8.3 A review gap of <strong>&gt; 10%</strong> between the author's and the reviewer's effort view is reconciled before the estimate informs price; an unreconciled gap is escalated to the Head of Project Services Delivery and the Head of Sales &amp; GTM.</p>
+<h2>9. Assumptions, exclusions, and dependencies</h2>
+<p>9.1 Every estimate carries an explicit list of <strong>assumptions</strong> (what we are taking as true), <strong>exclusions</strong> (what is not in the number), and <strong>dependencies</strong> (what we need from the client or third parties, and by when). These are carried verbatim into the proposal (POL-04-04) and into the contract (POL-04-02); they are the basis on which change is later assessed (POL-05-03).</p>
+<h2>10. From estimate to price, and the S2D reconciliation</h2>
+<p>10.1 The estimate informs — but does not set — the <strong>price</strong>; pricing, discounting, and margin floors are governed by POL-04-01, and the bid by POL-04-04. The estimate is the cost-and-effort truth the price is built on.</p>
+<p>10.2 At the <strong>Sales-to-Delivery handover</strong>, the delivery team re-validates the price-set estimate. A delivery view that differs <strong>&gt; 10%</strong> from the price-set estimate is reconciled before kickoff and escalated to the Head of Project Services Delivery and the Head of Sales &amp; GTM (POL-05-00 §5.4.5).</p>
+<p>10.3 Whenever a change request re-estimates scope, the same method (§7) and review (§8) apply, and the baseline is re-set (POL-05-03).</p>
+<h2>11. Actuals capture and calibration</h2>
+<p>11.1 Actual effort and cost are <strong>captured against the estimate</strong> at engagement close (and at AMS service reviews), tagged to the scoping unit so the practice can compare like with like.</p>
+<p>11.2 Estimate-to-actual variance feeds a <strong>calibration loop</strong>: the practices review effort bands, rate cards, and contingency postures at least annually and after any material miss, and update §6 accordingly. Persistent one-directional variance (always over, always under) is a calibration action, not a delivery footnote.</p>
+<h2>12. Roles and responsibilities</h2>
+<ul><li><strong>Delivery / solution lead</strong> — frames the scope and produces the estimate on the correct basis.</li><li><strong>Independent reviewer</strong> — checks material estimates (§8) before they inform price.</li><li><strong>Practice leads</strong> — own and calibrate the effort bands, rate cards, and estimation bases per service line (§6, §11).</li><li><strong>Finance</strong> — owns rate-card cost inputs, margin, and the commercial reconciliation into price.</li><li><strong>Head of Project Services Delivery</strong> — owns this method and the calibration loop; arbitrates reconciliation gaps.</li></ul>
+<h2>13. Exceptions</h2>
+<p>13.1 A rapid <strong>ROM</strong> for early qualification is allowed (§5) but must be re-based to a Budgetary-or-better estimate before any binding proposal or price. A ROM is never presented as a price.</p>
+<p>13.2 Any other exception is requested in writing to the Head of Project Services Delivery, time-bound, with a compensating control, and logged in the Exceptions Register (POL-05-00 §9).</p>
+<h2>14. Enforcement</h2>
+<p>Knowingly under-scoping, padding to win, or presenting a ROM as a firm price is a delivery-governance and integrity matter, dealt with under POL-05-00 §10 and the Code of Conduct.</p>
+<h2>15. Related documents</h2>
+<p>Project Delivery &amp; Engagement Lifecycle (POL-05-00, master — §5.4 S2D, §5.5 BPC) · Change Control (POL-05-03) · Engagement Delivery Standards (POL-05-01) · Discounting &amp; Pricing (POL-04-01) · Bid / No-Bid &amp; Proposal (POL-04-04) · Contracting &amp; Signing Authority (POL-04-02) · Revenue Recognition (POL-03-05).</p>
+<h2>16. Review and revision</h2>
+<p>Reviewed annually and on any change to the delivery or commercial model, the service portfolio, or the effort-band / rate-card calibration.</p>
+<table><thead><tr><th>Version</th><th>Date</th><th>Author</th><th>Summary of change</th></tr></thead><tbody><tr><td>1.0</td><td>2026-06-06</td><td>Head of Project Services Delivery</td><td>One-page estimation &amp; scoping policy. <strong>Ratified</strong> (D365-centric).</td></tr><tr><td>2.0</td><td>2026-06-28</td><td>Head of Project Services Delivery</td><td>Broadened Scope + Definitions to de facto's full service portfolio (light touch). Draft for re-ratification.</td></tr><tr><td>2.1</td><td>2026-06-28</td><td>Head of Project Services Delivery</td><td>Built out into the detailed procedure: confidence bands by lifecycle stage, <strong>per-service-line estimation bases table</strong> (scoping unit, basis, drivers, contingency posture), the estimation method, contingency sizing, independent-review thresholds, assumptions/exclusions discipline, the S2D &gt;10% reconciliation, and the actuals/calibration loop. <strong>Ratified by Owner (CEO) 2 Jul 2026.</strong></td></tr><tr><td>2.1.1</td><td>1 July 2026</td><td>System 05 enhancement pass</td><td>Non-substantive enhancement pass — header ID stamped. No change to policy positions or thresholds.</td></tr><tr><td>2.2</td><td>2026-07-04</td><td>Head of Project Services Delivery</td><td>**Low-code (Power Platform) scoping unit</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>

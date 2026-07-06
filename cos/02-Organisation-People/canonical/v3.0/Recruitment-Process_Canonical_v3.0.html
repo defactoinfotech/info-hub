@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recruitment Process v3.0 &mdash; Company OS Wiki</title>
+<style>
+:root{--a:#5C2E91;--dark:#3B1A5E;--bg:#F4EFFA;--ink:#242424;--muted:#5A5A66;--line:#E6E1EF;
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box;}
+body{font-family:var(--font);color:var(--ink);background:#ECE7F4;margin:0;padding:26px;line-height:1.55;}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(59,26,94,.16);}
+.hero{background:linear-gradient(135deg,var(--dark),var(--a));color:#fff;padding:28px 40px 26px;}
+.hero-logo{margin-bottom:12px;}
+.hero-logo svg{display:block;width:104px;height:auto;}
+.crumb{font-size:11.5px;color:rgba(255,255,255,.82);margin-bottom:8px;letter-spacing:.02em;}
+.crumb a{color:#fff;text-decoration:none;opacity:.9;}
+.crumb a:hover{text-decoration:underline;}
+.crumb .sep{opacity:.5;margin:0 6px;}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700;}
+.hero h1{font-size:27px;font-weight:700;margin:8px 0 7px;letter-spacing:-.4px;}
+.hero .sub{font-size:13.5px;opacity:.93;max-width:760px;line-height:1.55;}
+.hero .meta{margin-top:14px;display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;opacity:.92;}
+.hero .meta b{font-weight:700;}
+.body{padding:26px 40px 34px;}
+.dlbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dlbar .dl-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:var(--a);background:#fff;transition:background .12s ease,box-shadow .12s ease;}
+.dl:hover{background:var(--bg);box-shadow:0 3px 10px rgba(59,26,94,.12);}
+.dl .ic{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:4px;color:#fff;}
+.dl.pdf{color:#B4322A;}
+.dl.pdf .ic{background:#B4322A;}
+.dl.word{color:#255CB4;}
+.dl.word .ic{background:#255CB4;}
+.article-meta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:12.5px;margin-bottom:22px;line-height:1.6;}
+.article-meta strong{color:var(--ink);}
+.prose{font-size:14px;color:var(--ink);}
+.prose h2{font-size:1.22rem;margin:2rem 0 .6rem;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:.35rem;}
+.prose h3{font-size:1.02rem;margin:1.4rem 0 .4rem;color:var(--dark);}
+.prose h4{font-size:.92rem;margin:1rem 0 .3rem;color:var(--ink);}
+.prose p{margin:.5rem 0;}
+.prose ul,.prose ol{margin:.5rem 0 .9rem 1.3rem;padding:0;}
+.prose li{margin:.25rem 0;}
+.prose table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.86rem;}
+.prose th,.prose td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top;}
+.prose th{background:var(--a);color:#fff;font-weight:600;}
+.prose tbody tr:nth-child(even){background:var(--bg);}
+.prose code{background:#f1edf5;padding:.1em .35em;border-radius:3px;font-size:.9em;color:var(--a);}
+.prose blockquote{border-left:3px solid var(--a);background:var(--bg);margin:1rem 0;padding:.7rem 1rem;border-radius:0 6px 6px 0;color:var(--ink);}
+.prose hr{border:none;border-top:1px solid var(--line);margin:1.6rem 0;}
+.prose a{color:var(--a);}
+.foot{padding:16px 40px 22px;font-size:11px;color:var(--muted);background:#fff;border-top:1px solid var(--line);}
+.foot a{color:var(--a);}
+@media(max-width:640px){body{padding:10px;}.hero,.body,.foot{padding-left:20px;padding-right:20px;}}
+/* components carried over from On-a-Page / report source bodies */
+.prose header{display:none;}
+.prose .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:.4rem 0;}
+.prose .pill,.prose .lg{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85em;font-weight:600;}
+.prose .p-green{background:#e6f4ea;border-color:#b7e0c2;} .prose .p-amber{background:#fdf3e0;border-color:#f0dca8;} .prose .p-red{background:#fbe6e6;border-color:#f0b7b7;}
+.prose .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:4px;}
+.prose .dot.ok{background:#2ea043;} .prose .dot.warn,.prose .dot.amber{background:#d29922;} .prose .dot.bad,.prose .dot.red{background:#cf222e;}
+.prose .card,.prose .safety,.prose .box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6rem 0;background:#fff;}
+.prose .grid,.prose .cols,.prose .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:.6rem 0;}
+</style></head><body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-logo"><svg width="240" height="65" viewBox="0 0 1390 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M227.272 310.196C213.451 325.04 196.56 336.301 190.417 336.301C186.834 336.301 186.322 331.183 188.37 319.409C207.309 218.57 228.296 119.267 252.354 14.8444C254.913 3.58313 253.89 0 248.771 0C241.093 0 211.916 13.3087 166.871 18.4275L165.335 31.7362H181.715C204.75 31.7362 206.797 33.7837 201.678 57.8418L185.298 141.789C171.99 136.67 161.24 136.158 153.562 136.158C129.504 136.158 85.483 155.098 60.913 176.085C22.5225 208.845 0 264.639 0 313.267C0 355.752 16.8918 376.227 35.3193 376.227C49.6518 376.227 66.5436 368.037 85.483 353.193C103.91 338.861 131.04 315.826 154.586 284.602H155.61L146.396 328.623C138.206 368.037 145.372 376.227 156.633 376.227C171.478 376.227 206.797 356.776 234.438 322.993L227.272 310.196ZM61.9368 341.42C53.7468 341.42 46.0687 330.159 46.0687 303.029C46.0687 260.032 66.5436 194 100.839 169.43C110.053 163.288 120.802 159.193 136.158 159.193C151.515 159.193 170.454 165.335 178.644 173.013L161.752 246.723C145.372 277.436 88.5542 341.42 61.9368 341.42Z" fill="#fff"/>
+<path d="M410.023 304.565C384.429 329.647 355.764 343.979 333.754 343.979C302.017 343.979 293.315 314.291 293.315 286.649C293.315 281.531 293.316 276.924 294.339 270.269C343.991 257.985 432.033 230.343 432.033 178.132C432.033 156.122 413.606 136.158 385.453 136.158C361.907 136.158 333.754 149.467 311.231 165.847C270.281 197.071 248.782 251.842 248.782 299.446C248.782 362.407 283.078 376.227 307.648 376.227C333.754 376.227 373.168 365.99 419.237 316.338L410.023 304.565ZM365.49 158.169C379.822 158.169 391.595 168.407 391.595 186.834C391.083 210.892 369.073 234.438 296.387 254.401C305.089 196.56 330.682 171.99 344.503 163.8C350.645 160.217 358.324 158.169 365.49 158.169Z" fill="#fff"/>
+<path d="M445.674 141.277L430.317 158.681L432.365 164.823H467.684V314.291C467.684 348.074 465.125 350.634 432.877 354.729V370.085H568.012V355.241C527.574 350.634 523.99 348.074 523.99 312.755V164.823H579.273C585.927 161.24 587.975 146.908 585.415 141.277H523.99L523.479 121.826C522.455 77.8048 524.502 56.818 529.109 47.0924C533.204 38.3906 539.859 32.2481 550.608 32.2481C565.964 32.2481 582.856 44.0212 594.117 55.7943C598.724 60.4011 603.843 60.913 610.497 55.7943C617.152 50.6755 621.758 45.0449 623.806 39.9262C626.877 33.2718 626.365 25.5937 620.223 18.9393C611.521 9.7256 597.188 3.07126 577.737 2.0475C554.703 5.11873 536.275 14.3325 517.336 30.2006C488.159 54.7705 477.922 80.3642 474.339 91.6254C470.756 103.399 467.684 116.195 467.684 129.504V141.277H445.674Z" fill="#fff"/>
+<path d="M801.29 347.562L796.171 332.206C790.54 335.277 783.374 337.325 777.232 337.325C768.53 337.325 760.34 330.159 760.34 306.101V217.035C760.34 188.37 755.221 165.847 733.722 149.979C720.926 139.23 705.058 135.135 686.63 135.135C656.941 140.765 620.598 159.705 602.683 171.99C591.933 180.692 585.791 186.834 585.791 195.024C585.791 208.333 601.659 220.106 613.432 220.106C623.158 220.106 629.812 216.523 632.883 204.238C637.49 188.37 642.097 176.085 648.239 168.918C653.87 162.776 660.013 159.705 668.203 159.705C690.725 159.705 705.058 179.156 705.058 214.475V226.248C693.284 235.974 654.894 249.794 623.158 260.544C595.005 270.269 582.208 284.602 582.208 310.708C582.208 342.956 607.801 376.227 649.263 376.227C662.06 376.227 686.63 358.824 707.105 344.491C709.153 351.657 712.736 359.336 719.902 365.99C726.556 371.62 737.306 376.227 749.079 376.227L801.29 347.562ZM705.058 327.599C696.356 335.277 684.583 340.396 674.857 340.396C661.548 340.396 641.073 329.135 641.073 300.47C641.073 282.043 651.311 272.317 669.226 264.127C679.976 258.496 695.332 250.818 705.058 245.188V327.599Z" fill="#fff"/>
+<path d="M990.867 309.172C969.368 328.111 954.012 333.742 931.489 333.742C906.408 333.742 855.732 310.196 855.732 240.069C855.732 184.787 882.35 161.752 908.967 161.752C924.835 161.752 942.751 169.43 961.69 186.834C966.297 190.417 969.368 192.465 972.439 192.465C980.629 192.465 992.914 179.156 992.914 166.359C992.914 159.193 991.379 154.074 984.213 148.955C975.511 141.277 958.107 135.135 937.632 135.135H937.12C918.181 135.135 884.397 142.813 853.173 166.359C818.877 191.953 799.938 227.784 799.938 266.686C799.938 322.992 840.888 376.227 910.503 376.227C941.727 376.227 976.534 353.705 1000.08 321.457L990.867 309.172Z" fill="#fff"/>
+<path d="M1154.15 350.634L1149.54 334.766C1140.33 338.349 1130.6 341.932 1120.37 341.932C1108.59 341.932 1090.17 336.301 1090.17 294.839V164.823H1141.35C1149.54 160.728 1150.57 147.42 1144.94 141.277H1090.17V67.5674L1083 65.008L1033.86 103.399V141.277H1011.85L997.005 158.681L999.564 164.823H1033.86V312.243C1033.86 356.776 1055.36 376.227 1093.24 376.227C1096.82 376.227 1105.01 374.18 1114.74 370.085L1154.15 350.634Z" fill="#fff"/>
+<path d="M1272.78 135.135C1218.52 135.135 1151.47 176.597 1151.47 261.056C1151.47 318.386 1193.44 376.227 1271.76 376.227C1329.09 376.227 1390 335.789 1390 251.842C1390 188.882 1342.91 135.135 1273.29 135.135H1272.78ZM1266.64 154.074C1305.03 154.074 1326.53 198.095 1326.53 265.663C1326.53 340.396 1302.47 357.288 1277.39 357.288C1240.02 357.288 1215.45 307.124 1215.45 242.628C1215.45 183.763 1240.02 154.074 1266.13 154.074H1266.64Z" fill="#fff"/>
+</svg></div>
+    <div class="crumb"><a href="../../../index.html">Home</a><span class="sep">/</span><a href="../../_hub.html">02 · Organisation &amp; People</a><span class="sep">/</span><span>Canonical Set (v3.0)</span></div>
+    <div class="kick">de facto infotech &middot; Company Operating System &middot; System 02 · Canonical</div>
+    <h1>Recruitment Process v3.0</h1>
+    <div class="sub">Company Operating System · System 02 · Recruitment Process v3.0 — the complete, current, authoritative edition.</div>
+    <div class="meta"><span><b>Owner (Responsible):</b> CEO</span><span><b>Accountable:</b> CEO</span><span><b>Review cadence:</b> Reviewed annually</span><span><b>Status:</b> LIVE canonical (v3.0)</span></div>
+  </div>
+  <div class="body">
+    <div class="dlbar"><span class="dl-lbl">This document</span><a class="dl pdf" href="../../../../../02-Organisation-People/canonical/Recruitment-Process_Canonical_v3.0.pdf"><span class="ic">PDF</span>Download PDF</a><a class="dl word" href="../../../../../02-Organisation-People/canonical/Recruitment-Process_Canonical_v3.0.docx"><span class="ic">DOC</span>Download Word</a></div>
+    <div class="article-meta"><strong>de facto infotech · Company Operating System · System 02 · Canonical</strong> <em>Owner: CEO · Accountable: CEO · Status: LIVE canonical (v3.0) · supersedes v2.3 (retained as audit) · 1 June 2026 · confirmed live in the Company Operating System 8 June 2026</em></div>
+    <div class="prose">
+
+<blockquote>This is the <strong>live, complete, and authoritative</strong> Recruitment Process for de facto infotech (v3.0). It supersedes v2.3, retained as the audit record. The fuller working source was merged into this folder on 27 Jun 2026 and is retained as the audit/authoring record in <code>_archive/2026-06-27_source-projects-merged/org-design-project/</code> — the OS is self-contained, with no upstream dependency outside this folder.</blockquote>
+<hr />
+<p>A systematic, repeatable process for bringing A-players into de facto infotech. Grounded in Lex Sisney's Organizational Physics — Position Contracts, the Four Forces (P/S/I/U), the Draft Board, and season-aware hiring. Coupled with the AI Fluency and Microsoft Solution Partner Skills competency dimensions.</p>
+<hr />
+<h2>1. Philosophy &amp; Principles</h2>
+<p>Seven non-negotiables shape every hiring decision:</p>
+<ul><li><strong>Hire for fit, not just skill.</strong> Fit = role fit (P/S/I/U matches the seat) + culture fit (values). Skill is a filter; fit is the signal.</li><li><strong>Position before person.</strong> Write the Position Contract — outcomes, results, requirements — before we look at any résumés.</li><li><strong>A-player bar, every level.</strong> Top 10% of the market for the role and seniority. We'd rather wait than lower the bar.</li><li><strong>Draft, don't just hire.</strong> Rank candidates on a visible Draft Board. Pick #1. If #1 falls through, move to #2.</li><li><strong>Structured beats gut.</strong> Scorecards, behavior-anchored ratings, calibrated panels. "I have a good feeling" is not evidence.</li><li><strong>Integrity is the floor.</strong> One integrity red flag — past behaviour or references — is a hard stop. No exceptions.</li><li><strong>Candidate experience = brand.</strong> Every candidate — hired or not — should leave more impressed than when they arrived. 48-hour response. Decline with dignity.</li></ul>
+<blockquote><strong>Sisney principle:</strong> "You don't find A-players, you build a system that attracts, assesses, and selects them." Our recruitment process <em>is</em> that system.</blockquote>
+<p>Section 1</p>
+<h2>Philosophy &amp; Principles</h2>
+<p>Seven non-negotiables that shape every hiring decision we make.</p>
+<h4>Hire for fit, not just skill</h4>
+<p>Fit = role fit (P/S/I/U matches the seat) + culture fit (values). Skill is a filter; fit is the signal.</p>
+<h4>Position before person</h4>
+<p>Write the Position Contract — outcomes, results, requirements — before we look at any résumés.</p>
+<h4>A-player bar, every level</h4>
+<p>Top 10% of the market for the role and seniority. We'd rather wait than lower the bar.</p>
+<h4>Draft, don't just hire</h4>
+<p>Rank candidates on a visible Draft Board. Pick #1. If #1 falls through, move to #2.</p>
+<h4>Structured beats gut</h4>
+<p>Scorecards, behavior-anchored ratings, calibrated panels. "I have a good feeling" is not evidence.</p>
+<h4>Integrity is the floor</h4>
+<p>One integrity red flag — past behaviour or references — is a hard stop. No exceptions.</p>
+<h4>Candidate experience = brand</h4>
+<p>Every candidate — hired or not — should leave more impressed than when they arrived. 48-hour response. Decline with dignity.</p>
+<p><strong>Sisney principle:</strong> "You don't find A-players, you build a system that attracts, assesses, and selects them." Our recruitment process _is_ that system.</p>
+<p>Section 2 · Sisney Framework</p>
+<h2>The Season Lens — Hire for Where You Are</h2>
+<p>Different growth stages demand different hiring profiles. Mis-matching season to hire is the most common expensive mistake.</p>
+<p>WE ARE HERE Spring Startup 0–25 people I5 · P4 Visionaries \+ Doers searching for PMF Summer Emerging Growth 25–100 people P5 · U4 Closers \+ Team builders scaling revenue Autumn Scaling Up 100–500 people S4 · U4 · P4 Balanced, process-capable installing systems Winter Maturity 500+ people S5 · U4 Stabilizers \+ Integrators optimizing</p>
+<p>The Four Seasons of an Organization — we hire for Autumn profiles, not Spring.</p>
+<table><thead><tr><th>Season</th><th>Stage</th><th>Dominant forces</th><th>What NOT to over-hire</th></tr></thead><tbody><tr><td>Spring Startup</td><td>0–25 · searching for PMF</td><td>I5P4 Visionaries &amp; doers</td><td>Heavy Stabilizers — process kills early-stage speed</td></tr><tr><td>Summer Emerging Growth</td><td>25–100 · scaling revenue</td><td>P5U4 Closers &amp; team-builders</td><td>Pure Innovators — nothing ships, everyone reinvents</td></tr><tr><td>Autumn Scaling Up _(us — 200 ppl)_</td><td>100–500 · installing systems</td><td>S4U4P4 Balanced, process-capable</td><td>Pure Producers — burn teams, skip systems</td></tr><tr><td>Winter Maturity</td><td>500+ · optimizing</td><td>S5U4 Stabilizers &amp; integrators</td><td>Early-stage Innovators — they chafe and leave</td></tr></tbody></table>
+<p><strong>Our current season: Autumn / Scaling Up.</strong> We actively hire for Stabilizer + Unifier lean in leadership, balanced Producer in delivery, reserving Innovator-dominant roles for Head of Architecture &amp; Standards, Chief Architect, IP, and Data &amp; AI. We explicitly avoid hiring Spring-season profiles into leadership — their strengths mismatch the season's needs.</p>
+<p>Section 3</p>
+<h2>Process Overview — 8 Stages</h2>
+<p>Every stage has a named owner, clear SLA, and defined exit criteria.</p>
+<p>Stage 1</p>
+<p>Plan</p>
+<p>Workforce plan · req approval</p>
+<p>Stage 2</p>
+<p>Define</p>
+<p>Position Contract · Profile</p>
+<p>Stage 3</p>
+<p>Source</p>
+<p>Active · referrals · inbound</p>
+<p>Stage 4</p>
+<p>Screen</p>
+<p>Recruiter + HM screens</p>
+<p>Stage 5</p>
+<p>Assess</p>
+<p>Interview panel · work sample</p>
+<p>Stage 6</p>
+<p>Draft</p>
+<p>Debrief · Draft Board · refs</p>
+<p>Stage 7</p>
+<p>Offer</p>
+<p>Construct · approve · close</p>
+<p>Stage 8</p>
+<p>Handoff</p>
+<p>Pre-boarding → Onboarding</p>
+<p><strong>Target funnel:</strong> 25 sourced → 10 screened → 5 interviewed → 3 finalists → 1 offer → 1 hired. Pipeline-to-hire ratio ~25:1 for active sourcing.</p>
+<p>Section 4 · Stage 1</p>
+<h2>Workforce Planning &amp; Requisition</h2>
+<p>Hiring begins with a plan, not a requisition.</p>
+<h3>4.1 Planning cadence</h3>
+<table><thead><tr><th>Cadence</th><th>What happens</th><th>Owner</th><th>Output</th></tr></thead><tbody><tr><td>Annual (Q4)</td><td>Tie hiring plan to 3-yr strategy, BU revenue &amp; margin targets</td><td>CEO + CFO + Head of P&amp;C</td><td>Signed annual plan · budget</td></tr><tr><td>Quarterly</td><td>Rolling 2-quarter forecast; attrition &amp; win re-baseline</td><td>BU Heads + HRBPs + TA Lead</td><td>Updated req stack</td></tr><tr><td>Monthly</td><td>Open-req review: aging, funnel, offers in flight</td><td>TA Lead</td><td>Dashboard · escalations</td></tr><tr><td>Ad-hoc</td><td>Emergency reqs (critical attrition, urgent project win)</td><td>HM → Head of P&amp;C → CFO</td><td>Approved exception</td></tr></tbody></table>
+<h3>4.2 Req creation checklist</h3>
+<ul><li>Business case: why now, why this level, what breaks if we don't hire</li><li>Position Contract attached (see Section 5)</li><li>Ideal Profile set (P/S/I/U, must-haves, disqualifiers)</li><li>Level confirmed against Job Descriptions Catalogue</li><li>Compensation band confirmed (Compensation Policy)</li><li>Panel named — 4 to 6 interviewers, scorecards drafted</li><li>Target start date with rationale; approval signatures collected</li></ul>
+<h3>4.3 Requisition approval matrix</h3>
+<table><thead><tr><th>Level</th><th>Replacement (in plan)</th><th>New / Growth</th><th>Emergency</th></tr></thead><tbody><tr><td>L2–L3</td><td>Hiring Manager + HRBP</td><td>BU Head + HRBP</td><td>Head of P&amp;C</td></tr><tr><td>L4</td><td>BU Head + HRBP</td><td>BU Head + Head of P&amp;C</td><td>Head of P&amp;C + CFO</td></tr><tr><td>L5</td><td>BU Head + Head of P&amp;C</td><td>Head of P&amp;C + CFO</td><td>CEO</td></tr><tr><td>L6–L7</td><td>CEO</td><td>CEO (for L7)</td><td>Owner (CEO)</td></tr></tbody></table>
+<p>Section 5 · Stage 2 · Sisney Framework</p>
+<h2>The Position Contract — 5 Rs</h2>
+<p>A Position Contract replaces the traditional job description with an outcome-based agreement. The single most important artifact in the entire recruitment process.</p>
+<p><strong>Sisney's 5 Rs of Role Design:</strong> every Position Contract answers five questions — Role, Responsibilities, Results, Requirements, Rewards. If you cannot articulate all five, you are not ready to hire.</p>
+<h3>5.1 The 5 Rs template — worked example</h3>
+<table><thead><tr><th>R</th><th>What it is</th><th>Example (VP Engineering)</th></tr></thead><tbody><tr><td><strong>Role</strong></td><td>Title, level, reporting, position in org</td><td>VP Engineering, L6, reports to Head of Architecture &amp; Standards, peer of VP Product</td></tr><tr><td><strong>Responsibilities</strong></td><td>Ongoing scope — what this seat owns day-to-day</td><td>Platform engineering leadership: hiring, delivery, architecture, vendor mgmt, 24×7 on-call rotation</td></tr><tr><td><strong>Results</strong></td><td>Year-1 must-achieve outcomes (3–5 max). Outcomes, not tasks.</td><td>Ship platform v3 by Q3 · reduce P1s 50% YoY · hire 25 engineers &lt;10% attrition · 70%+ OKR completion · cycle-time +30%</td></tr><tr><td><strong>Requirements</strong></td><td>Must-haves + disqualifiers</td><td><strong>Must:</strong> scaled past 60 engs, ran 24×7 platform, built career ladders. <strong>DQ:</strong> never managed managers; no cloud-native; &lt;4hr TZ overlap.</td></tr><tr><td><strong>Rewards</strong></td><td>Comp band, variable, ESOPs, career path</td><td>L6 band · 25% variable · ESOPs per policy · successor to Head of Architecture &amp; Standards in 3–5 yrs</td></tr></tbody></table>
+<h3>5.2 Quality gates before sourcing opens</h3>
+<ul><li>Results are measurable, time-bound, and owned by this seat (not shared)</li><li>Every Result has a data source we can track monthly</li><li>No more than 5 Results — more means the role is too big or unclear</li><li>Must-haves are observable; "passionate" and "driven" don't count</li><li>Disqualifiers are enforceable (you will actually reject a candidate who has one)</li><li>HRBP signs off that Rewards are within band</li></ul>
+<p>Section 6 · Sisney Framework</p>
+<h2>Ideal Candidate Profile — P / S / I / U</h2>
+<p>Sisney's Four Forces. Every seat demands a different natural operating style. Match the candidate's lean to the seat's demand.</p>
+<p>SHORT-TERM HORIZON LONG-TERM HORIZON EFFECTIVE / PEOPLE EFFICIENT / TASK P Producer drives to RESULTS Action · closes · ships · hits numbers Best in: Sales AE, delivery leads, revenue-owning seats S Stabilizer drives to ORDER Process · structure · compliance Best in: Finance, PMO, QA, CSP, InfoSec, Ops I Innovator drives to the FUTURE Vision · creates · synthesises Best in: Strategy, Product, Architecture, Data &amp; AI U Unifier drives to PEOPLE Relationship · integrates · harmony Best in: People leadership, AM, CSM, HR</p>
+<p>The Four Forces — every seat and every candidate lives as a vector across all four.</p>
+<h4>P Producer — drives to RESULTS</h4>
+<p>Action-oriented, competitive, closes deals, ships, hits numbers. Short horizon; impatient with process. _Best in:_ Sales closers, delivery leads, revenue-owning seats.</p>
+<h4>S Stabilizer — drives to ORDER</h4>
+<p>Process-oriented, detailed, risk-aware, systems-builder. Installs structure, owns compliance. _Best in:_ Finance, Ops, QA, PMO, CSP, InfoSec.</p>
+<h4>I Innovator — drives to the FUTURE</h4>
+<p>Conceptual, visionary, pattern-spotter. Comfortable with ambiguity; hates repetition. _Best in:_ Strategy, product, R&amp;D, architecture, AI/GenAI.</p>
+<h4>U Unifier — drives to PEOPLE</h4>
+<p>Relationship-oriented, empathetic, culture-keeper. Bonds teams, coaches, smooths friction. _Best in:_ People leadership, account mgmt, CSM, HR.</p>
+<h3>6.1 Setting the target profile</h3>
+<ul><li>Hiring Manager + HRBP co-set the target profile before sourcing opens (e.g., P4S4I4U4 for a balanced senior leader)</li><li>Profile target is locked — don't shift it to accommodate a favored candidate</li><li>Full target profiles per seat are in the Org Design document's P/S/I/U tables</li></ul>
+<h3>6.2 Values screen — behavioral questions</h3>
+<table><thead><tr><th>Value</th><th>Behavioral question</th></tr></thead><tbody><tr><td><strong>Ownership</strong></td><td>Tell me about a project that failed. What did you do after? Who owned the outcome?</td></tr><tr><td><strong>Craft</strong></td><td>What's a piece of work you're proud of — and what made it great, specifically?</td></tr><tr><td><strong>Candor</strong></td><td>Describe a time you disagreed with your manager. How did you handle it?</td></tr><tr><td><strong>Customer-first</strong></td><td>When did you trade short-term team pain for long-term customer value?</td></tr></tbody></table>
+<p>Section 7 · Stage 3</p>
+<h2>Sourcing Strategy</h2>
+<p>A healthy channel mix. No single channel should exceed 40% — concentration creates fragility.</p>
+<p>35%</p>
+<p>Employee referrals</p>
+<p>25%</p>
+<p>Active sourcing</p>
+<p>20%</p>
+<p>Inbound</p>
+<p>20%</p>
+<p>Partners, campus, boomerang</p>
+<h3>7.1 Channel playbook</h3>
+<table><thead><tr><th>Channel</th><th>Best for</th><th>Cost</th><th>Lead time</th><th>Owner</th></tr></thead><tbody><tr><td>Employee referrals</td><td>All levels, culture multiplier</td><td>₹25k–₹1L bonus</td><td>2–4 wks</td><td>HR + TA</td></tr><tr><td>LinkedIn Recruiter</td><td>Mid-senior, niche skills</td><td>Seat + InMail</td><td>3–6 wks</td><td>TA Recruiter</td></tr><tr><td>Naukri / Hirist</td><td>Bulk L2–L4</td><td>Per-posting</td><td>2–3 wks</td><td>TA Recruiter</td></tr><tr><td>Careers page + SEO</td><td>Inbound brand pull</td><td>Always-on</td><td>Variable</td><td>TA + Mktg</td></tr><tr><td>Specialist agencies</td><td>Urgent, senior, confidential</td><td>8–12% CTC</td><td>3–5 wks</td><td>TA Lead</td></tr><tr><td>Campus (tier 1+2)</td><td>L1–L2 entry-level</td><td>Placement + bonus</td><td>Annual</td><td>TA + Academy</td></tr><tr><td>Boomerang program</td><td>Rehires (within 24 mo)</td><td>Low</td><td>1–3 wks</td><td>HRBP</td></tr><tr><td>Tech communities</td><td>Niche eng communities</td><td>Sponsorship</td><td>Long lead</td><td>Eng + TA</td></tr></tbody></table>
+<h3>7.2 Referral program — the flagship channel</h3>
+<ul><li>₹25k (L2–L3), ₹50k (L4–L5), ₹1L (L6+) — paid 50% at join, 50% at 6-month confirmation</li><li>Referrer gets automated updates at every stage</li><li>Quarterly referral campaigns with bonus uplifts for priority roles</li><li>Referral fast-track: guaranteed recruiter screen within 3 business days</li></ul>
+<h3>7.3 Diversity sourcing — explicit, not optional</h3>
+<ul><li>Every shortlist of 5+ must include at least 2 candidates from under-represented groups</li><li>Panel must include at least one interviewer from a different gender/background than the HM</li><li>JDs pass an unbiased-language checker before posting</li><li>Partner with 2 diversity-focused platforms per domain</li></ul>
+<p>Section 8 · Stage 4</p>
+<h2>Screening Funnel</h2>
+<p>Two filters before the panel gets involved. Fast, decisive, documented.</p>
+<p>1</p>
+<h4>Résumé / profile review</h4>
+<p>TA recruiter reviews against must-have capabilities and disqualifiers. Yes / No / Maybe within 24 hrs of receipt.</p>
+<p>24–72 hrs</p>
+<p>2</p>
+<h4>Recruiter screen (30 min)</h4>
+<p>Motivations, comp expectations, notice, location/visa, culture signals. Role fit + interview flow briefing.</p>
+<p>within 5 days</p>
+<p>3</p>
+<h4>Hiring manager screen (45 min)</h4>
+<p>Depth on recent work, technical context, team fit, career motivations. Go / no-go to full panel.</p>
+<p>within 5 days of recruiter screen</p>
+<h3>8.1 Screen exit criteria</h3>
+<table><thead><tr><th>Gate</th><th>Pass criteria</th><th>Decider</th></tr></thead><tbody><tr><td>Résumé review</td><td>Meets all must-haves · no disqualifiers</td><td>TA Recruiter</td></tr><tr><td>Recruiter screen</td><td>Comp within 15% of band · no notice/visa blockers · baseline capability</td><td>TA Recruiter</td></tr><tr><td>HM screen</td><td>Demonstrates technical credibility + role fit signal; panel-worthy. <strong>Delivery / engineering roles at L3+:</strong> demonstrates AI fluency at level (hands-on use of Copilot, Azure OpenAI, or equivalent in recent work — not theoretical). <strong>Designation-bearing roles at L3+:</strong> demonstrates Microsoft Solution Partner Skills attainment (verified Microsoft Learn / Credly profile + cert pool aligned to designation served).</td><td>Hiring Manager</td></tr></tbody></table>
+<p><strong>Footnote — designation-bearing scope:</strong> Microsoft Solution Partner Skills screening applies to designation-bearing roles at <strong>L3 and above</strong> in the 3 practices (Modern Work, Business Apps, Data &amp; AI, Digital &amp; App Innovation) and the Head of Managed Services &amp; CSP team (CSP / managed services). Sales, finance, HR, admin, and Head of Architecture &amp; Standards function (Solution Architects, Chief Architect, AI Tooling/Standards) screens are on this dimension — though Head of Architecture &amp; Standards function L3+ hires are screened against the AI Fluency dimension. See Hiring Framework §6.1 for the Microsoft Solution Partner Skills competency dimension definition, and §9.2 below for round mapping.</p>
+<p><strong>Why L3+ scope:</strong> L1–L2 entry hires (graduates, interns) get Microsoft Skills through Enablement curriculum + cert pursuit programme; cert pursuit expected within first 12 months. Holding entry-level candidates to Microsoft Solution Partner Skills attainment at hire would distort the talent pool and conflate hiring with developmental responsibility (which sits with Head of Academy L6 under HR per master §3.4).</p>
+<p><strong>Optional HM probe (recommended for designation-bearing roles):</strong> _"Walk me through your most recent Microsoft technical certification, and what you actually built with the underlying technology in the last 6 months."_ The load-bearing question for designation-bearing roles — tests for actual cert-with-applied-experience, not paper certs.</p>
+<p>Section 9 · Stage 5</p>
+<h2>Interview Architecture</h2>
+<p>Structured, calibrated, evidence-based. Every interview tests a defined competency with a defined rubric.</p>
+<h3>9.1 Standard loop — L2 to L5</h3>
+<table><thead><tr><th>Round</th><th>Duration</th><th>Interviewer</th><th>Focus</th></tr></thead><tbody><tr><td>Technical / craft</td><td>60–90 min</td><td>Senior IC + peer</td><td>Live coding, system design, architecture, portfolio</td></tr><tr><td>Work sample / case</td><td>60–90 min</td><td>HM + peer</td><td>Real-world problem, scoped 1–2 hrs, reviewed live</td></tr><tr><td>Cross-functional</td><td>45 min</td><td>Partner team</td><td>Collaboration signals across functions</td></tr><tr><td>Values / culture-add</td><td>45 min</td><td>People team / senior</td><td>Values demonstration, not agreement</td></tr><tr><td>Executive (L5+)</td><td>30–45 min</td><td>BU Head / CXO</td><td>Strategic alignment, leadership signal</td></tr></tbody></table>
+<h3>9.2 Competency-to-round mapping</h3>
+<table><thead><tr><th>Competency</th><th>Primary round</th><th>Secondary</th></tr></thead><tbody><tr><td>Craft / technical depth</td><td>Technical</td><td>Work sample</td></tr><tr><td>Problem solving</td><td>Work sample</td><td>Technical</td></tr><tr><td>Communication</td><td>All rounds</td><td>—</td></tr><tr><td>Ownership / drive (P)</td><td>Hiring Manager</td><td>Values</td></tr><tr><td>Process / detail (S)</td><td>Work sample</td><td>Cross-functional</td></tr><tr><td>Innovation / ambiguity (I)</td><td>Case / work sample</td><td>Executive</td></tr><tr><td>Collaboration (U)</td><td>Cross-functional</td><td>Values</td></tr><tr><td>Values alignment</td><td>Values</td><td>Cross-functional</td></tr><tr><td>AI Fluency</td><td>Technical</td><td>Work sample</td></tr><tr><td><strong>Microsoft Solution Partner Skills</strong></td><td><strong>Technical</strong></td><td><strong>Cert validation</strong></td></tr></tbody></table>
+<p>Microsoft Solution Partner Skills dimension definition lives in Hiring Framework §6.1 and Promotion Framework §4.2 cert ladder language — three artefacts, one definition. Tested in Technical round (primary, candidate demonstrates Microsoft technology depth in problem-solving) and Cert Validation round (secondary, recruiter verifies Microsoft Learn / Credly profile + active cert pool against per-designation Skills attainment thresholds).</p>
+<h3>9.3 Seat-specific interview architectures — L7 / L6 named seats</h3>
+<p>For named L7 / L6 seats with elevated profile complexity, the standard interview architecture is documented here. Detailed JDs (where available) override; this is the recruitment process default that ties hiring rounds to seat needs.</p>
+<h4>Head of Architecture &amp; Standards L6 — 5-stage architecture</h4>
+<table><thead><tr><th>Stage</th><th>Format</th><th>Duration</th><th>Interviewer(s)</th><th>Round purpose</th></tr></thead><tbody><tr><td>1\. Initial screen</td><td>TA Recruiter conversation</td><td>45 min</td><td>Recruiter + Head of P&amp;C</td><td>Track record + interest + comp expectations</td></tr><tr><td>2\. Technical deep-dive</td><td>Live problem-solving</td><td>90 min</td><td>Head of A&amp;S + Chief Architect</td><td>Technical depth across architecture, AI tooling, Azure platform</td></tr><tr><td>3\. CEO conversation</td><td>1:1 conversation</td><td>60 min</td><td>CEO</td><td>Strategic direction; D1.2.1 boundary discipline; platform thesis perspective</td></tr><tr><td>4\. L7 panel + cross-pillar fit</td><td>Panel</td><td>90 min</td><td>Head of Project Services Delivery + Head of S&amp;G + Head of PMO</td><td>Cross-pillar working; Head of Architecture &amp; Standards/Head of Project Services Delivery boundary; partnership shape</td></tr><tr><td>5\. Customer-facing exercise</td><td>Live exercise</td><td>90 min</td><td>CEO + L7 panel + 1 customer reference</td><td>Live architecture review of a real customer engagement (anonymised); presents recommendations</td></tr></tbody></table>
+<p>Total candidate time: ~8-10 hours over 4-6 weeks. References: 3 minimum (1 prior CEO/board reference; 1 peer/L7; 1 direct report).</p>
+<h4>Head of Project Services Delivery L7 — 5-stage architecture</h4>
+<table><thead><tr><th>Stage</th><th>Format</th><th>Duration</th><th>Interviewer(s)</th><th>Round purpose</th></tr></thead><tbody><tr><td>1\. Initial screen</td><td>TA Recruiter conversation</td><td>45 min</td><td>Recruiter + Head of P&amp;C</td><td>Track record + recurring revenue + multi-practice operations experience</td></tr><tr><td>2\. Operations deep-dive</td><td>Live problem-solving</td><td>90 min</td><td>Head of Delivery Operations + 2 Practice Heads</td><td>Cross-practice resource flow; pillar P&amp;L; recurring revenue motion</td></tr><tr><td>3\. CEO conversation</td><td>1:1 conversation</td><td>60 min</td><td>CEO</td><td>Strategic direction; Head of Architecture &amp; Standards/Head of Project Services Delivery boundary discipline; pillar accountability</td></tr><tr><td>4\. L7 panel + cross-pillar fit</td><td>Panel</td><td>90 min</td><td>Head of Architecture &amp; Standards + Head of S&amp;G + Head of PMO</td><td>Cross-pillar working; partnership shape with Head of Architecture &amp; Standards L6</td></tr><tr><td>5\. Operational case study</td><td>Live exercise</td><td>90 min</td><td>CEO + Head of Project Services Delivery's direct reports</td><td>Live cross-practice resource arbitration; recurring revenue trajectory analysis</td></tr></tbody></table>
+<p>Total candidate time: ~8-10 hours over 4-6 weeks.</p>
+<h4>Head of Managed Services &amp; CSP L6 — 4-stage architecture</h4>
+<table><thead><tr><th>Stage</th><th>Format</th><th>Duration</th><th>Interviewer(s)</th><th>Round purpose</th></tr></thead><tbody><tr><td>1\. Initial screen</td><td>TA Recruiter conversation</td><td>45 min</td><td>Recruiter + Head of P&amp;C</td><td>Track record + recurring revenue motion experience + comp expectations</td></tr><tr><td>2\. Operational deep-dive</td><td>Live problem-solving</td><td>90 min</td><td>CSP Team Lead + 1 senior Customer Success Manager</td><td>CSP operations: Direct vs Indirect; SLA discipline; MCA; billing</td></tr><tr><td>3\. Customer relationship case study</td><td>Live exercise</td><td>60 min</td><td>Practice Head — MW&amp;BA + 1 customer reference</td><td>Live walkthrough of complex renewal + customer escalation scenario</td></tr><tr><td>4\. CEO + Head of Project Services Delivery conversation</td><td>Panel</td><td>60 min</td><td>CEO + Head of Project Services Delivery</td><td>Strategic direction; cross-pillar working with PH-MW&amp;BA; D1.2.6 charter understanding</td></tr></tbody></table>
+<p>Total candidate time: ~5-7 hours over 3-4 weeks. References: 3 minimum (1 prior manager; 1 customer; 1 direct report).</p>
+<h4>Practice Head L6 — 4-stage architecture (standard L6)</h4>
+<table><thead><tr><th>Stage</th><th>Format</th><th>Duration</th><th>Interviewer(s)</th><th>Round purpose</th></tr></thead><tbody><tr><td>1\. Initial screen</td><td>TA Recruiter conversation</td><td>45 min</td><td>Recruiter + Head of P&amp;C</td><td>Track record + practice-relevant experience</td></tr><tr><td>2\. Practice technical deep-dive</td><td>Live problem-solving</td><td>90 min</td><td>2 senior practice ICs + Head of A&amp;S or Head of Architecture &amp; Standards</td><td>Technical depth in practice's Microsoft Solution Partner designation domain</td></tr><tr><td>3\. CEO + Head of Project Services Delivery conversation</td><td>Panel</td><td>60 min</td><td>CEO + Head of Project Services Delivery</td><td>Strategic direction; practice positioning; cross-practice partnership</td></tr><tr><td>4\. Cross-practice peer</td><td>1:1 panel</td><td>60 min</td><td>1-2 other Practice Heads</td><td>Cross-practice resource flow; practice silo prevention</td></tr></tbody></table>
+<p>Total candidate time: ~5-6 hours over 3-4 weeks.</p>
+<h4>L5 Practice Lead in combined Modern Work &amp; Business Apps Practice — 3-stage architecture</h4>
+<table><thead><tr><th>Stage</th><th>Format</th><th>Duration</th><th>Interviewer(s)</th><th>Round purpose</th></tr></thead><tbody><tr><td>1\. Designation technical screen</td><td>Live problem-solving</td><td>90 min</td><td>2 senior practice ICs (matching designation: Modern Work OR Business Apps)</td><td>Designation-specific Microsoft Solution Partner Skills + Customer Adds operational understanding</td></tr><tr><td>2\. Practice Head + Head of P&amp;C</td><td>Panel</td><td>60 min</td><td>Practice Head — MW&amp;BA + Head of P&amp;C</td><td>Practice fit; designation accountability; coordination with peer L5</td></tr><tr><td>3\. Cross-practice peer</td><td>1:1</td><td>30 min</td><td>Other L5 Practice Lead in combined practice (peer designation)</td><td>Cross-designation flow within combined practice; coordination disciplines</td></tr></tbody></table>
+<p>Total candidate time: ~3-4 hours over 2-3 weeks.</p>
+<h4>Head of IP L6 — 4-stage architecture</h4>
+<p>Standard L6 with product-specific adaptation. Initial screen → product deep-dive (with existing Product Manager + Product Engineering Lead) → CEO + Head of Project Services Delivery → product team peer. Total ~5-6 hours.</p>
+<h4>L5 / L6 Solution Architect (Head of Architecture &amp; Standards function) — 3-stage architecture</h4>
+<p>Technical screen → architecture review of real customer engagement → Head of Architecture &amp; Standards + Practice Head. Total ~3-4 hours.</p>
+<h3>9.4 Rating scale — 1 to 4</h3>
+<table><thead><tr><th>Rating</th><th>Meaning</th><th>Action</th></tr></thead><tbody><tr><td>1</td><td>Strong No — significant gap or red flag</td><td>Block hire</td></tr><tr><td>2</td><td>No — below bar for this level</td><td>Block unless offset by 4s</td></tr><tr><td>3</td><td>Yes — meets bar for this level</td><td>Hire</td></tr><tr><td>4</td><td>Strong Yes — exceeds bar, "raises the bar"</td><td>Hire + fast-track</td></tr></tbody></table>
+<p>We hire only when <strong>no Strong No</strong> exists and the panel average is ≥ 3.0.</p>
+<h3>9.5 Interviewer training &amp; calibration</h3>
+<ul><li>New interviewers: 2 shadow sessions + 1 reverse-shadow before leading alone</li><li>Scorecards submitted within 4 hours of interview (same-day target)</li><li>Quarterly calibration: random sample of 3 scorecards per interviewer reviewed</li><li>Interviewers with poor rating-to-outcome correlation are re-trained or removed</li></ul>
+<p>Section 10 · Stage 6 · Sisney Framework</p>
+<h2>Decision: The Draft Board</h2>
+<p>The hiring decision is not made in each individual interview — it's made at the Draft Board debrief, where all signals are integrated into a single ranked decision.</p>
+<p><strong>Sisney's insight:</strong> Treat hiring like a professional sports draft. You're not "evaluating candidates" in isolation — you're _drafting players for specific positions_ against a defined profile. Rank them on a visible board. Pick #1. Keep #2 warm.</p>
+<h3>10.1 Debrief protocol</h3>
+<p>1</p>
+<h4>Scorecards submitted independently</h4>
+<p>All interviewers submit within 4 hrs. No cross-talk before submission — kills calibration.</p>
+<p>same day</p>
+<p>2</p>
+<h4>Panel debrief, TA facilitated</h4>
+<p>Each interviewer shares rating + 2–3 evidence points. HM holds decision; panel votes with evidence.</p>
+<p>48 hrs</p>
+<p>3</p>
+<h4>Rank on the Draft Board</h4>
+<p>1st, 2nd, 3rd, Pass. Based on profile fit distance + capability + values. No ties.</p>
+<p>same debrief</p>
+<p>4</p>
+<h4>Reference checks on #1</h4>
+<p>2 professional references; 3 for L5+. Structured, 30+ min each. See Section 11.</p>
+<p>3–5 days</p>
+<p>5</p>
+<h4>Draft #1 — move to offer</h4>
+<p>Verbal within 24 hrs of reference close. Written in 48 hrs. #2 kept warm 30 days.</p>
+<p>48 hrs</p>
+<p>VP ENGINEERING · TARGET PROFILE P4 · S4 · I4 · U4 Skills &amp; Style Fit (capability + PSIU match) high on left · developing on right Cultural Fit &amp; Fair Cost (values + comp) strong at top · weak at bottom #1 Team Leaders high skill · strong culture · fair cost #2 Team Players developing skill · shared values #3 Specialists high skill · weak values or expensive #4 Waivers low skill · weak culture — PASS target A #1 — MAKE OFFER P4 S4 I3 U4 · fit 1.0 D #2 — KEEP WARM 30d P5 S3 I4 U3 · fit 2.0 C #3 — OTHER SEAT P3 S5 I2 U4 · fit 3.0 B PASS — integrity DQ P5 S2 I5 U2 · fit 5.0</p>
+<p>Sample Draft Board — four real candidates plotted on Sisney's 2×2. Quadrant position → rank; distance to target within the quadrant → tie-break.</p>
+<h3>10.2 Sample Draft Board — VP Engineering</h3>
+<p>Target profile: P4S4I4U4</p>
+<table><thead><tr><th>Rank</th><th>Cand.</th><th>P</th><th>S</th><th>I</th><th>U</th><th>Fit dist</th><th>Capability</th><th>Values</th><th>Notes</th></tr></thead><tbody><tr><td>#1</td><td><strong>A</strong></td><td>4</td><td>4</td><td>3</td><td>4</td><td>1.0</td><td>Strong</td><td>Strong</td><td>Closest to target; ran 70-eng org</td></tr><tr><td>#2</td><td>D</td><td>5</td><td>3</td><td>4</td><td>3</td><td>2.0</td><td>Strong</td><td>OK</td><td>More Producer than needed; backup</td></tr><tr><td>#3</td><td>C</td><td>3</td><td>5</td><td>2</td><td>4</td><td>3.0</td><td>OK</td><td>Strong</td><td>Strong S+U; low I concerning</td></tr><tr><td>Pass</td><td>B</td><td>5</td><td>2</td><td>5</td><td>2</td><td>5.0</td><td>Strong</td><td>Weak</td><td>Never managed managers (DQ)</td></tr></tbody></table>
+<p><strong>Fit distance</strong> = sum of absolute differences between candidate P/S/I/U and target. Lower is closer. Combined with capability, values, references.</p>
+<p>Section 11</p>
+<h2>Reference Checks — Done Right</h2>
+<p>Sisney calls deep reference-checking "the hiring gold nobody mines". Most companies rubber-stamp. We mine.</p>
+<p><strong>Rule:</strong> If a candidate can't produce references who match their story, that _is_ the signal. A reluctant reference is usually a bad reference.</p>
+<h3>11.1 Reference rules</h3>
+<ul><li>Minimum 2 professional references for L2–L4; 3 for L5+</li><li>Must include a direct manager from the last 2 employers (not skip-level, not peer)</li><li>We source at least one reference ourselves via LinkedIn mutuals</li><li>Reference calls are 30–45 minutes, structured, scheduled — not "quick chats"</li><li>The hiring manager does at least one reference call personally for L4+</li></ul>
+<h3>11.2 Standard question set</h3>
+<table><thead><tr><th>Focus</th><th>Question</th></tr></thead><tbody><tr><td>Context</td><td>In what capacity did you work with [Candidate], and for how long?</td></tr><tr><td>Strengths</td><td>What are 2–3 things they're genuinely excellent at? Give a specific example.</td></tr><tr><td>Growth areas</td><td>What did they need to work on? How did they respond to feedback?</td></tr><tr><td>Ranking</td><td>Where did they rank among peers — top 10%, 25%, middle, bottom? Why?</td></tr><tr><td>Re-hire</td><td>Would you hire them again today? For what kind of role?</td></tr><tr><td>Integrity</td><td>Anything about their integrity, judgment, or character we should know?</td></tr><tr><td>Role fit</td><td>We're hiring them to own [results]. Do you believe they can? Why / why not?</td></tr><tr><td>Silence test</td><td>Is there anything I should have asked that I didn't?</td></tr></tbody></table>
+<h3>11.3 Red flags from references</h3>
+<ul><li>"I'd rather not comment on that" — investigate</li><li>Generic praise with no specific examples — usually polite decline</li><li>Ranking high (top 5%) but no matching evidence of fast promotion or scope growth</li><li>Reference sounds rehearsed or mirrors the résumé verbatim</li><li>Integrity question met with long pause</li></ul>
+<p>Section 12 · Stage 7</p>
+<h2>Offer, Approval &amp; Close</h2>
+<p>Offer velocity wins or loses top candidates. Within 48 hours of debrief, #1 should have a written offer.</p>
+<h3>12.1 Offer approval matrix</h3>
+<table><thead><tr><th>Level</th><th>Within band</th><th>Up to 10% above</th><th>10%+ above</th></tr></thead><tbody><tr><td>L1–L3</td><td>HM + TA Lead</td><td>HRBP + BU Head</td><td>Head of P&amp;C</td></tr><tr><td>L4</td><td>BU Head + HRBP</td><td>Head of P&amp;C</td><td>Head of P&amp;C + CFO</td></tr><tr><td>L5</td><td>BU Head + Head of P&amp;C</td><td>Head of P&amp;C + CFO</td><td>CEO</td></tr><tr><td>L6</td><td>Head of P&amp;C + CFO</td><td>CEO</td><td>CEO + Comp Committee</td></tr><tr><td>L7</td><td>CEO</td><td>CEO + Comp Committee</td><td>Owner (CEO)</td></tr></tbody></table>
+<h3>12.2 Offer construction</h3>
+<ul><li>Base, variable, joining bonus, ESOPs (L4+), retention bonus (if any)</li><li>Benefits summary (insurance, leave, hybrid policy, L&amp;D budget)</li><li>Notice, probation, non-compete / non-solicit clauses</li><li>Start date (mutually agreed), reporting manager, location, work model</li><li>Offer validity: 5 business days from issue</li></ul>
+<h3>12.3 Close-the-candidate playbook</h3>
+<ul><li>Verbal offer by Hiring Manager (not TA) — same day as panel decision</li><li>Written offer in 48 hrs with all details</li><li>Close call with CEO / BU Head for L5+ candidates</li><li>Pre-acceptance: 2+ conversations about role, team, trajectory</li><li>Post-acceptance: welcome call within 48 hrs; counter-offer defense through notice period</li></ul>
+<h3>12.4 Background verification (BGV)</h3>
+<table><thead><tr><th>Check</th><th>All hires</th><th>L5+ / Finance / Security</th></tr></thead><tbody><tr><td>Employment history (2 employers)</td><td>✓</td><td>✓ (3 employers + gaps)</td></tr><tr><td>Education verification</td><td>✓</td><td>✓</td></tr><tr><td>Criminal record check</td><td>✓</td><td>✓</td></tr><tr><td>Credit check</td><td>—</td><td>✓ (finance roles)</td></tr><tr><td>Professional reference</td><td>✓ (2 min)</td><td>✓ (3 min)</td></tr><tr><td>Social media / public profile</td><td>—</td><td>✓</td></tr></tbody></table>
+<p><strong>BGV runs in parallel with pre-boarding</strong>, not before. We don't delay Day 1 unless a red flag surfaces. Target: BGV closed within 10 business days of joining.</p>
+<p>Section 13 · Stage 8</p>
+<h2>Pre-Boarding Handoff</h2>
+<p>Recruitment doesn't end at offer acceptance — it ends at Day 30 when the hire is on the team. TA hands off cleanly.</p>
+<h4>TA owns until Day 1</h4>
+<ul><li>Weekly check-ins during notice period</li><li>Documents collection, BGV start</li><li>Counter-offer defense</li><li>Buddy assignment</li><li>Day-1 logistics confirmed</li></ul>
+<h4>HRBP + HM own from Day 1</h4>
+<ul><li>Day 1 orientation</li><li>30/60/90 ramp plan execution</li><li>Weekly 1:1s for first 90 days</li><li>30, 60, 90-day formal reviews</li><li>6-month confirmation</li></ul>
+<p><strong>Full detail in the _Hiring &amp; Onboarding Framework_</strong> — this process document handles the recruitment side; onboarding takes over on Day 1.</p>
+<p>Section 14</p>
+<h2>Metrics &amp; Governance</h2>
+<p>What we measure, who owns it, where it's reviewed.</p>
+<table><thead><tr><th>Metric</th><th>Target</th><th>Owner</th><th>Review</th></tr></thead><tbody><tr><td>Time-to-hire (req open → accepted)</td><td>≤ 35 days (L2–L5) · ≤ 60 (L6–L7)</td><td>TA Lead</td><td>Weekly</td></tr><tr><td>Offer acceptance rate</td><td>≥ 85%</td><td>TA Lead</td><td>Weekly</td></tr><tr><td>Pipeline-to-hire ratio</td><td>~ 25:1 (active)</td><td>TA Recruiter</td><td>Per req</td></tr><tr><td>Referral share of hires</td><td>≥ 35%</td><td>TA Lead</td><td>Monthly</td></tr><tr><td>Diversity in shortlist</td><td>≥ 2/5 from URGs</td><td>HM + TA</td><td>Per req</td></tr><tr><td>Offer-to-join drop-off</td><td>&lt; 5%</td><td>TA Lead</td><td>Monthly</td></tr><tr><td>Candidate NPS</td><td>≥ 50</td><td>TA Lead</td><td>Quarterly</td></tr><tr><td>Hiring Manager NPS for TA</td><td>≥ 60</td><td>Head of P&amp;C</td><td>Quarterly</td></tr><tr><td>Quality of Hire (90-day meets+)</td><td>≥ 85%</td><td>HRBP</td><td>Per cohort</td></tr><tr><td>6-month confirmation rate</td><td>≥ 90%</td><td>HRBP</td><td>Per cohort</td></tr><tr><td>First-year attrition (new hires)</td><td>&lt; 15%</td><td>Head of P&amp;C</td><td>Quarterly</td></tr><tr><td>Cost per hire</td><td>Track &amp; benchmark</td><td>TA Lead + Finance</td><td>Quarterly</td></tr><tr><td>AI Fluency rating at HM screen (firm-wide aggregate)</td><td>Trending toward target</td><td>TA Lead</td><td>Quarterly</td></tr><tr><td>Microsoft Solution Partner Skills attainment at HM screen (per practice)</td><td>Per-designation Skills threshold</td><td>TA Lead + Practice Heads</td><td>Quarterly</td></tr></tbody></table>
+<h3>14.1 Governance cadence</h3>
+<ul><li><strong>Weekly:</strong> TA Lead reviews open reqs, funnel, aging; escalates stuck reqs</li><li><strong>Monthly:</strong> Head of P&amp;C + TA Lead review metrics; practice-level diagnostics</li><li><strong>Quarterly:</strong> Head of P&amp;C + CFO + CEO review; workforce re-baselining</li><li><strong>Annually:</strong> Full recruitment process audit + vendor / stack review</li></ul>
+<h3>14.2 Dashboard Consulted parties (per RACI)</h3>
+<ul><li><strong>Head of Architecture &amp; Standards</strong> — Consulted on engineering / architecture / AI tooling metrics dashboards (per RACI §8.3)</li><li><strong>Head of Project Services Delivery</strong> — Consulted on services pillar metrics dashboards (per RACI §8.7)</li><li><strong>Head of Managed Services &amp; CSP</strong> — Consulted on CSP / managed services / customer success metrics (per RACI §8.7c)</li><li><strong>Head of Sales &amp; Growth</strong> — Consulted on sales-pipeline-feeding-hiring metrics</li></ul>
+<h3>14.3 Upstream metric flows</h3>
+<ul><li><strong>AI Fluency rating at HM screen</strong> feeds upstream signal for KRA/KPI §5 firm-wide AI-fluency promotion-pipeline depth (CEO scorecard).</li><li><strong>Microsoft Solution Partner Skills attainment rating at HM screen</strong> feeds upstream signal for KRA/KPI §5 per-practice Microsoft Skills attainment KPIs (rubric rating starts at hiring; flows through to promotion calibration; metrics measure the population for designation maintenance).</li></ul>
+<p>Section 15 · Sisney Framework</p>
+<h2>The Funnel Is Dead — Hiring in the Age of AI</h2>
+<p>From Sisney's Nov 2025 essay. In an AI-saturated world, polish is cheap — proof is priceless. We invert the funnel and test truth inside real work.</p>
+<p><strong>Sisney's thesis:</strong> AI destroyed résumé signals — every résumé, headshot, and portfolio now looks immaculate. The old funnel doesn't filter; it _floods_. The value frontier has shifted from _doing_ to _orchestrating_ — so we hire people to design and direct systems, not perform tasks. Verify truth sooner, closer to the real work.</p>
+<p><strong>Two structural shifts, identical pattern:</strong> The Sisney framework treats AI fluency as a structural shift in the candidate pool — operationalised through (a) Hiring Framework §6.1 AI Fluency competency dimension, (b) Recruitment §8.1 / §9.2 screening + round mapping, (c) Promotion Framework §4.2 rubric, (d) KRA/KPI §5 firm-wide AI-fluency promotion-pipeline depth. The same pattern is applied to <strong>Microsoft Solution Partner Skills attainment</strong> — a structural shift specific to Microsoft partner economics in the Solution Partner designation era. Operationalised through (a) Hiring Framework §6.1 8th competency card, (b) Recruitment §8.1 / §9.2, (c) Promotion Framework §4.2 cert ladder, (d) KRA/KPI §5 per-practice Microsoft Skills attainment KPIs + designation status KPIs. <strong>Two dimensions, identical pattern.</strong></p>
+<p>OLD · Funnel (broken by AI) Résumés · AI-polished Screens · generic scripts Take-homes · AI-assisted Interviews · rehearsed Hire floods, doesn't filter NEW · Sieve (Show Me Test first) 1 Trusted sources · Known Universe of Trust 2 Show Me Test — real work, live, up-front 3 Paid trial / consulting start 4 Behavioural panel — calibrated rubrics 5 Deep references — structured, ranked 6 Hire — with verified credentials &amp; BGV reality up front, polish doesn't pass</p>
+<p>The old funnel filtered on polish. AI zero'd the cost of polish — so we filter on observed work instead.</p>
+<h3>15.1 Why the funnel collapsed</h3>
+<table><thead><tr><th>Old signal</th><th>Why it used to work</th><th>Why it's dead now</th></tr></thead><tbody><tr><td>Clean résumé</td><td>Signalled competence</td><td>AI produces flawless résumés in seconds</td></tr><tr><td>Good grammar</td><td>Signalled thoughtfulness</td><td>LLMs polish any draft to publishable prose</td></tr><tr><td>Polished cover letter</td><td>Signalled interest in the role</td><td>Generated mission-aligned in 3 seconds</td></tr><tr><td>Take-home test</td><td>Signalled capability</td><td>AI-completed, unverifiable, theatre</td></tr></tbody></table>
+<p>Cost of faking competence → zero. Cost of verifying authenticity → exploded. We stop trying to win this arms race upstream and <strong>move verification downstream — after we've observed capability in action.</strong></p>
+<h3>15.2 Make work the filter — the "Show Me Test"</h3>
+<p><strong>Sisney's move:</strong> the Show Me Test used to come _after_ a qualified candidate was identified. Now it belongs _near the top_. Front-loading reality reduces the weight of paper credentials and reveals how candidates actually perform in flow.</p>
+<table><thead><tr><th>Function</th><th>Our Show Me Test (role-specific, &lt;60 min)</th></tr></thead><tbody><tr><td>Marketing / Pre-sales</td><td>"Here's our latest deck. Record a Loom walking us through what you'd change and why."</td></tr><tr><td>Sales (AE / AM)</td><td>"Our AI will roleplay the customer. Let's see how you adapt in real time on a discovery call."</td></tr><tr><td>Engineering (BizApps, Data&amp;AI, Digital)</td><td>"Here's the spec. Use your preferred coding agent to ship a version in under 5 minutes. Narrate your thinking."</td></tr><tr><td>Architects (Architecture &amp; Standards Office)</td><td>"Here's a real client constraint. Sketch the target architecture live and defend the trade-offs."</td></tr><tr><td>CSP / SRE</td><td>"Here's a sanitised production incident. Walk us through triage and remediation in 30 minutes."</td></tr><tr><td>PMO / Delivery</td><td>"A red project lands on your desk Monday. Outline the first 14 days live on this call."</td></tr><tr><td>Finance / Ops / Legal</td><td>"Here's a scenario we've actually faced. Outline risks and mitigations without slowing the business."</td></tr><tr><td>People / HR</td><td>"Two ICs are in open conflict; one is a top performer. Roleplay the conversation with the HM."</td></tr></tbody></table>
+<h3>15.3 Use AI to scale — but keep truth human</h3>
+<h4>Favour live, recorded interaction</h4>
+<p>Show thinking in motion, not polished replies. Looms, live co-working, live roleplay. Short, intense, revealing beats long and tedious.</p>
+<h4>Craft prompts that reveal depth</h4>
+<p>Design the Show Me Test so template fluency fails. We want judgment and taste, not AI-generated boilerplate.</p>
+<h4>Apply the same method to human &amp; AI agents</h4>
+<p>As roles become agentic, the same test logic applies whether the candidate is a human hire or an AI agent we're evaluating for production use.</p>
+<h4>Verify credentials later, not sooner</h4>
+<p>BGV, degree verification, and employment history are confirmed _after_ we've seen capability in action — not before.</p>
+<h3>15.4 What we look for in interviews (post Show Me)</h3>
+<ul><li><strong>Narrative continuity:</strong> Does their story hold across time and context, across rounds and references?</li><li><strong>Contextual recall:</strong> Can they describe real constraints and trade-offs they made — with specifics?</li><li><strong>Work style:</strong> How do they think, communicate, and handle ambiguity in the live session?</li><li><strong>Values in motion:</strong> What inner drivers or principles show up in the choices they describe?</li></ul>
+<h3>15.5 Date before you marry</h3>
+<p><strong>Sisney's antidote to AI polish:</strong> observed behaviour over time. Short paid trials, consulting starts, and part-time collaborations reveal truth faster than ten interviews. AI can fake artifacts. It can't fake impact inside your system.</p>
+<h3>15.6 New roles for the agentic age</h3>
+<table><thead><tr><th>Role type</th><th>What they do</th><th>Where this lands in our org</th></tr></thead><tbody><tr><td><strong>Strategic Coordinators</strong></td><td>Translate intent into agent workflows</td><td>Sr Delivery Managers, Sr PMs, Practice Leads</td></tr><tr><td><strong>Domain Leads</strong></td><td>Pair deep craft skill with AI leverage</td><td>Sr Architects, Data/AI IP leads, Security leads</td></tr><tr><td><strong>System Integrators</strong></td><td>Connect tools, data flows, QA loops</td><td>Platform &amp; CSP engineers, SRE</td></tr><tr><td><strong>Human Interfaces</strong></td><td>High-context communication bridging nuance and trust</td><td>Account Management, CSM, Client Partners</td></tr></tbody></table>
+<h3>15.7 Five moves to operationalise (Sisney)</h3>
+<table><thead><tr><th>#</th><th>Move</th><th>What it means in our process</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Tighten the top</strong></td><td>Source only from verified or referred networks — alumni, community, trusted partners</td></tr><tr><td><strong>2</strong></td><td><strong>Front-load reality</strong></td><td>Start with a Show Me Test, not a résumé screen</td></tr><tr><td><strong>3</strong></td><td><strong>Verify downstream</strong></td><td>Validate credentials, BGV, references only after observed performance</td></tr><tr><td><strong>4</strong></td><td><strong>Trial before hire</strong></td><td>Run short paid engagements or consulting starts where the role permits</td></tr><tr><td><strong>5</strong></td><td><strong>Curate ecosystem</strong></td><td>Build a living network of trusted humans and agents; treat it as infrastructure</td></tr></tbody></table>
+<h3>15.8 Known Universe of Trust — our sourcing posture</h3>
+<ul><li><strong>Referrals 2.0:</strong> alumni, ex-contractors, proven delivery partners — highest-signal source</li><li><strong>Community sourcing:</strong> niche Slack, GitHub, MVP communities, trade associations where actual builders gather</li><li><strong>Alumni programme:</strong> active re-engagement of boomerangs within 24 months (see §7)</li><li><strong>AI for transactions, trust from experience:</strong> AI handles sourcing reach and scheduling; we own the trust judgment</li></ul>
+<p>Section 16 · Sisney Framework</p>
+<h2>Hire Like the NFL — The 4-Quadrant Draft Board</h2>
+<p>From Sisney's 2013 foundational article. The winningest NFL teams don't scout for talent — they scout for talent that is a _supreme fit for their system_. This is the original Draft Board framework, adapted as our classification model.</p>
+<p><strong>Sisney's core insight:</strong> "Consistently great teams don't scout and hire for talent. They scout and hire for talent that is a supreme fit for their system. They always think about building a team with a strong collective identity at a fair price instead of just collecting individual talent at any price." The Draft Board is how they do it.</p>
+<h3>16.1 The two axes of the Draft Board</h3>
+<p>Every current employee and every prospective hire lives somewhere on a 2×2 defined by:</p>
+<ul><li><strong>Y-axis — Cultural fit &amp; fair cost:</strong> shared vision and values + compensation at or below fair market rate (strong at top · weak at bottom)</li><li><strong>X-axis — Skills &amp; style fit:</strong> technical skill + P/S/I/U style match for the seat (high on left · developing on right)</li></ul>
+<p>That produces four quadrants. Every hire — and every existing person — falls into one of them.</p>
+<h3>16.2 The four quadrants</h3>
+<p>Skills &amp; Style Fit high on left · developing on right Cultural Fit &amp; Fair Cost strong at top · weak at bottom #1 Team Leaders High skill · strong culture · fair cost The stars — retain aggressively Place in key growth functions #2 Team Players Developing skill · shared values Deep bench — coach them up OK in non-growth &amp; support seats #3 Specialists High skill · weak fit or expensive Periphery only — pay cash Never place in leadership #4 Waivers Low skill · weak culture · or too costly Don't hire — fire fast if found Easiest waiver = never made</p>
+<p>The 4-Quadrant Draft Board — every teammate and every candidate sits in exactly one box.</p>
+<h4>#1 Team Leaders</h4>
+<p><strong>High skills &amp; fit · shared values · fair cost.</strong> The stars, starters, captains. They define "the way" of our organization. Reward and retain — ownership, autonomy, career paths, role-model status.</p>
+<h4>#2 Team Players</h4>
+<p><strong>Developing skills · shared values · fair cost.</strong> Not yet at Team Leader depth but share the vision and embody the culture. Coach them up — with time, the right ones become Team Leaders. Deep bench.</p>
+<h4>#3 Specialists</h4>
+<p><strong>High skills · weak culture / values fit or expensive.</strong> Mercenaries. Highly capable but don't embody the way. Use sparingly on the periphery. _Never place in a core leadership role._ Do not try to "convert" them.</p>
+<h4>#4 Waivers</h4>
+<p><strong>Low skills / fit · weak values · or too expensive.</strong> Avoid hiring. If one slipped through or a former #1/#2 has slid here, act fast — fire or trade. Easiest waiver is the one you don't make in the first place.</p>
+<h3>16.3 Stacking rules — how we use the quadrants</h3>
+<table><thead><tr><th>Quadrant</th><th>Where they go</th><th>Action</th></tr></thead><tbody><tr><td><strong>#1 Team Leaders</strong></td><td>Key growth functions, BU Heads, practice leads, revenue-owning seats</td><td>Retain aggressively; build the strong core around them</td></tr><tr><td><strong>#2 Team Players</strong></td><td>Non-growth and support roles; growth roles with a Team Leader to coach</td><td>Coach up; accept them in non-leadership roles</td></tr><tr><td><strong>#3 Specialists</strong></td><td>Periphery only — specialist ICs, short-term projects, niche expertise</td><td>Pay cash on the barrelhead; never put in leadership</td></tr><tr><td><strong>#4 Waivers</strong></td><td>Not on the team</td><td>Fire fast · don't hire in the first place</td></tr></tbody></table>
+<p><strong>Sisney's stacking rule (verbatim):</strong> _"Place #1 Team Leaders to lead your most important growth functions. You can accept #2 Team Players in non-growth or support functions. Don't allow any #3 Specialists into key leadership roles. Fire any #4 Waivers fast."_</p>
+<h3>16.4 The PSIU code — our shared hiring language</h3>
+<p>Sisney's Draft Board is paired with the <strong>PSIU code</strong> — a management shorthand that plays the same role as the Patriots' proprietary player-grading code. It answers: _"What are the desired characteristics for this role, and is there a match with this employee or job candidate?"_</p>
+<table><thead><tr><th>Letter</th><th>Force</th><th>Drives toward</th><th>Best-fit seats in our org</th></tr></thead><tbody><tr><td><strong>P</strong></td><td>Producer</td><td>RESULTS — action, short-term, effective-first</td><td>Sales AE, delivery leads, revenue-owning seats</td></tr><tr><td><strong>S</strong></td><td>Stabilizer</td><td>ORDER — process, short-term, efficiency-first</td><td>Finance, PMO, QA, CSP, InfoSec</td></tr><tr><td><strong>I</strong></td><td>Innovator</td><td>FUTURE — vision, long-term, creative-first</td><td>Strategy, Product, Architecture, Data &amp; AI</td></tr><tr><td><strong>U</strong></td><td>Unifier</td><td>PEOPLE — relationship, long-term, harmony-first</td><td>People leadership, Account mgmt, CSM, HR</td></tr></tbody></table>
+<p>_Mnemonic (Sisney): "PS. I love U." Every role gets a PSIU vector (e.g.,<strong>P4/S3/I2/U4</strong> for a senior delivery leader)._</p>
+<h3>16.5 Belichick's lesson — one language, one identity</h3>
+<p>When Bill Belichick took over the Browns, his first observation was that scouts, coaches, and admin staff weren't speaking the same language when it came to personnel. One grading scale for pros, a different one for college players, and _no organizational identity_. His mission: <strong>build one player-evaluation system for everyone</strong>. That's what the Draft Board + PSIU does for us.</p>
+<h3>16.6 How this pairs with our other tools</h3>
+<table><thead><tr><th>Tool</th><th>What it does</th><th>When used</th></tr></thead><tbody><tr><td>Draft Board (this section)</td><td>Classifies each person into #1/#2/#3/#4 based on fit + values + cost</td><td>Before hire (target type) and continuously for existing staff</td></tr><tr><td>Fit-Distance Draft Board (§10)</td><td>Ranks finalist candidates #1 / #2 / #3 / Pass by PSIU fit distance</td><td>At the panel debrief — which finalist closest to the target?</td></tr><tr><td>PSIU Style Profile (Org Design doc)</td><td>Defines the target vector for every seat in the org</td><td>Before the req is opened — see Section 6</td></tr></tbody></table>
+<p>Section 17 · Sisney Framework</p>
+<h2>Beyond Archetypes — PSIU as First Principles</h2>
+<p>Bain's six "leadership archetypes," MBTI, DISC, StrengthsFinder, Enneagram — every generation produces a new taxonomy of _types_. Sisney's argument: the labels keep changing because the underlying physics is missing.</p>
+<p><strong>The move in one line:</strong> Thermodynamics precedes archetypes. The Four Forces — Producing (P), Stabilizing (S), Innovating (I), Unifying (U) — are the underlying engine. Every archetype on every framework is a combination of those forces. Learn the engine and you stop needing new labels every five years.</p>
+<h3>17.1 The Tower of Babel problem</h3>
+<p>Every assessment vendor invents its own language — Drivers, Givers, Pioneers, Operators, Reds, Yellows, ENTJs, Achievers, Activators. Teams that use three different instruments end up with three different glossaries for the same underlying behavior. PSIU is a universal translator: it maps cleanly onto any archetype system because the archetypes are downstream of it.</p>
+<h3>17.2 Mapping Bain's six archetypes to PSIU</h3>
+<p>Bain &amp; Company's 2024 _Archetype Effect_ research identified six worker archetypes. Each one is a recognizable PSIU signature:</p>
+<table><thead><tr><th>Bain archetype</th><th>Description</th><th>PSIU signature</th></tr></thead><tbody><tr><td><strong>Givers</strong></td><td>Driven by purpose, meaning, helping others</td><td>U — Unifier-dominant</td></tr><tr><td><strong>Operators</strong></td><td>Work to live; predictability, stability, routine</td><td>SU — Stabilizer + Unifier</td></tr><tr><td><strong>Explorers</strong></td><td>Seek autonomy, variety, learning, new problems</td><td>I — Innovator-dominant</td></tr><tr><td><strong>Artisans</strong></td><td>Mastery of craft; quality, precision, deep expertise</td><td>SI — Stabilizer + Innovator</td></tr><tr><td><strong>Strivers</strong></td><td>Ambition, status, advancement, results</td><td>P — Producer-dominant</td></tr><tr><td><strong>Pioneers</strong></td><td>Build the new thing, take risk, create ventures</td><td>PI — Producer + Innovator</td></tr></tbody></table>
+<h3>17.3 What the archetype systems miss</h3>
+<p>Because Bain (and most taxonomies) stop at six to eight types, several real PSIU combinations disappear from the map. A hiring manager using only the archetype lens literally cannot _see_ these candidates:</p>
+<table><thead><tr><th>Missing style</th><th>Code</th><th>Where they show up</th></tr></thead><tbody><tr><td>Producer-Stabilizer</td><td>PS</td><td>Operational leaders who drive results through disciplined execution — ops, delivery, finance</td></tr><tr><td>Producer-Unifier</td><td>PU</td><td>Sales leaders, partner managers — closing through relationship</td></tr><tr><td>Innovator-Unifier</td><td>IU</td><td>Product managers, designers, brand &amp; culture roles — insight through people</td></tr><tr><td>Pure Stabilizer</td><td>S</td><td>Compliance, QA, SRE, controller — the invisible work that keeps companies from blowing up</td></tr></tbody></table>
+<h3>17.4 People don't have a type — they have a center of gravity</h3>
+<p>Archetypes imply a fixed identity ("I'm an Explorer"). PSIU treats each force as a range a person can operate in, with a _natural_ setting and a _stretched_ setting. A good L5 manager can hold P3, S4, I3, U4 on an ordinary week and shift to P5, S2, I4, U3 when the quarter is on fire. The hiring question isn't "what type are they?" — it's "what's their natural vector, and does it match the seat we're hiring for?"</p>
+<h3>17.5 Our policy on personality tests</h3>
+<ul><li><strong>Never as a hiring gate.</strong> We do not auto-screen, auto-reject, or auto-advance based on MBTI, DISC, Enneagram, StrengthsFinder, Hogan, or any archetype instrument.</li><li><strong>Sometimes as a coaching mirror.</strong> For L6+ hires, a post-offer Hogan or equivalent can seed the first 90-day coaching conversation. Never used for selection.</li><li><strong>Evidence beats labels.</strong> "She scored High-D on DISC" is zero signal. "She rebuilt a 40-person delivery org in 9 months" is signal.</li><li><strong>PSIU is behavioral, not psychometric.</strong> Interviewers score each force from specific stories and work samples, not from a questionnaire. If the panel can only produce a label with no behavior behind it, the rating doesn't count.</li></ul>
+<p><strong>Bottom line:</strong> When someone on the panel says "not a culture fit" and can't point to behavior, that's archetype thinking — push back. When they say "on the Friday 6pm scenario they froze; on the teammate question they named and blamed two past managers — U1 showing up in a seat that needs U4" — that's PSIU evidence. We hire on the second.</p>
+<p>Section 18 · Sisney Framework</p>
+<h2>Role Fit — Stacking Your Structure</h2>
+<p>Hiring is only half of Role Fit. The other half is how you stack the people you already have against the structure the business actually needs.</p>
+<p><strong>Sisney's principle:</strong> Design the organization around _principles_ (the work that needs doing), not around _personalities_ (the people you happen to have). When the structure is right, hiring backfills; when the structure is wrong, hiring won't save it.</p>
+<hr />
+<p>Section 19 · L0 Intern Recruitment</p>
+<h2>L0 Intern Recruitment — bi-annual cohort intake</h2>
+<blockquote><strong>Added 2026-05-28.</strong> Operationalises the L0 intern band — see Hiring &amp; Onboarding Framework §15a for the broader programme detail (intake calendar, cohort orientation, rotation plan, conversion mechanics). This section covers the recruitment funnel only.</blockquote>
+<h3>19.1 Application window per cohort</h3>
+<table><thead><tr><th>Cohort</th><th>Applications open</th><th>Applications close</th><th>Screening window</th><th>Offers out</th></tr></thead><tbody><tr><td><strong>January cohort</strong></td><td>1 September</td><td>31 October</td><td>November</td><td>December</td></tr><tr><td><strong>July cohort</strong></td><td>1 March</td><td>30 April</td><td>May</td><td>June</td></tr></tbody></table>
+<p>3-month application window per cohort. Late applications go on a wait-list and are considered if a confirmed offer-acceptor drops out before Day 1.</p>
+<h3>19.2 Application requirements</h3>
+<p>All candidates submit:</p>
+<ul><li>Resume / CV</li><li>1-page motivation note ("Why de facto infotech? Why this family track? What's a recent example of you using AI tools in your own work?")</li><li>Family-specific artefact:</li><li><strong>SWE candidates:</strong> Code sample (GitHub link OR a 200-line problem in any language); evidence of recent AI tool use in development</li><li><strong>DAA candidates:</strong> A Power BI dashboard / Tableau workbook / SQL exercise — anything they've built that shows data thinking</li><li><strong>FNC candidates:</strong> A short case write-up — e.g., a class project that touched a business process redesign or a Microsoft technology rollout</li></ul>
+<p>The motivation note's AI tool example is a hard requirement — candidates who can't point to any recent AI tool use are screened out at Stage 1. This isn't snobbery; it's calibration to the §4.2 rubric L0 cell ("Aware of sanctioned tools; daily Copilot on internship project").</p>
+<h3>19.3 Three-stage screening funnel</h3>
+<table><thead><tr><th>Stage</th><th>Format</th><th>Panel</th><th>Duration</th><th>Decision</th></tr></thead><tbody><tr><td><strong>Stage 1 — Application review</strong></td><td>Async, on candidate's submission</td><td>TA Recruiter + Practice Lead (15 min review per candidate)</td><td>—</td><td>Advance / Reject</td></tr><tr><td><strong>Stage 2 — Technical / aptitude screen</strong></td><td>Live (video)</td><td>TA Recruiter + 1 Senior IC from the family</td><td>45 min</td><td>Advance / Reject</td></tr><tr><td><strong>Stage 3 — Values + Senior IC fit</strong></td><td>Live (video or onsite)</td><td>Prospective Senior IC mentor + HRBP</td><td>30 min</td><td>Offer / Reject</td></tr></tbody></table>
+<p><strong>Total candidate effort:</strong> ~1.5–2 hours over 2 weeks. Honest about the asymmetry — at L0, time-on-candidate is a recruitment cost we minimize without sacrificing signal.</p>
+<h3>19.4 Stage 2 — Technical / aptitude screen by family</h3>
+<p><strong>SWE track:</strong></p>
+<ul><li>2–3 coding problems on a shared editor (Codility / equivalent). Difficulty: LeetCode easy + 1 medium.</li><li>1 design / architecture question: "If you were building X for 100 users, how would you start?" — looking for reasoning, not the right answer</li><li>1 AI tool use question: "Walk me through how you'd use GitHub Copilot to solve this." — assess fluency, not opinion</li></ul>
+<p><strong>DAA track:</strong></p>
+<ul><li>Data interpretation exercise (small dataset + 3 questions about what it tells you)</li><li>1 SQL exercise (joins + aggregation) OR Power BI exercise (build a simple chart from a CSV)</li><li>1 AI tool use question: "How would you use Fabric Copilot or Power BI Copilot in this work?"</li></ul>
+<p><strong>FNC track:</strong></p>
+<ul><li>Case scenario: customer has X problem; walk through how you'd approach discovery, scoping, recommendation</li><li>1 customer interaction simulation: 5-minute mock conversation with TA Recruiter playing a hesitant customer</li><li>1 AI tool use question: "How would you use Copilot for M365 to accelerate your work on this engagement?"</li></ul>
+<h3>19.5 Stage 3 — Values + Senior IC fit</h3>
+<p>30-minute conversation covering:</p>
+<ul><li><strong>Curiosity</strong> — "Tell me about something you taught yourself recently. What surprised you?"</li><li><strong>Ownership</strong> — "Describe a time you carried a project end-to-end. What broke? How did you respond?"</li><li><strong>AI tool comfort</strong> — "Show me the AI tools on your phone / laptop. What do you use them for?"</li><li><strong>Communication</strong> — "Explain a technical concept to me as if I'm a non-technical customer."</li><li><strong>Mentor fit</strong> — the prospective Senior IC mentor decides: "Could I work with this person closely for 6 months?"</li></ul>
+<p><strong>Veto power:</strong> the prospective Senior IC mentor has explicit veto power at Stage 3. Pairing matters for 6 months; the mentor's call holds. HRBP records the veto and rationale.</p>
+<h3>19.6 Offer process</h3>
+<ul><li><strong>Standard intern offer template</strong> — no negotiation. Stipend is fixed per family per Comp Policy §7.1. Mentor pairing is named in the offer letter.</li><li><strong>7-day acceptance window</strong> — interns choose between competing offers; we don't slow-roll the process.</li><li><strong>Pre-onboarding pack</strong> (sent on offer acceptance):</li><li>Microsoft Learn paths to start (cert prep for the family Fundamentals cert)</li><li>Pre-reads: Defacto brand book + v3.0 org design 1-pager + the AI fluency baseline document</li><li>Senior IC mentor introduction email (so the relationship starts before Day 1)</li><li>Practice Lead mentor introduction email</li><li>Logistics: equipment provisioning, M365 tenant onboarding, device pickup</li></ul>
+<h3>19.7 RACI for L0 recruitment</h3>
+<table><thead><tr><th>Activity</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th></tr></thead><tbody><tr><td>Application window calendar</td><td>TA Recruiter</td><td>Head of P&amp;C</td><td>Head of Academy</td><td>Practice Leads</td></tr><tr><td>Sourcing (campus + MLSA + referrals)</td><td>TA Recruiter</td><td>TA Recruiter</td><td>Practice Leads</td><td>Head of P&amp;C</td></tr><tr><td>Stage 1 application review</td><td>TA Recruiter</td><td>TA Recruiter</td><td>Practice Lead (family)</td><td>—</td></tr><tr><td>Stage 2 technical / aptitude screen</td><td>Senior IC (family)</td><td>TA Recruiter</td><td>Practice Lead</td><td>HRBP</td></tr><tr><td>Stage 3 values + mentor fit</td><td>Prospective Senior IC mentor</td><td>HRBP</td><td>Practice Lead</td><td>Head of P&amp;C</td></tr><tr><td>Offer decision</td><td>HRBP</td><td>Practice Lead</td><td>Senior IC mentor (post-Stage 3)</td><td>Head of P&amp;C</td></tr><tr><td>Pre-onboarding</td><td>TA Recruiter + IT/Admin Lead</td><td>TA Recruiter</td><td>Senior IC mentor</td><td>HRBP</td></tr></tbody></table>
+<h3>19.8 Metrics</h3>
+<table><thead><tr><th>Metric</th><th>Target</th><th>Cadence</th></tr></thead><tbody><tr><td>Application-to-Stage-1-advance ratio</td><td>~25–35%</td><td>Per cohort</td></tr><tr><td>Stage-1-to-Stage-2 advance ratio</td><td>~50–60%</td><td>Per cohort</td></tr><tr><td>Stage-2-to-Stage-3 advance ratio</td><td>~50%</td><td>Per cohort</td></tr><tr><td>Stage-3-to-offer ratio</td><td>~80%</td><td>Per cohort</td></tr><tr><td>Offer acceptance rate</td><td>≥ 80%</td><td>Per cohort</td></tr><tr><td>Time from application close to offer</td><td>≤ 60 days</td><td>Per cohort</td></tr></tbody></table>
+<p>The funnel is honest about its narrow top — at 200-person scale we're hiring 6–10 interns per cohort, so realistic application volume is ~100–200 per cohort. The conversion rate matters more than the application count.</p>
+<h3>19.9 Cross-references</h3>
+<ul><li><strong>Hiring &amp; Onboarding Framework v3.0 §15a</strong> — broader programme detail (cohort orientation, rotation plan, mentor model, conversion mechanics)</li><li><strong>Promotion Framework v3.0 §3.0</strong> — L0 → L1 conversion criteria</li><li><strong>Comp Policy v3.0 §7.1</strong> — L0 stipend band and conversion-to-L1 comp positioning</li></ul>
+    </div>
+  </div>
+  <div class="foot">
+    de facto infotech &middot; Company Operating System &middot; full source document rendered in wiki format.
+    <a href="../../../index.html">&larr; Back to the wiki home</a>
+  </div>
+</div>
+</body></html>
